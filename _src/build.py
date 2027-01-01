@@ -46,7 +46,7 @@ def write(path,text):
 def top(cur):
     c=lambda k:' aria-current="page"' if k==cur else ''
     name='<strong>AlignED Studies</strong><span class="by"> by Timothy Gallagher</span>' if cur not in('covers','list') else 'Timothy Gallagher'
-    return f'<div class="w top"><a href="/">{name}</a><nav aria-label="Main"><a href="/"{c("covers")}>Covers</a><a href="/list/"{c("list")}>List</a><a href="/tools/"{c("tools")}>Tools</a><a href="/about/"{c("about")}>About</a></nav></div>'
+    return f'<div class="w top"><a href="/">{name}</a><nav aria-label="Main"><a href="/"{c("covers")}>Home</a><a href="/list/"{c("list")}>List</a><a href="/tools/"{c("tools")}>Tools</a><a href="/about/"{c("about")}>About</a></nav></div>'
 def shell(path,title,desc,cur,main,img='home',extra='',body='',scripts=''):
     full='AlignED Studies' if title is None else f'{title} | AlignED Studies';url=f'{SITE}/{path}'
     meta=f'<link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="{E(title or "AlignED Studies")}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/share/{img}.png"><meta name="twitter:card" content="summary_large_image">'
