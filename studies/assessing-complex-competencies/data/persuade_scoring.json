@@ -22,17 +22,17 @@
   "summary": {
     "pro": {
       "exact_match": 3,
-      "within_one": 7,
+      "within_one": 10,
       "total": 12,
       "exact_rate": 0.25,
-      "within_one_rate": 0.583
+      "within_one_rate": 0.833
     },
     "flash": {
-      "exact_match": 5,
-      "within_one": 8,
+      "exact_match": 4,
+      "within_one": 10,
       "total": 12,
-      "exact_rate": 0.417,
-      "within_one_rate": 0.667
+      "exact_rate": 0.333,
+      "within_one_rate": 0.833
     }
   }
 }

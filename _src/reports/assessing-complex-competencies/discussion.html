@@ -59,13 +59,13 @@
 
           <h2 id="takeaways">Three takeaways</h2>
 
-          <h3>1. Score recall is a first check for contamination</h3>
-          <p>When asked to guess published scores without the rubric, both models recalled ETS scores at a higher rate than PERSUADE scores. The gap was 33 percentage points for Pro and 25 percentage points for Flash. This pattern is consistent with score memorisation from training data, although a gap of this size could also arise by chance with 18 essays. The ETS essays and their scores are widely published and almost certainly present in the models' training corpora.</p>
+          <h3>1. Guessing scores is a first check for contamination</h3>
+          <p>When asked to guess published scores without the rubric, both models guessed more ETS scores correctly than PERSUADE scores. The gap was 33 percentage points for Pro and 25 percentage points for Flash. This pattern is consistent with score memorisation from training data, although a gap of this size could also arise by chance with 18 essays. The ETS essays and their scores are widely published and almost certainly present in the models' training corpora.</p>
           <p>Score recall requires no access to training data or model weights, so any researcher can run it. It has one weakness in the form used here. The model is shown the whole essay, so a model that marks well can guess the right score without having seen it before.</p>
 
           <h3>2. Accuracy on known corpora may be inflated</h3>
           <p>Because the two corpora use different rubrics, raw scoring accuracy cannot be compared directly between them. The score recall test avoids this problem because it removes the rubric entirely and asks whether the model can guess the published score from the essay alone.</p>
-          <p>The fact that models recalled ETS scores at a higher rate than PERSUADE scores (without any rubric) raises the possibility that some of the scoring accuracy on ETS essays comes from memorisation rather than rubric application. This study cannot say whether it does, or how much.</p>
+          <p>The models guessed ETS scores correctly more often than PERSUADE scores, which raises the possibility that some of the accuracy on ETS essays comes from memory. There are other explanations. ETS publishes its samples to illustrate each score level, so they may be easier to score than ordinary essays, and Flash also agreed more often on ETS essays when it had the rubric. This study cannot say how much each explanation contributes.</p>
 
           <h3>3. Assessment capability may exist but is hard to separate from memorisation</h3>
           <p>Both models produced detailed, rubric-aligned feedback with specific textual references. They identified concrete strengths and weaknesses in student writing. The next-step learning tasks targeted identifiable skill gaps. This is consistent with assessment capability beyond simple score retrieval.</p>
@@ -76,7 +76,7 @@
             <li><strong>Two models.</strong> Only Gemini 3.1 Pro and Gemini 3 Flash were tested. Contamination patterns may differ across model families, training data compositions, and model sizes.</li>
             <li><strong>Small samples.</strong> Six ETS essays and twelve PERSUADE essays. The score recall gap is consistent across both models, but it could easily have arisen by chance (one-sided Fisher exact tests, p = 0.20 for Pro and p = 0.31 for Flash).</li>
             <li><strong>Score recall included the essay.</strong> The models saw the full text when guessing each score, so the test cannot separate remembering a score from judging the essay well.</li>
-            <li><strong>PERSUADE is not provably uncontaminated.</strong> The PERSUADE 2.0 corpus is publicly available. We assume lower contamination risk because it is less widely reproduced than ETS samples, but we cannot confirm it is absent from training data.</li>
+            <li><strong>PERSUADE is not provably uncontaminated.</strong> The PERSUADE 2.0 corpus is publicly available. We assume lower contamination risk because it is less widely reproduced than ETS samples, but we cannot confirm it is absent from training data. All twelve essays are in the collection's training file, which was used in a public Kaggle competition in 2021–22.</li>
             <li><strong>Single genre.</strong> All essays are argumentative/persuasive writing. The contamination effect may differ for narrative, expository, or other genres.</li>
             <li><strong>No rubric variation.</strong> Each corpus was scored with its own rubric. Testing with alternative or mismatched rubrics would help isolate whether models apply the given rubric or default to memorised scoring patterns.</li>
             <li><strong>Single run.</strong> Temperature was set to 0 for reproducibility, so each essay was scored once per model. We did not test robustness across multiple runs or temperature settings.</li>
@@ -95,11 +95,11 @@
           </div>
           <div class="card mt-3 mb-3">
             <h4>Step 3: Include a lower-risk corpus</h4>
-            <p>Test on at least one corpus that is less likely to be in training data. Compare scoring accuracy and recall rates across corpora. If accuracy drops on the lower-risk corpus, contamination may explain the difference.</p>
+            <p>Test on at least one corpus that is less likely to be in training data. Compare how often the model guesses the published score in each.</p>
           </div>
           <div class="card mt-3 mb-3">
             <h4>Step 4: Report contamination results alongside accuracy</h4>
-            <p>Any paper reporting AI scoring accuracy should also report score recall rates. This allows readers to judge whether accuracy is genuine or inflated.</p>
+            <p>Any paper reporting AI scoring accuracy should also report score recall rates. This helps readers judge the risk.</p>
           </div>
 
           <h2 id="claims">What we claim and what we do not</h2>
@@ -113,7 +113,7 @@
             </thead>
             <tbody>
               <tr>
-                <td>Both models recalled ETS scores at a higher rate than PERSUADE scores. This pattern is consistent with data contamination.</td>
+                <td>Both models guessed more ETS scores correctly than PERSUADE scores. This pattern is consistent with data contamination.</td>
                 <td>We do not claim to have proven data contamination. Proof would require access to training data, which is not publicly available.</td>
               </tr>
               <tr>

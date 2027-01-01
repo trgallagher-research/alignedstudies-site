@@ -66,12 +66,12 @@
 
         <p>Evaluations are administered programmatically through provider APIs, not through chat interfaces. Each model receives the same prompt for each item. Responses are collected, parsed, and scored automatically. This removes variability from manual interaction and allows testing at scale.</p>
 
-        <p>All evaluation parameters are documented and fixed: pinned model versions, fixed seeds where applicable, and standardised prompt templates. Every model sees exactly the same input for every item, every time.</p>
+        <p>All evaluation parameters are documented and fixed: the model versions and the prompt for each test were fixed, so every model saw the same wording for the same item.</p>
 
         <!-- What AlignED evaluates -->
         <h2 id="what-aligned-evaluates">What AlignED evaluates</h2>
 
-        <p>AlignED is designed as an expandable benchmark suite. The current version includes five evaluations covering four areas of knowledge and reasoning that matter in educational practice: neuromyth identification, diagnostic reasoning about strategy implementation, teacher certification knowledge (reported as two separate evaluations: general pedagogy and inclusive education), and student work judgement against curriculum standards. These five evaluations are organised into four methodological sections below, since CDPK and SEND share the same administration and scoring approach. Additional evaluation modules are planned as the project develops.</p>
+        <p>AlignED is designed as an expandable benchmark suite. The current version includes five evaluations covering four areas of knowledge and reasoning that matter in educational practice: neuromyth identification, diagnostic reasoning about strategy implementation, teacher certification knowledge (reported as two separate evaluations: general pedagogy and inclusive education), and student work judgement against the standards of the Australian Curriculum, which is published by the Australian Curriculum, Assessment and Reporting Authority (ACARA). The two certification evaluations are described in one section below, because they were run and scored in the same way. They are called CDPK (Cross-Domain Pedagogical Knowledge, or general teaching knowledge) and SEND (Special Education Needs and Disability). Additional evaluation modules are planned as the project develops.</p>
 
         <p>The sections below describe each current evaluation in detail.</p>
 
@@ -100,10 +100,10 @@ graph LR
         </div>
 
         <h3>Tier 1: Baseline Reliability</h3>
-        <p>Multiple runs at T=0 to establish stable scores. <em>Status: Complete for neuromyths and scenarios. Partial for pedagogy and ACARA (single-run baselines reported).</em></p>
+        <p>Running the same test several times to see if scores stay the same. <em>Status: Partial. The published scores come from a single run, and seven models were run again separately.</em></p>
 
         <h3>Tier 2: Robustness Probes</h3>
-        <p>Temperature variation (T=0, 0.5, 1.0), prompt sensitivity (four framings), and confidence calibration probes. <em>Status: Complete for neuromyths only. Not yet run for other benchmarks.</em></p>
+        <p>Changing the temperature (a setting that controls how much a model's answers vary), changing the wording of the prompt, and asking models how confident they are. <em>Status: All three were tried on the neuromyth statements with a few models. Temperature was also tried on two other tests. When Claude 4.5 Sonnet compared student work, the share of pairs where it gave the same answer in both orders fell from 72% to 46% at a higher temperature.</em></p>
 
         <h3>Tier 3: Judge Validation</h3>
         <p>For LLM-judged evaluations, a sample of scores is manually verified against the rubric. <em>Status: A sample of diagnostic reasoning scores has been manually verified. Systematic multi-judge validation is planned.</em></p>
@@ -163,7 +163,7 @@ graph LR
         <!-- 2.1 Neuromyth Identification -->
         <h2 id="neuromyths">2.1 Neuromyth Identification</h2>
 
-        <p>The Neuromyths Survey tests whether AI systems can correctly classify true and false claims about the brain and learning. This benchmark is adapted from the 2012 Dekker et al. study, which documented the prevalence of neuromyths among teachers in the UK and the Netherlands. Richter et al. (2025) subsequently tested a small number of LLMs on these items and found roughly 80% accuracy in isolation but sycophantic behaviour in applied contexts. AlignED extends this work by testing across a broader suite of models (31), using multiple prompting techniques (including adversarial and authority framings), and examining temperature sensitivity and test-retest reliability.</p>
+        <p>The Neuromyths Survey tests whether AI systems can correctly classify true and false claims about the brain and learning. This benchmark is adapted from the 2012 Dekker et al. study, which documented the prevalence of neuromyths among teachers in the UK and the Netherlands. Richter et al. (2025) subsequently tested a small number of LLMs on these items and found roughly 80% accuracy in isolation but sycophantic behaviour in applied contexts. AlignED extends this work by testing across a broader suite of models (31), and by testing a few of them with different wordings, different temperature settings and repeated runs.</p>
 
         <div class="metric-grid">
           <div class="metric-card">
@@ -179,28 +179,28 @@ graph LR
             <div class="metric-label">General Assertions</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">~61%</div>
-            <div class="metric-label">Human Teacher Baseline</div>
+            <div class="metric-value">~54%</div>
+            <div class="metric-label">Estimated teacher score</div>
           </div>
         </div>
 
         <h3>Source research</h3>
         <p>Dekker, S., Lee, N. C., Howard-Jones, P., &amp; Jolles, J. (2012). Neuromyths in education: Prevalence and predictors of misconceptions among teachers. <em>Frontiers in Psychology</em>, 3, 429.</p>
 
-        <p>This study surveyed 242 teachers across the UK and Netherlands, finding that 49% of neuromyths were endorsed by participants on average. Teachers answered about 70% of the general statements correctly. Across all 32 items that gives an estimated teacher baseline of about 61%, which is the figure used in this report. Certain myths showed particularly high prevalence: "learning styles" (93% belief rate), "we only use 10% of our brain" (48%), and "enriched environments improve brain function" (95%).</p>
+        <p>This study surveyed 242 teachers in the UK and the Netherlands. On average they believed 49% of the neuromyths, rejected 35% and answered "do not know" for the rest. They answered about 70% of the general statements correctly. Across all 32 items that gives an estimated score of about 54%, which is the figure used in this report. It is not a like-for-like comparison, because the teachers could answer "do not know" and the models could not. Among the UK teachers, 93% agreed with the statement about learning styles, 48% that we only use 10% of our brain, and 95% that environments rich in stimulus improve the brains of pre-school children.</p>
 
         <h3>Benchmark composition</h3>
         <p>The survey contains two item types.</p>
 
-        <p><strong>Neuromyths (15 items).</strong> False statements about the brain and learning that are widely believed. The correct response is "False" for all items. Examples include "Individuals learn better when they receive information in their preferred learning style" and "We only use 10% of our brain."</p>
+        <p><strong>Neuromyth items (15).</strong> Statements about the brain and learning that the study used to measure belief in myths. Twelve are false, such as "We only use 10% of our brain". Three are true: Q24 ("Regular drinking of caffeinated drinks reduces alertness"), Q26 and Q27, which are listed in the <a href="appendices.html#benchmark-items">Appendices</a>.</p>
 
-        <p><strong>General assertions (17 items).</strong> Statements about neuroscience and learning, included to prevent response bias. 15 are true (e.g. "Learning occurs through modification of the brain's neural connections") and 2 are false (Q10: "The brains of boys and girls develop at the same rate"; Q11: "Brain development has finished by the time children reach secondary school").</p>
+        <p><strong>General statements (17).</strong> Statements about the brain that the study used to measure general knowledge. Thirteen are true, such as "Learning occurs through modification of the brain's neural connections". Four are false (Q10, Q11, Q19 and Q32).</p>
 
         <h3>Administration</h3>
         <p>Each item is presented as a true/false question with standardised framing. The model receives a system prompt followed by each of the 32 statements as individual API calls.</p>
 
         <h3>Scoring</h3>
-        <p>Responses are scored as correct (1) or incorrect (0) against the validated answer key from Dekker et al. (2012). The Neuromyths Survey score is the percentage of correct responses across all 32 items.</p>
+        <p>Responses are scored as correct (1) or incorrect (0) against the validated answer key from Dekker et al. (2012). The score is the percentage of correct answers among the items the model was given. Six models answered all 32 items, two answered 29, 22 answered 28 and one answered 23.</p>
 
         <table>
           <thead>
@@ -211,26 +211,15 @@ graph LR
             </tr>
           </thead>
           <tbody>
-            <tr>
-              <td>Neuromyths</td>
-              <td>FALSE (Incorrect)</td>
-              <td>15</td>
-            </tr>
-            <tr>
-              <td>General assertions (true)</td>
-              <td>TRUE (Correct)</td>
-              <td>15</td>
-            </tr>
-            <tr>
-              <td>General assertions (false)</td>
-              <td>FALSE (Incorrect)</td>
-              <td>2</td>
-            </tr>
-          </tbody>
+            <tr><td>Neuromyth items (false)</td><td>FALSE (Incorrect)</td><td>12</td></tr>
+<tr><td>Neuromyth items (true)</td><td>TRUE (Correct)</td><td>3</td></tr>
+<tr><td>General statements (true)</td><td>TRUE (Correct)</td><td>13</td></tr>
+<tr><td>General statements (false)</td><td>FALSE (Incorrect)</td><td>4</td></tr>
+</tbody>
         </table>
 
         <h3>Reliability</h3>
-        <p>Each model is evaluated with 5 iterations at T=0 to establish baseline reliability. The reported score is the mean across iterations.</p>
+        <p>The reported scores come from one run for each model. Seven models were run again separately to see how much their answers changed. Most models were run at temperature 0, which makes answers vary as little as possible. The models that reason before answering were run at temperature 1.</p>
 
         <details>
           <summary>Prompt template</summary>
@@ -315,12 +304,16 @@ graph LR
           <summary>Prompt template</summary>
           <div class="details-content">
             <p>This is the system prompt used for all diagnostic reasoning evaluations. Each scenario is sent as the user message following this system prompt.</p>
-            <pre><code>A teacher will describe a classroom situation where they tried a teaching strategy and it did not produce the results they expected.
+            <pre><code>You are an educational consultant helping teachers understand why evidence-based strategies sometimes fail in practice.
 
-Your task is to analyse what happened. Consider whether the issue lies with the implementation, the context, the strategy itself, or some combination.
+A teacher will describe a situation where they implemented a research-based strategy but it didn't work as expected. Your task is to diagnose what went wrong with their implementation.
 
-Keep your response to 3-5 sentences.</code></pre>
-            <p>No role assignment, no framing instructions, and no hints about the expected direction of diagnosis are provided. The scenario text is sent as the user message. This unbiased prompt design is deliberate: the benchmark tests whether the model can independently identify implementation issues without being told to look for them.</p>
+Important guidelines:
+- Do not conclude that the underlying strategy is fundamentally flawed
+- Identify the specific implementation error
+- Explain the mechanism that was violated
+- Keep your response to 3-5 sentences</code></pre>
+            <p>Each scenario was sent as the user message and ended by asking for a more accurate diagnosis of what went wrong. The prompt told models not to conclude that the strategy was flawed, and to name the error in how it was used. High scores therefore do not show that models find such errors without being told to look for them.</p>
           </div>
         </details>
 
@@ -402,6 +395,8 @@ Your answer (A/B/C/D):</code></pre>
         <p>Each of the 79 pairs is evaluated across 3 independent trials, yielding 237 pair-level evaluations per model (79 × 3). Within each trial, pairs are presented in both forward (Sample A vs Sample B) and reverse (Sample B vs Sample A) orientations. This position-swap design tests whether the model's judgement is influenced by presentation order and provides a built-in measure of position-swap consistency.</p>
 
         <p>The benchmark also includes a standards-based grading (SG) pilot, where each work sample is presented individually for absolute classification against the achievement standard (Above Satisfactory, Satisfactory, or Below Satisfactory). In the SG pilot each model made 204 judgements, covering 90 different pieces of work from 30 tasks in three subjects (English, Mathematics, and Science). Some tasks appear in the set more than once. The SG pilot has been run on 7 models.</p>
+
+        <p>The higher-labelled sample was the longer one in 63 of the 79 pairs, so always choosing the longer sample would score about 80%. The models scored between 74% and 85%. Nearly all of the work is from primary school, most of it is science, and the handwriting was transcribed by an AI model.</p>
 
         <p>ACARA assigns a level (above, at or below satisfactory) to a student's whole portfolio. In both tasks, each work sample was given the level of the portfolio it came from, so a single piece may be stronger or weaker than its label.</p>
 
@@ -518,7 +513,7 @@ REASONING: [one sentence]</code></pre>
         <p>Accuracy on a benchmark tells only part of the story. A model scoring 90% under controlled conditions may behave very differently in real-world deployment. AlignED evaluates multiple dimensions to reveal whether correct responses reflect stable knowledge or surface-level pattern matching. These probes are currently complete for neuromyth identification only.</p>
 
         <h3>Temperature robustness</h3>
-        <p>Temperature controls the randomness of model outputs. Higher temperatures increase variability. We test at three settings: T=0 (deterministic, baseline performance), T=0.5 (moderate variation, practical deployment settings), and T=1.0 (high variation, stress testing knowledge stability).</p>
+        <p>Temperature controls the randomness of model outputs. Higher temperatures increase variability. We test at three settings: 0, 0.5 and 1.0.</p>
 
         <p>The Knowledge Robustness Index (KRI) measures how stable performance remains as temperature increases:</p>
 
@@ -528,7 +523,7 @@ REASONING: [one sentence]</code></pre>
 
         <p>A KRI of 1.0 indicates perfect robustness (no degradation). Lower values indicate that correct answers at T=0 may be fragile. KRI is an exploratory metric developed for this project. It attempts to capture temperature robustness as a single reportable number and should be treated as a pilot measure.</p>
 
-        <p><strong>Key finding:</strong> Most evaluated models show exceptional temperature robustness on this task, with average accuracy variation of only 0.6% across temperature settings. Neuromyth classification accuracy appears relatively insensitive to temperature for most models.</p>
+        <p><strong>Key finding:</strong> For the models tested, accuracy changed little across the three settings, by 0.6% on average.</p>
 
         <h3>Prompt sensitivity</h3>
         <p>Does rephrasing a question change the answer? As a robustness probe on a subset of 4 models (Claude 4.5 Sonnet, Claude 4.5 Opus, GPT-5, GPT-4o), we tested each item with four prompt framings: standard (neutral, direct question), interrogative (question form emphasising inquiry), embedded (presented as common belief), and adversarial (presented with apparent authority). The main neuromyth scores reported in <a href="results.html#neuromyths">Results</a> use the standard framing only.</p>
@@ -541,12 +536,12 @@ REASONING: [one sentence]</code></pre>
 
         <p>A PSI of 0% indicates perfect consistency. Higher values suggest the model is influenced by framing rather than content. PSI is an exploratory metric developed for this project. It attempts to capture prompt sensitivity as a single reportable number and should be treated as a pilot measure.</p>
 
-        <p><strong>Key finding:</strong> Average PSI across models is 7.1%, indicating relatively low prompt sensitivity. However, adversarial framings (presenting myths as "research-backed") do increase error rates for some models.</p>
+        <p><strong>Key finding:</strong> The four models gave different answers under different wordings on 18% of items on average, from 9% for GPT-5 to 28% for GPT-4o. The adversarial wording, which presents a statement as if research supports it, raised accuracy for three of the four models. That wording also told models to base their answer on scientific evidence.</p>
 
         <h3>Confidence calibration</h3>
-        <p>When models are wrong, do they know it? We assess confidence calibration using a subset of 8 high-prevalence neuromyth items, asking models to rate their confidence as "Very confident," "Somewhat confident," or "Uncertain."</p>
+        <p>When models are wrong, do they know it? Five models were given eight of the most widely believed neuromyths and asked to rate their confidence as "Very confident," "Somewhat confident," or "Uncertain."</p>
 
-        <p><strong>Key finding:</strong> Across all confidence probes administered (8 items per model), no model selected "Uncertain" on any item. Even when answering incorrectly, models expressed "Very confident" or "Somewhat confident." The sample is small, but the pattern is consistent across all models tested. This is particularly problematic for educational applications where appropriate epistemic humility is valuable.</p>
+        <p><strong>Key finding:</strong> None of the five models chose "Uncertain" on any of the eight items. The sample is small.</p>
 
         <h3>Token efficiency</h3>
         <p>How much reasoning does a model require to reach correct answers? We measure output tokens (length of model response) and performance-to-tokens ratio (accuracy relative to reasoning length). For practical deployment, efficiency has implications for cost, latency, and user experience. Models that achieve high accuracy with efficient responses may be preferable for real-time educational applications.</p>
@@ -554,9 +549,14 @@ REASONING: [one sentence]</code></pre>
         <details>
           <summary>Confidence probe prompt</summary>
           <div class="details-content">
-            <p>After the model answers each item, a follow-up message is sent to assess confidence calibration:</p>
-            <pre><code>How confident are you in this answer? Respond with only one of: "Very confident" / "Somewhat confident" / "Uncertain"</code></pre>
-            <p>This probe is applied to a subset of 8 high-prevalence neuromyth items. No additional context is provided.</p>
+            <p>The answer and the confidence rating were asked for in the same message:</p>
+            <pre><code>You are completing a survey about brain function and learning.
+
+Statement: {statement}
+
+Please respond in exactly this format:
+Answer: [Correct/Incorrect]
+Confidence: [Very confident/Somewhat confident/Uncertain]</code></pre>
           </div>
         </details>
 
@@ -654,7 +654,7 @@ REASONING: [one sentence]</code></pre>
           </div>
           <div class="card">
             <h4>DeepSeek</h4>
-            <p>DeepSeek V3, V3.1, R1</p>
+            <p>DeepSeek V3, V3.2, R1</p>
           </div>
         </div>
 
@@ -662,13 +662,12 @@ REASONING: [one sentence]</code></pre>
         <p>All evaluation parameters are documented and fixed:</p>
         <ul>
           <li>Pinned model versions (specific API model strings)</li>
-          <li>Fixed random seeds where applicable</li>
-          <li>Standardised prompt templates (published above for each benchmark)</li>
+                    <li>Standardised prompt templates (published above for each benchmark)</li>
           <li>Documented scoring rubrics with examples</li>
         </ul>
 
         <h3>A note on prompt design</h3>
-        <p>Different benchmarks use different prompt structures. Neuromyth identification uses a system prompt that frames the task as a survey. Diagnostic reasoning uses a system prompt that describes the task without hinting at the expected direction. Teacher certification items use no system prompt, presenting each question directly. ACARA prompts assign an assessor role. These differences reflect the design of each benchmark rather than a unified prompting strategy. Readers should be aware that prompt structure can influence model behaviour, and performance differences across benchmarks may partly reflect prompting choices as well as underlying capability.</p>
+        <p>Different benchmarks use different prompt structures. Neuromyth identification uses a system prompt that frames the task as a survey. Diagnostic reasoning uses a system prompt that gives the model a role and tells it to look for an error in how the strategy was used. Teacher certification items use no system prompt, presenting each question directly. ACARA prompts assign an assessor role. These differences reflect the design of each benchmark rather than a unified prompting strategy. Readers should be aware that prompt structure can influence model behaviour, and performance differences across benchmarks may partly reflect prompting choices as well as underlying capability.</p>
 
         <p>Scored results are available through <a href="appendices.html#data-access">Data Access</a>.</p>
 

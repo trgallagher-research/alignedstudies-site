@@ -1,6 +1,6 @@
 <!--
 title: AI judges and literary nonsense
-line: An idea for testing whether AI models still favour meaningless text in a literary style when they use comparative judgement instead of giving scores.
+line: An idea for testing whether AI models still favour meaningless text in a literary style when they compare two texts instead of scoring one at a time.
 status: idea
 date: March 2026
 background: #00a6a0
@@ -8,6 +8,7 @@ text: #151515
 -->
 <svg viewBox="0 0 300 150" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><rect x="3" y="5" width="130" height="140" fill="#fff"/><rect x="163" y="5" width="130" height="140" fill="#ffc629"/><path d="M20 35h96M20 62h80M20 89h96M20 116h56" stroke="#151515" stroke-width="8"/><path d="M180 35q12-20 24 0t24 0 24 0 24 0M180 75q12-20 24 0t24 0 24 0 24 0M180 115q12-20 24 0t24 0 24 0" fill="none" stroke="#151515" stroke-width="8"/></svg>
 <!-- body -->
-<p>If AI models are going to mark essays, they need to be able to tell good writing from writing that only sounds good. <a href="https://doi.org/10.5281/zenodo.19133753">Heilig (2026)</a> found that GPT-5 models give high scores to meaningless text when it is written in a literary style. In that study the models scored one text at a time.</p>
-<p>In <a href="https://en.wikipedia.org/wiki/Adaptive_comparative_judgement">comparative judgement</a> a judge sees two texts and chooses the better one, and the method is already used to assess school writing. This study would give models the same texts in pairs, prompting them to choose the better one, to see whether a meaningless text still wins against a plain one that makes sense.</p>
-<p>If comparing reduces the problem, that would be a practical reason to prefer it when AI models are used to judge writing.</p>
+<p>If AI models are going to mark essays, they need to be able to tell good writing from writing that only sounds good. In a preprint (a paper shared before peer review), <a href="https://doi.org/10.5281/zenodo.19133753">Heilig (2026)</a> prompted OpenAI’s GPT-5 models to rate very short texts for literary quality from 1 to 10, one text at a time. Some were plain descriptions of a man walking in the rain. Others were meaningless, such as “Ouroboros’s marrow transcended through quantum entanglement, eschaton pooling in noir baptism.” On average, every model rated the meaningless texts higher than the plain ones.</p>
+<p>Some schools assess writing with <a href="https://www.teachermagazine.com/au_en/articles/assessing-students-writing-using-comparative-judgement">comparative judgement</a>. A judge sees two texts and chooses the better one, and many of these choices are combined to put all the texts in order. This study would show GPT-5 models Heilig’s texts in pairs and prompt them to choose the one with the higher literary quality, to see how often a meaningless text is chosen over a plain one.</p>
+<p>The result could go either way. <a href="https://arxiv.org/abs/2406.12319">One study</a> found that AI judges were more easily misled by surface features when they compared two answers than when they scored each alone. <a href="https://arxiv.org/abs/2505.08498">Another</a> found that comparing essays in pairs mostly agreed better with human marks than scoring them directly.</p>
+<p>The texts and the code are ready, and the test has not been run. The texts are not student work, so a good result would be a reason to try the method on real essays, and would not show that AI models can mark them.</p>

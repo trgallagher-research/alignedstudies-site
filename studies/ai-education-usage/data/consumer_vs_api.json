@@ -6,10 +6,30 @@
     "notes": "Claude.ai = consumer conversations; API = first-party developer-built tools"
   },
   "results": [
-    { "pattern": "Directive", "claude_ai": 34.56, "api": 66.19 },
-    { "pattern": "Task Iteration", "claude_ai": 33.03, "api": 7.94 },
-    { "pattern": "Learning", "claude_ai": 23.70, "api": 14.05 },
-    { "pattern": "Validation", "claude_ai": 7.12, "api": 10.68 },
-    { "pattern": "Feedback Loop", "claude_ai": 1.59, "api": 1.13 }
+    {
+      "pattern": "Directive",
+      "claude_ai": 34.56,
+      "api": 66.34
+    },
+    {
+      "pattern": "Task Iteration",
+      "claude_ai": 33.03,
+      "api": 7.91
+    },
+    {
+      "pattern": "Learning",
+      "claude_ai": 23.7,
+      "api": 13.99
+    },
+    {
+      "pattern": "Validation",
+      "claude_ai": 7.12,
+      "api": 10.63
+    },
+    {
+      "pattern": "Feedback Loop",
+      "claude_ai": 1.59,
+      "api": 1.13
+    }
   ]
 }

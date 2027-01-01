@@ -47,14 +47,14 @@
 
           <h2>From classification to assessment</h2>
           <p><a href="/studies/benchmarking-ai-for-teaching/" target="_blank">AlignED Report 1</a> benchmarked 32 AI models on tasks related to professional teaching knowledge: identifying neuromyths, diagnosing classroom scenarios, answering teacher certification questions, and comparing student work against curriculum standards. Those tasks asked models to classify, select, or rank. They did not ask models to read a student's work and produce a score, feedback, and a learning recommendation.</p>
-          <p>This report takes that next step. We gave two Gemini models real student essays and a real scoring rubric, then asked them to do what a human rater does: assign a holistic score, explain why, identify strengths and weaknesses, and suggest a concrete next learning step.</p>
+          <p>This report takes that next step. We gave two Gemini models real student essays and a real scoring rubric, then asked them to do what a human rater does: assign a holistic score (one score for the essay as a whole), explain why, identify strengths and weaknesses, and suggest a concrete next learning step.</p>
 
           <h2>The promise and concern of AI essay scoring</h2>
-          <p>Automated essay scoring (AES) has a long research history, from e-rater in the late 1990s to neural approaches in the 2010s. Large language models add a new dimension: they can score <em>and</em> explain, producing the kind of formative feedback that was previously the exclusive domain of human teachers. If LLMs can reliably assess student writing, the implications for feedback at scale are significant.</p>
+          <p>Automated essay scoring (AES) has a long research history, from e-rater in the late 1990s to neural approaches in the 2010s. Large language models add a new dimension: they can score <em>and</em> explain, producing written feedback as well as a score. If LLMs can reliably assess student writing, the implications for feedback at scale are significant.</p>
           <p>But reliability is the question. When a model scores an essay correctly, is it applying the rubric to the text? Or is it recalling the score from training data?</p>
 
           <h2>Data contamination in LLM evaluation</h2>
-          <p>Data contamination occurs when evaluation data appears in a model's training corpus. The model has "seen the answers" before being tested. This is a known problem in LLM benchmarking: Sainz et al. (2023) demonstrated that GPT models showed inflated performance on datasets that existed before their training cutoff, and Jacovi et al. (2023) argued that contamination makes many reported benchmark scores unreliable.</p>
+          <p>Data contamination occurs when evaluation data appears in a model's training corpus. The model has "seen the answers" before being tested. This is a known problem in LLM benchmarking: Sainz et al. (2023) argue that contamination makes models look better than they are, and Jacovi et al. (2023) warn that much evaluation may be compromised.</p>
           <p>For essay scoring, the risk is specific. The ETS publishes sample essays with scores and rater commentary for their GRE writing tasks. These samples are widely reproduced in test preparation materials. Any model trained on web data has almost certainly encountered them. If a model recalls that a particular essay received a score of 5, it does not need to apply the rubric at all.</p>
           <p>We distinguish two forms of contamination:</p>
           <ul>

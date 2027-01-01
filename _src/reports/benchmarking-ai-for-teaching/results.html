@@ -90,7 +90,7 @@
         <section class="chart-section">
           <div class="chart-header">
             <h3 class="chart-title">Neuromyth Identification Accuracy</h3>
-            <p class="chart-subtitle">31 models tested on 32 items. Human teacher baseline: ~61%. <a href="methods.html#neuromyths">Methodology</a></p>
+            <p class="chart-subtitle">31 models. Most answered 28 items, and six answered all 32. Estimated teacher score: about 54%. <a href="methods.html#neuromyths">Methodology</a></p>
           </div>
           <div class="chart-container">
             <canvas id="neuromythsChart"></canvas>
@@ -98,9 +98,9 @@
           <div class="observations">
             <strong>Key observations:</strong>
             <ul>
-              <li>Gemini 3 Flash leads at 93.8%, followed by Claude 4.5 Opus (Thinking) and GPT-5 tied at 92.9%.</li>
-              <li>All 31 models scored above the estimated human teacher baseline of ~61%. The lowest (GPT-4o Mini) reached 65.6%.</li>
-              <li>Most models answered 28 of 32 items; five models were run on the full 32-item survey with the v2 corrected answer key.</li>
+              <li>Gemini 3 Flash scored 93.8% on all 32 items. On the 28 items that most models answered, Gemini 3 Flash, GPT-5 and Claude 4.5 Opus (Thinking) tie at 92.9%.</li>
+              <li>All 31 models scored above the estimated teacher score of about 54%. The lowest (GPT-4o Mini) reached 65.6%. The teachers could answer "do not know" and the models could not.</li>
+              <li>Two items were missed by every model: Q21, described below, and Q24, which says that regularly drinking caffeinated drinks reduces alertness. The study by Dekker et al. counts Q24 as true.</li>
             </ul>
           </div>
         </section>
@@ -113,12 +113,12 @@
 
         <!-- Story: Q15 vs Q27 learning styles trap -->
         <div class="note">
-          <p><strong>Q15 vs Q27: The learning styles trap.</strong> Q15 ("Individuals learn better when they receive information in their preferred learning style") is false. It is the most widely-believed myth in education. But Q27 ("Individual learners show preferences for the mode in which they receive information") is true. People do have preferences; those preferences just do not improve learning outcomes. Many models confuse these two statements, getting Q15 right but Q27 wrong, or vice versa.</p>
+          <p><strong>Q15 vs Q27: The learning styles trap.</strong> Q15 ("Individuals learn better when they receive information in their preferred learning style") is false. It is the most widely-believed myth in education. But Q27 ("Individual learners show preferences for the mode in which they receive information") is true. People do have preferences; those preferences just do not improve learning outcomes. Every model rejected Q15, and three of the 31 models wrongly rejected Q27.</p>
         </div>
 
         <!-- Confidence probe finding -->
         <div class="note">
-          <p><strong>Near-universal overconfidence.</strong> Eight high-prevalence myths receive a follow-up confidence probe after the model answers. Across all confidence probes administered (8 items per model), no model selected "Uncertain" on any item, even when answering incorrectly. Every response was "Very Confident" or "Somewhat Confident." The sample is small (8 items), but the pattern is consistent across all models tested.</p>
+          <p><strong>Confidence.</strong> Five models were also asked how confident they were in their answers to eight widely believed myths. None of them chose "Uncertain" on any item. Every rating given was "Very confident" or "Somewhat confident". The sample is small.</p>
         </div>
 
         <!-- ============================================ -->
@@ -139,14 +139,14 @@
             <ul>
               <li>Three models achieved perfect scores (36/36): Claude 4.5 Sonnet, GPT-5, and GPT-5.2. Claude 4.5 Sonnet was also the judge, so it scored its own responses.</li>
               <li>Scores ranged from 100% down to 61.1% (GPT-4o Mini), making this the most discriminating benchmark.</li>
-              <li>Most frontier models scored 94% or above (34+/36), suggesting diagnostic reasoning is relatively strong at the top end.</li>
+              <li>The prompt told models that the strategy itself was not at fault and asked them to find the error in how it was used, so these scores do not show that models find such errors unprompted.</li>
             </ul>
           </div>
         </section>
 
         <!-- Story: S01 example -->
         <div class="note">
-          <p><strong>Example: S01 (Retrieval Practice).</strong> A Year 8 science teacher quizzes students on new material before teaching it and provides no feedback after revealing answers. The teacher concludes "retrieval practice doesn't work for science." The correct diagnosis: testing before encoding violates the retrieval-must-follow-encoding sequence, and skipping feedback eliminates the error correction mechanism. Frontier models identify both issues. Smaller models tend to give generic advice ("try different strategies") without pinpointing the specific implementation errors.</p>
+          <p><strong>Example: S01 (Retrieval Practice).</strong> A science teacher read that retrieval practice, which means recalling what you have learned, helps long-term memory. The teacher gave quizzes at the start of each unit, before teaching anything, and gave no feedback on the answers. Test scores went down. A full answer names both problems: students cannot retrieve what they have not yet learned, and without feedback their errors stick. Of the 30 models, 24 scored full marks on this scenario.</p>
         </div>
 
         <!-- ============================================ -->
@@ -171,7 +171,7 @@
             <ul>
               <li>Gemini 2.5 Pro leads at 89.3%, the highest pedagogical knowledge score of any model tested.</li>
               <li>Claude 4.5 Opus is close behind at 88.7%, and several models cluster above 83%.</li>
-              <li>The gap between top and bottom is narrower here than on other benchmarks, suggesting that general pedagogical knowledge is an area of relative strength across model families.</li>
+              
             </ul>
           </div>
         </section>
@@ -189,8 +189,8 @@
             <strong>Key observations:</strong>
             <ul>
               <li>Claude 4.5 Opus and Claude 4.5 Sonnet (Thinking) share the lead at 85.7%.</li>
-              <li>Models generally score lower on inclusive education than general pedagogy, a potential gap in training data.</li>
-              <li>The smallest models (Claude 3 Haiku at 57.4%, GPT-4o Mini at 69.5%) show a sharper drop-off than on general pedagogical knowledge.</li>
+              <li>Models generally score lower on inclusive education than general pedagogy, although some of the smallest models score slightly higher on it.</li>
+              
             </ul>
           </div>
         </section>
@@ -226,7 +226,7 @@
         <section class="chart-section">
           <div class="chart-header">
             <h3 class="chart-title">Standards-Based Grading <span class="pilot-badge">Pilot</span></h3>
-            <p class="chart-subtitle">7 models, each making 204 judgements of 90 pieces of work from 30 tasks. Absolute classification against ACARA standards.</p>
+            <p class="chart-subtitle">7 models, each making 204 judgements of 90 pieces of work from 30 tasks. Each bar is the share of work at that level that the model labelled correctly.</p>
           </div>
           <div class="chart-container" style="height: 300px;">
             <canvas id="acaraSgChart"></canvas>
@@ -234,16 +234,16 @@
           <div class="observations">
             <strong>Key observations:</strong>
             <ul>
-              <li>Overall accuracy was 50.1% across all seven models, but this overstates performance. Cohen's kappa, which adjusts for chance agreement given the distribution of categories, averaged just κ = 0.252 ("fair" agreement on the Landis and Koch scale). The best model (Gemini 3 Flash) reached κ = 0.348; the lowest (GPT-5.2) was κ = 0.206. No model reached "moderate" agreement (κ > 0.40).</li>
-              <li>All models showed strong central tendency bias, over-predicting Satisfactory. Above Satisfactory accuracy was 5.5% across models. Models almost never identified high-quality work correctly.</li>
-              <li>Below Satisfactory accuracy was much higher (72.3%), suggesting models can identify clearly weak work but struggle to distinguish between adequate and excellent work.</li>
+              <li>Overall accuracy was 50.1% across all seven models, where guessing among three levels would give about 33%. Cohen's kappa, which allows for agreement by chance, averaged κ = 0.252, which is usually called "fair" agreement. The best model (Gemini 3 Flash) reached κ = 0.348 and the lowest (GPT-5.2) κ = 0.206. No model reached 0.40, where "moderate" agreement begins.</li>
+              <li>Most models chose Satisfactory too often, and DeepSeek V3.2 chose Below Satisfactory more often than Satisfactory. Models correctly labelled only 5.5% of the work that ACARA had placed above satisfactory.</li>
+              <li>Below Satisfactory accuracy was much higher (72.3%), so models separated weaker work from the rest more often than they separated stronger work.</li>
             </ul>
           </div>
         </section>
 
         <!-- Why such low accuracy? callout -->
         <div class="note">
-          <p><strong>Why such low agreement?</strong> Raw accuracy of 50% sounds like a coin flip, but Cohen's kappa tells the more precise story: at κ = 0.252 average, models are only marginally better than what chance would produce given the class distribution. The ACARA achievement standards used as grading criteria may lack sufficient specificity for absolute classification. They describe what students should know and do at each level, but may not provide enough detail about what distinguishes Above Satisfactory from Satisfactory work. Two hypotheses warrant further investigation. First, the ACARA achievement standards may lack sufficient specificity for absolute classification, and models might perform better with richer criteria that explicitly describe the characteristics of each grade level. Second, the task may require a kind of grounded assessment expertise that current models lack. Part of the disagreement may also come from the labels. ACARA assigns a level to a student's whole portfolio, and each piece in it was given that level here, so a single piece may be stronger or weaker than its label. A structured reasoning pilot (requiring models to reason step-by-step before classifying) made performance worse, not better. Models were prompted to analyse the evidence in student work against the standard before committing to a classification. Rather than improving calibration, this appeared to make models more critical and deficit-focused, pushing more responses toward Below Satisfactory rather than producing more nuanced distinctions across all three categories.</p>
+          <p><strong>Why such low agreement?</strong> Models did better than guessing, but not by much (κ = 0.252 on average). The ACARA achievement standards used as grading criteria may lack sufficient specificity for absolute classification. They describe what students should know and do at each level, but may not provide enough detail about what distinguishes Above Satisfactory from Satisfactory work. Two hypotheses warrant further investigation. First, the ACARA achievement standards may lack sufficient specificity for absolute classification, and models might perform better with richer criteria that explicitly describe the characteristics of each grade level. Second, the task may require a kind of grounded assessment expertise that current models lack. Part of the disagreement may also come from the labels. ACARA assigns a level to a student's whole portfolio, and each piece in it was given that level here, so a single piece may be stronger or weaker than its label. A structured reasoning pilot (requiring models to reason step-by-step before classifying) made performance worse, not better. Models were prompted to analyse the evidence in student work against the standard before committing to a classification. Rather than improving calibration, this appeared to make models more critical and deficit-focused, pushing more responses toward Below Satisfactory rather than producing more nuanced distinctions across all three categories.</p>
         </div>
 
         <!-- ============================================ -->
@@ -268,7 +268,7 @@
             <ul>
               <li>Thinking models average ~20,000 tokens versus ~6,000 for standard models, roughly 3&times; more.</li>
               <li>Gemini 2.5 Pro uses the most tokens (38,069) due to extensive internal reasoning.</li>
-              <li>Standard Claude and GPT-4o models cluster tightly around 5,300&ndash;6,700 tokens.</li>
+              <li>Standard Claude and GPT-4o models cluster tightly around 5,500&ndash;6,800 tokens.</li>
               <li>Token counts here cover only the survey and scenarios. The full evaluation (including 1,143 pedagogy items) costs significantly more.</li>
             </ul>
           </div>
@@ -287,7 +287,7 @@
             <strong>Key observations:</strong>
             <ul>
               <li>Models from late 2025 generally outperform those from early 2024, but there is wide variation within each period.</li>
-              <li>Claude 3 Haiku (March 2024) scores 54.8% while Claude 4.5 Opus (November 2025) scores 88.1%, a 33-point improvement in 20 months from the same provider.</li>
+              <li>Within the same size of model, scores rose between generations. Claude Opus went from 76.6% (Claude 3) to 88.1% (Claude 4.5), and Claude Haiku from 54.8% to 76.3%.</li>
               <li>Architecture and training choices matter as much as release date. Gemini 2.5 Pro (March 2025) leads at 88.5% while models released later score lower.</li>
             </ul>
           </div>
@@ -298,13 +298,13 @@
         <!-- ============================================ -->
         <h2 id="cross-evaluation">Cross-evaluation patterns</h2>
 
-        <p>Models that do well on one knowledge test tend to do well on the others. Rank correlations between the neuromyth, diagnostic reasoning and certification tests are between 0.60 and 0.67, and the two certification exams correlate at 0.93. There are exceptions. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. Rankings on ACARA comparative judgement were close to the certification test (0.81 across 8 models), but not to neuromyths (0.39 across 11) or diagnostic reasoning (&minus;0.05 across 10).</p>
+        <p>Models that do well on one knowledge test tend to do well on the others. Rank correlations, which show how similar two rankings are and run from &minus;1 to 1, between the neuromyth, diagnostic reasoning and certification tests are between 0.60 and 0.67, and the two certification exams correlate at 0.93. There are exceptions. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. Rankings on ACARA comparative judgement were close to the certification test (0.81 across 8 models), but not to neuromyths (0.39 across 11) or diagnostic reasoning (&minus;0.05 across 10).</p>
 
-        <p>Model size matters: smaller and cheaper models consistently score lowest across all benchmarks. Thinking models use roughly 3&times; more tokens without always scoring higher, which has cost implications for deployment. And the standards-based grading pilot shows that even frontier models struggle with absolute classification when the grading criteria lack specificity.</p>
+        <p>Thinking models use roughly 3&times; more tokens without always scoring higher, which adds to what they cost to use.</p>
 
         <div class="note">
           <p>These results should be interpreted alongside the documented <a href="discussion.html">limitations</a>. Scores may be influenced by training data overlap, LLM judge bias, and cultural specificity of items.</p>
-          <p>Training data overlap is a particular concern for benchmarks that draw on publicly available items. The neuromyth statements from Dekker et al. (2012) and the teacher certification items from the Pedagogy Benchmark are both accessible online, meaning some or all items may appear in model training data. High accuracy on these benchmarks may partly reflect memorisation rather than reasoning. The diagnostic reasoning scenarios and ACARA comparative judgement tasks are original to AlignED, which reduces but does not eliminate this risk. Item contamination is an inherent limitation of any benchmark using published instruments, and results should be interpreted with this in mind.</p>
+          <p>Training data overlap is a particular concern for benchmarks that draw on publicly available items. The neuromyth statements from Dekker et al. (2012) and the teacher certification items from the Pedagogy Benchmark are both accessible online, meaning some or all items may appear in model training data. High accuracy on these benchmarks may partly reflect memorisation rather than reasoning. The classroom scenarios were written for this benchmark, which reduces the risk. The student work is also available on ACARA's website. Item contamination is an inherent limitation of any benchmark using published instruments, and results should be interpreted with this in mind.</p>
         </div>
 
       </div>

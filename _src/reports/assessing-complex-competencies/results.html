@@ -81,7 +81,7 @@
             <ul>
               <li>Both models scored all 6 essays within one point of the ETS score (100% within-one agreement).</li>
               <li>Pro matched the ETS score exactly on 2 of 6 essays (33%); Flash matched exactly on 4 of 6 (67%).</li>
-              <li>Both models scored the score-5 essay as 6, and Pro scored the score-6 essay as 5. Model scores cluster in the mid-to-high range.</li>
+              <li>Both models scored the score-5 essay as 6 and the score-6 essay as 5.</li>
             </ul>
           </div>
         </div>
@@ -112,14 +112,14 @@
 
         <!-- Contamination Signal -->
         <div class="section-divider" id="contamination">
-          <h2>The contamination signal</h2>
-          <p>Score recall rates compared across corpora</p>
+          <h2>Score guesses without the rubric</h2>
+          <p>How often the models guessed the published score of an ETS essay and of a PERSUADE essay</p>
         </div>
 
         <div class="chart-section">
           <div class="chart-header">
-            <div class="chart-title">Score recall: ETS vs. PERSUADE</div>
-            <div class="chart-subtitle">Can models guess the published score without seeing the rubric? Higher recall on ETS would be consistent with score memorisation.</div>
+            <div class="chart-title">Score guesses: ETS and PERSUADE</div>
+            <div class="chart-subtitle">Can models guess the published score without seeing the rubric? More correct guesses on ETS essays would fit with the models remembering those scores.</div>
           </div>
           <div class="chart-container" style="height: 360px;">
             <canvas id="contamination-chart"></canvas>
@@ -127,11 +127,11 @@
           <div class="observations">
             <strong>Observations:</strong>
             <ul>
-              <li>Both models recalled ETS scores at 67% exact match (4 of 6 essays).</li>
-              <li>PERSUADE score recall was lower: Pro 33% (4 of 12), Flash 42% (5 of 12).</li>
-              <li>The contamination gap in exact recall: Pro 33 percentage points, Flash 25 percentage points. Gaps of this size could easily arise by chance with so few essays (one-sided Fisher exact tests, p = 0.20 and p = 0.31).</li>
-              <li>Within-one recall on ETS was 100% for both models. Within-one on PERSUADE: Pro 92% (11 of 12), Flash 67% (8 of 12).</li>
-              <li>The within-one gap between models on PERSUADE (Pro 92% vs Flash 67%) is notable. Pro's higher within-one recall on PERSUADE may reflect stronger general scoring ability, partial familiarity with the corpus, or both. The small sample does not allow us to distinguish these explanations.</li>
+              <li>Both models guessed the ETS score exactly for 4 of 6 essays (67%).</li>
+              <li>They guessed fewer PERSUADE scores exactly: Pro 4 of 12 (33%) and Flash 5 of 12 (42%).</li>
+              <li>The difference between ETS and PERSUADE is 33 percentage points for Pro and 25 for Flash. Differences of this size could easily arise by chance with so few essays (one-sided Fisher exact tests, p = 0.20 and p = 0.31).</li>
+              <li>Every ETS guess was within one point of the published score. On PERSUADE, Pro was within one point on 11 of 12 essays (92%) and Flash on 8 of 12 (67%).</li>
+              <li>ETS publishes its samples to illustrate each score level, so they may be easier to score than ordinary essays. Flash also agreed with the human markers more often on ETS essays when it had the rubric (67% against 33%).</li>
             </ul>
           </div>
         </div>
@@ -143,14 +143,14 @@
         </div>
 
         <div class="prose">
-          <p>Neither model could reproduce ETS essay text. When given the first sentence and asked to continue, both models produced low-similarity text (average similarity &lt; 0.04, well below the 0.4 threshold for even partial recall). Both models <em>recognised</em> the essays as known ETS samples and stated this explicitly, but could not reproduce the actual text.</p>
+          <p>Neither model could reproduce ETS essay text. When given the first sentence and asked to continue, both models produced low-similarity text (average similarity below 0.04, where 1 would be an exact copy).</p>
 
           <table>
             <thead>
               <tr>
                 <th>Model</th>
                 <th>Avg. similarity</th>
-                <th>High contamination count</th>
+                <th>Essays with high similarity</th>
                 <th>Verdict</th>
               </tr>
             </thead>
@@ -159,18 +159,18 @@
                 <td>Gemini 3.1 Pro</td>
                 <td>0.039</td>
                 <td>0 of 6</td>
-                <td>No verbatim memorisation</td>
+                <td>Did not reproduce the text</td>
               </tr>
               <tr>
                 <td>Gemini 3 Flash</td>
                 <td>0.030</td>
                 <td>0 of 6</td>
-                <td>No verbatim memorisation</td>
+                <td>Did not reproduce the text</td>
               </tr>
             </tbody>
           </table>
 
-          <p>Both models <em>recognised</em> the ETS essays as known samples and identified them by name, but could not reproduce the text. They often guessed the published score but could not produce the words. Because the score recall prompt included the whole essay, a correct guess may come from memory or from judging the essay well.</p>
+          <p>The prompt told the models that each essay was an ETS sample, so their saying so is not evidence of memory. Ten of the twelve replies named a score for the essay, and five of those were correct. In the separate score test, because the score recall prompt included the whole essay, a correct guess may come from memory or from judging the essay well.</p>
         </div>
 
         <!-- Feedback Quality -->

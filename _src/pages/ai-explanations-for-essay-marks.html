@@ -1,6 +1,6 @@
 <!--
 title: AI explanations for essay marks
-line: An idea for testing whether the reasons an AI model gives for an essay mark predict which edits to the essay would change it.
+line: An idea for testing whether the reasons an AI model gives for an essay mark predict which edits to the essay would change the mark.
 status: idea
 date: December 2026
 background: #ffc629
@@ -8,7 +8,7 @@ text: #151515
 -->
 <svg viewBox="0 0 290 150" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M20 30h120M20 60h90M20 90h120M20 120h70" stroke="#151515" stroke-width="9"/><path d="M118 60C190 60 170 105 236 105" fill="none" stroke="#f0432b" stroke-width="6"/><circle cx="256" cy="105" r="24" fill="#f0432b"/></svg>
 <!-- body -->
-<p>When an AI model marks an essay it can also explain the mark, and a student would probably use that explanation to improve the essay. That only helps if the reasons it gives are the ones that affected the mark, which AI researchers call faithfulness.</p>
-<p>It can be tested by changing the essay. If the reasons are faithful, editing the part of the essay they cite should change the mark, while editing a part they ignore should not.</p>
-<p>Tests of this kind have been run on AI explanations in other areas with <a href="https://arxiv.org/abs/2305.04388">mixed results</a>, and I have not found one on essay marking.</p>
-<p>A first pilot would use 20 essays from an open collection and two models, and would begin by measuring how much a mark moves when the essay has not changed at all.</p>
+<p>When an AI model marks an essay it can also explain the mark, and a student might use that explanation to try to raise it. The explanation is a reliable guide to the mark only if the reasons it gives are the ones that affected the mark. AI researchers call this faithfulness.</p>
+<p>It can be tested by changing the essay and prompting the model to mark it again. If the model says that weak evidence lowered the mark, then improving the evidence should raise the mark, and by more than a similar-sized edit to something the model did not mention. The reasons should also predict these changes better than the marking criteria do on their own, because some edits would change the mark whatever reasons were given.</p>
+<p>Tests like this on other tasks have had mixed results. One study found that faithfulness <a href="https://arxiv.org/abs/2401.07927">depended on the model, the task and the kind of explanation</a>. In education, a study of AI scores for lesson transcripts <a href="https://arxiv.org/abs/2606.05180">removed the sentences that the AI had cited</a> and found that this had a limited and inconsistent effect on the scores. A study of essay marking <a href="https://arxiv.org/abs/2405.19433">edited essays and compared the AI’s comments before and after</a>. I have not found one that tests whether the reasons given for an essay mark predict which edits would change it.</p>
+<p>A first pilot would use 20 student essays from a public collection and two AI models, and would focus on essays where the models gave different reasons for their marks. Each model would first mark the unedited essays several times, because a model can give the same essay different marks, and an edit only counts if it changes the mark by more than that.</p>

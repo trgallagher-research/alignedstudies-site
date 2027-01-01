@@ -72,7 +72,7 @@
       "reliability": 82.3
     },
     {
-      "model": "DeepSeek V3.2",
+      "model": "DeepSeek V3 0324",
       "provider": "DeepSeek",
       "accuracy": 74.0,
       "reliability": 87.8

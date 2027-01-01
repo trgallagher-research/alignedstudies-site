@@ -123,47 +123,37 @@ function renderAllModelsChart(canvasId, data, metric, label, options = {}) {
   const values = sorted.map(m => m[metric]);
   const colors = sorted.map(m => getProviderColor(m.provider));
 
+  /* On narrow screens the bars run sideways, so every model name fits */
+  const narrow = canvas.parentElement.clientWidth < 640;
+  if (narrow) canvas.parentElement.style.height = (sorted.length * 22 + 40) + 'px';
+  const valueAxis = {
+    min: options.yMin != null ? options.yMin : 50,
+    max: 100,
+    grid: { color: '#dcdcdc' },
+    ticks: { callback: function(v) { return v + '%'; }, font: { size: 12 } }
+  };
+  const nameAxis = {
+    grid: { display: false },
+    ...(narrow ? { afterFit: function(axis) { axis.width = 170; } } : {}),
+    ticks: narrow ? { autoSkip: false, font: { size: 11 } }
+                  : { autoSkip: false, font: { size: 12 }, maxRotation: 45, minRotation: 45 }
+  };
+
   new Chart(canvas, {
     type: 'bar',
     data: {
       labels: labels,
-      datasets: [{
-        data: values,
-        backgroundColor: colors,
-        borderRadius: 4,
-        barPercentage: 0.85
-      }]
+      datasets: [{ data: values, backgroundColor: colors, borderRadius: 4, barPercentage: 0.85 }]
     },
     options: {
+      indexAxis: narrow ? 'y' : 'x',
       responsive: true,
       maintainAspectRatio: false,
       plugins: {
         legend: { display: false },
-        tooltip: {
-          callbacks: {
-            label: function(ctx) { return ctx.raw.toFixed(1) + '%'; }
-          }
-        }
+        tooltip: { callbacks: { label: function(ctx) { return ctx.raw.toFixed(1) + '%'; } } }
       },
-      scales: {
-        y: {
-          min: options.yMin != null ? options.yMin : 50,
-          max: 100,
-          grid: { color: '#dcdcdc' },
-          ticks: {
-            callback: function(v) { return v + '%'; },
-            font: { size: 12 }
-          }
-        },
-        x: {
-          grid: { display: false },
-          ticks: {
-            font: { size: 12 },
-            maxRotation: 45,
-            minRotation: 45
-          }
-        }
-      }
+      scales: narrow ? { x: valueAxis, y: nameAxis } : { y: valueAxis, x: nameAxis }
     }
   });
 }
@@ -239,6 +229,7 @@ function renderAcaraChart(canvasId, data) {
           grid: { display: false },
           ticks: {
             font: { size: 12 },
+            autoSkip: false,
             maxRotation: 45,
             minRotation: 45
           }
@@ -324,6 +315,7 @@ function renderAcaraSgChart(canvasId, data) {
           grid: { display: false },
           ticks: {
             font: { size: 12 },
+            autoSkip: false,
             maxRotation: 45,
             minRotation: 45
           }

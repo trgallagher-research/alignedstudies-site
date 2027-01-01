@@ -54,7 +54,9 @@
     <div class="container">
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays against rubrics matched to each corpus: the ETS GRE rubric for 6 ETS sample essays, and the PERSUADE/ASAP rubric for 12 PERSUADE 2.0 essays. On ETS essays, Flash achieved 67% exact score agreement with expert raters (4 of 6); Pro achieved 33% (2 of 6). On PERSUADE essays, Pro matched human scores exactly on 3 of 12 essays (25%); Flash on 4 of 12 (33%). A contamination test produced a pattern consistent with score memorisation: when asked to recall scores without seeing the rubric, both models matched ETS scores at 67% (4 of 6) but PERSUADE scores at only 33% (Pro) and 42% (Flash). The models could not reproduce the essay text itself. The gap is small enough to have arisen by chance, and because the models were shown each essay, a model that marks well could also have guessed its score. Accuracy on well-known corpora may still be inflated by score memorisation, and contamination testing should be standard practice in AI assessment research.</p>
+        <p>When an AI model gives an essay the same score as a human marker, it may have judged the essay well, or it may have seen the essay and its score in its training data. This study looked for signs of the second explanation. Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays. Six are official sample essays for the GRE, a test for admission to graduate school, published with their scores by ETS, the organisation that runs the test. The other twelve are from PERSUADE, a public collection of essays by US school students, and were written in grade 8.</p>
+        <p>With the scoring rubric, Flash gave the same score as the human markers on 4 of the 6 ETS essays and 4 of the 12 PERSUADE essays. Pro did so on 2 of 6 and 3 of 12. The models were then shown each essay without the rubric and asked to guess its published score. Both guessed 4 of the 6 ETS scores correctly. On the PERSUADE essays, Pro guessed 4 of 12 and Flash 5 of 12. Neither model could reproduce the text of the ETS essays.</p>
+        <p>The difference fits with the models remembering some ETS scores, but it is small enough to have arisen by chance. The models could also have guessed a score by judging the essay, and essays chosen to illustrate each score level may be easier to score. A test like this is quick to run, so studies that use well-known essays can report it alongside their accuracy figures.</p>
       </div>
     </div>
 
@@ -76,8 +78,8 @@
             <div class="metric-label">ETS score recall (both models)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">25–33pp</div>
-            <div class="metric-label">Contamination gap (Flash / Pro)</div>
+            <div class="metric-value">25 and 33 points</div>
+            <div class="metric-label">Difference between ETS and PERSUADE in scores guessed correctly (Flash / Pro)</div>
           </div>
         </div>
       </div>

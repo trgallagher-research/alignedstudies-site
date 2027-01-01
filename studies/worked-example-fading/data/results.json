@@ -20,7 +20,7 @@
   "scores": [
     {"model": "claude_opus_4_6", "condition": "A_baseline", "output_score": 0, "trace_score": 0},
     {"model": "claude_opus_4_6", "condition": "B_general_clt", "output_score": 0, "trace_score": 2},
-    {"model": "claude_opus_4_6", "condition": "C_specific_fading", "output_score": 2, "trace_score": 1},
+    {"model": "claude_opus_4_6", "condition": "C_specific_fading", "output_score": 2, "trace_score": 2},
     {"model": "gemini_3_1_pro", "condition": "A_baseline", "output_score": 0, "trace_score": 0},
     {"model": "gemini_3_1_pro", "condition": "B_general_clt", "output_score": 1, "trace_score": 2},
     {"model": "gemini_3_1_pro", "condition": "C_specific_fading", "output_score": 2, "trace_score": 2},
@@ -28,13 +28,13 @@
     {"model": "gemini_3_flash", "condition": "B_general_clt", "output_score": 1, "trace_score": 2},
     {"model": "gemini_3_flash", "condition": "C_specific_fading", "output_score": 2, "trace_score": 2},
     {"model": "deepseek_r1_0528", "condition": "A_baseline", "output_score": 0, "trace_score": 0},
-    {"model": "deepseek_r1_0528", "condition": "B_general_clt", "output_score": 0, "trace_score": 1},
+    {"model": "deepseek_r1_0528", "condition": "B_general_clt", "output_score": 0, "trace_score": 2},
     {"model": "deepseek_r1_0528", "condition": "C_specific_fading", "output_score": 2, "trace_score": 2},
     {"model": "qwen3_235b", "condition": "A_baseline", "output_score": 0, "trace_score": 0},
-    {"model": "qwen3_235b", "condition": "B_general_clt", "output_score": 0, "trace_score": 1},
+    {"model": "qwen3_235b", "condition": "B_general_clt", "output_score": 0, "trace_score": 2},
     {"model": "qwen3_235b", "condition": "C_specific_fading", "output_score": 2, "trace_score": 2},
     {"model": "gpt_oss_120b", "condition": "A_baseline", "output_score": 0, "trace_score": 0},
     {"model": "gpt_oss_120b", "condition": "B_general_clt", "output_score": 1, "trace_score": 1},
-    {"model": "gpt_oss_120b", "condition": "C_specific_fading", "output_score": 2, "trace_score": 0}
+    {"model": "gpt_oss_120b", "condition": "C_specific_fading", "output_score": 2, "trace_score": null}
   ]
 }

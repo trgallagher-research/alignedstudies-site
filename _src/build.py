@@ -13,7 +13,7 @@ def load(slug):
     d=dict(l.split(': ',1) for l in head.splitlines()[1:] if l.strip());d.update(slug=slug,svg=svg.strip(),body=body.strip());m,y=d['date'].split();d['when']=(int(y),MONTHS.index(m));return d
 P={s:load(s) for _,l in groups for s in l}
 def composite():
-    """Ranks the models that took all three tests: brain myths 25%, classroom scenarios 25%, certification exams 50%."""
+    """Ranks the models that took all three tests: brain myths 25%, classroom scenarios 25%, teacher exams 50%."""
     r=lambda f:{x['model']:x for x in json.loads((ROOT/f'studies/benchmarking-ai-for-teaching/data/{f}_scores.json').read_text())['results']}
     n,s,p=r('neuromyths'),r('scenarios'),r('pedagogy');out=[]
     for m in set(n)&set(s)&set(p):
@@ -21,9 +21,35 @@ def composite():
     return sorted(out,key=lambda x:(-x[0],x[1]))
 CS=composite()
 MK={'Anthropic':'a','OpenAI':'s','Google':'b'}
-RANKING='<p class="key">'+''.join(f'<span><i style="background:var(--c{n})"></i>{k}</span>' for n,k in((2,'OpenAI'),(1,'Anthropic'),(3,'Google')))+'</p><ol class="rk">'+''.join(f'<li title="Brain myths {a:.0f}%, classroom scenarios {b:.0f}%, certification exams {c:.0f}%"><span>{1+sum(x[0]>t for x in CS)}</span><div><p class="{MK[k]}" style="width:{t}%"><b>{m.replace("(Thinking)","(thinking)")}</b><strong>{t}</strong></p></div></li>' for t,m,a,b,c,k in CS)+'</ol>'
+RANKING='<p class="key">'+''.join(f'<span><i style="background:var(--c{n})"></i>{k}</span>' for n,k in((2,'OpenAI'),(1,'Anthropic'),(3,'Google')))+'</p><ol class="rk">'+''.join(f'<li title="Statements about the brain {a:.0f}%, classroom scenarios {b:.0f}%, teacher exams {c:.0f}%"><span>{1+sum(x[0]>t for x in CS)}</span><div><p class="{MK[k]}" style="width:{t}%"><b>{m.replace("(Thinking)","(thinking)")}</b><strong>{t}</strong></p></div></li>' for t,m,a,b,c,k in CS)+'</ol>'
 BARS='<svg viewBox="0 0 290 140" aria-hidden="true" preserveAspectRatio="xMinYMid meet">'+''.join(f'<rect x="{10+j*11.8:.1f}" y="{135-t*1.25:.1f}" width="7" height="{t*1.25:.1f}" fill="#1f3fd6"/>' for j,(t,*_) in enumerate(CS))+'</svg>'
 b=P['science-of-learning-benchmark'];b['svg']=BARS;b['body']=b['body'].replace('<!-- ranking -->',RANKING)
+# Figures for the study of Claude use, drawn from its data files
+AD=ROOT/'studies/ai-education-usage/data';aj=lambda f:json.loads((AD/f'{f}.json').read_text())['results']
+pc=lambda v:f'{v:.1f}%'
+def bar(v,cls,top,label='',full=None):return f'<p class="hb"><i class="{cls}" style="width:{78*v/top:.1f}%"></i><span>{label}<b>{pc(v)}</b></span></p>'
+def key(*ks):return '<p class="key">'+''.join(f'<span><i class="{c}"></i>{t}</span>' for c,t in ks)+'</p>'
+def stack(vals):return '<div class="sk">'+''.join(f'<span class="{c}{" s" if v<11 else ""}" style="width:{v}%" title="{t}: {pc(v)}">{pc(v) if v>=7 else ""}</span>' for c,t,v in vals)+'</div>'
+PAT=(('Directive','k1','The person hands over a whole task, with little back and forth.','Write ten quiz questions on photosynthesis.'),
+('Task iteration','k2','The person and Claude work on something over several turns, and the person keeps refining what Claude writes.','Make question 3 harder and add an answer key.'),
+('Learning','k3','The person wants to understand something, more than to get a task done.','Explain why plants look green.'),
+('Validation','k4','The person asks Claude to check their own work.','Is my answer to question 3 right?'),
+('Feedback loop','k5','The person mainly tells Claude what happened when they tried its answer.','I put your formula in my gradebook and it shows an error.'))
+GROUPS=(('K-12 Teachers','School teaching'),('Postsecondary','University and college teaching'),('Other Teachers','Other teaching, such as tutoring'),('Edu Support','Education support'),('Library','Libraries, museums and archives'))
+def figures():
+    u={r['use_case']:r for r in aj('use_case_split')};c={r['pattern'].lower():r for r in aj('collaboration_patterns')};g={r['subsector']:r for r in aj('subsector_patterns')};s={r['subsector']:r['success_rate'] for r in aj('success_rates')};a={r['pattern'].lower():r for r in aj('consumer_vs_api')}
+    PU=(('Coursework','k1'),('Work','k2'),('Personal','k3'));F={}
+    F['purpose']='<figure class="fg"><figcaption class="ct">What people used Claude for</figcaption>'+key(*((k,t) for t,k in PU))+''.join(f'<p class="sl">{l}</p>'+stack([(k,t,round(u[t][f],1)) for t,k in PU]) for l,f in(('Education conversations','education'),('All conversations in the sample','all_tasks')))+'</figure>'
+    F['patterns']='<figure class="fg"><figcaption class="ct">How people worked with Claude</figcaption>'+key(('k1','Education conversations'),('k0','All conversations in the sample'))+'<div class="pt">'+''.join(f'<div><div><h4>{t}</h4><p>{d}</p><p class="eg">“{e}”</p></div><div>{bar(c[t.lower()]["education"],"k1",35)}{bar(c[t.lower()]["all_tasks"],"k0",35)}</div></div>' for t,k,d,e in PAT)+'</div></figure>'
+    F['groups']='<figure class="fg"><figcaption class="ct">Patterns for each group of education tasks</figcaption>'+key(*((k,t) for t,k,_,_ in PAT))+''.join(f'<p class="sl">{l}</p>'+stack([(k,t,g[n][t.lower().replace(" ","_")]) for t,k,_,_ in PAT]) for n,l in GROUPS)+'<details><summary>All the percentages in a table</summary><div class="tw"><table><thead><tr><th>Group of tasks</th>'+''.join(f'<th>{t}</th>' for t,*_ in PAT)+'</tr></thead><tbody>'+''.join(f'<tr><td>{l}</td>'+''.join(f'<td>{pc(g[n][t.lower().replace(" ","_")])}</td>' for t,*_ in PAT)+'</tr>' for n,l in GROUPS)+'</tbody></table></div></details></figure>'
+    row=lambda l,v,cls,top,x='':f'<div class="rw"><span>{l}{x}</span>{bar(v,cls,top)}</div>'
+    F['success']='<figure class="fg"><figcaption class="ct">Share of conversations in which Claude judged the task completed</figcaption>'+row('All conversations in the sample',66.9,'k0',100)+row('Education conversations',76.0,'k1',100)+''.join(row(l,s[n],'k4',100) for n,l in sorted(GROUPS,key=lambda x:-s[x[0]]))+'</figure>'
+    F['countries']='<figure class="fg cn"><figcaption class="ct">Share of each country’s conversations matched to education tasks</figcaption>'+''.join(row(r['country'],r['edu_pct'],'k1',38,f'<small>{r["conversations"]:,} conversations</small>') for r in aj('geographic'))+'</figure>'
+    F['api']='<figure class="fg"><figcaption class="ct">Patterns in the Claude app and through the API, for education only</figcaption>'+key(('k1','Claude app'),('k2','Other software, through the API'))+''.join(f'<div class="rw"><span>{t}</span><div>{bar(a[t.lower()]["claude_ai"],"k1",68)}{bar(a[t.lower()]["api"],"k2",68)}</div></div>' for t,*_ in PAT)+'</figure>'
+    T=aj('top_tasks');F['tasks']='<div class="tw"><table><thead><tr><th>Task</th><th>Share of education conversations</th><th>For coursework</th><th>Judged completed</th></tr></thead><tbody>'+''.join(f'<tr><td>{r["task"]}<br><small>{r["group"]}</small></td><td>{pc(r["share_of_education_pct"])}</td><td>{pc(r["coursework_pct"])}</td><td>{pc(r["success_rate"])}</td></tr>' for r in T)+'</tbody></table></div>'
+    return F
+FIG=figures();figs=lambda t:re.sub(r'<!-- fig:(\w+) -->',lambda m:FIG[m.group(1)],t)
+P['how-people-use-claude-for-education']['body']=figs(P['how-people-use-claude-for-education']['body'])
 REPORTS={'benchmarking-ai-for-teaching':('science-of-learning-benchmark','February 2026'),'ai-education-usage':('how-people-use-claude-for-education','March 2026'),'assessing-complex-competencies':('ai-essay-scoring','March 2026'),'worked-example-fading':('worked-examples-written-by-ai','March 2026')}
 css=(SRC/'site.css').read_text();rcss=(SRC/'report.css').read_text()
 V='' if PREVIEW else '?v='+hashlib.md5((css+rcss).encode()).hexdigest()[:8]  # a new version makes browsers load new styles with a new page
@@ -79,13 +105,20 @@ def report(path,slug,title_line,date,parts,pdf,scripts='',data=False,note=''):
     acts=f'<p class="acts"><a href="/{path}{pdf}">PDF version</a><a href="/{slug}/">Short version</a></p>'
     main=f'<article {var(i)}><div class="hd"><div class="w"><div><p class="tag">Full report, {date}</p><h1>{H(i["title"])}</h1><p class="sub">{title_line}</p>{acts}</div>{i["svg"]}</div></div><div class="w"><div class="rep"><ul class="toc" style="list-style:none;padding-left:0">{toc}</ul>{note}{out}</div></div></article>'
     shell(path,f'{i["title"]}: full report',i['line'],'',main,slug,f'<link rel="stylesheet" href="/assets/report.css{V}">',' data-page="results"' if data else '',scripts)
+def moved(base,tab,orig):
+    write(f'{base}{tab}.html',f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{orig}</title><link rel="canonical" href="{SITE}/{base}"><meta http-equiv="refresh" content="1;url=./{"index.html" if PREVIEW else ""}#{tab}"><script>location.replace("./{"index.html" if PREVIEW else ""}#{tab}"+(location.hash?"-"+location.hash.slice(1):""))</script></head><body><a href="./{"index.html" if PREVIEW else ""}#{tab}">This page has moved</a></body></html>\n')
 TABS=['index','introduction','methods','results','discussion','appendices']
 NAMES={'index':'Abstract','introduction':'Introduction','methods':'Methods','results':'Results','discussion':'Discussion','appendices':'Appendices'};IDS=dict(NAMES,index='abstract')
 IDS={k:('abstract' if k=='index' else k) for k in TABS}
 LIB='https://cdn.jsdelivr.net/npm/'
 for rep,(slug,date) in REPORTS.items():
     parts=[];lib=[];orig='';base=f'studies/{rep}/'
-    for tab in TABS:
+    one=SRC/'reports'/rep/'body.html'
+    if one.exists():   # written as one page, with its figures drawn here
+        s=B(figs(one.read_text()),'html.parser');parts=[(x['id'],x['data-title'],x) for x in s.find_all('section',recursive=False)];orig=json.loads((one.parent/'meta.json').read_text())['first_title']
+        if not PREVIEW:
+            for tab in TABS[1:]:moved(base,tab,orig)
+    for tab in TABS if not one.exists() else []:
         s=B((SRC/'reports'/rep/f'{tab}.html').read_text(),'html.parser')
         for x in s.find_all('script'):
             if x.get('src','').startswith('http') and 'mermaid' not in x['src']:lib.append(x['src'])
@@ -128,13 +161,14 @@ for rep,(slug,date) in REPORTS.items():
         for x in list(b.select('.container,.container-wide,.prose')):x.unwrap()
         parts.append((IDS[tab],NAMES[tab],b))
         if tab!='index' and not PREVIEW:
-            write(f'{base}{tab}.html',f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{orig}</title><link rel="canonical" href="{SITE}/{base}"><meta http-equiv="refresh" content="1;url=./{"index.html" if PREVIEW else ""}#{tab}"><script>location.replace("./{"index.html" if PREVIEW else ""}#{tab}"+(location.hash?"-"+location.hash.slice(1):""))</script></head><body><a href="./{"index.html" if PREVIEW else ""}#{tab}">This page has moved</a></body></html>\n')
+            moved(base,tab,orig)
     charts=any(p[2].find('canvas') for p in parts);mer=any(p[2].select_one('.mermaid') for p in parts)
     lib=list(dict.fromkeys(lib));sc=''.join(f'<script src="{x}"></script>' for x in lib)+('<script>Chart.defaults.layout.padding={left:30,right:14};Chart.defaults.animation=false</script><script src="js/charts.js"></script>' if charts else '')
     if mer:sc+=f'<script src="{LIB}mermaid@11/dist/mermaid.min.js"></script><script>mermaid.initialize({{startOnLoad:true,theme:"neutral"}})</script>'
     report(base,slug,f'First published as “{E(orig)}”.',date,parts,rep+'.pdf',sc+'\n',charts)
     if PREVIEW:
-        for sub in('js','data'):shutil.copytree(ROOT/base/sub,OUT/base/sub,dirs_exist_ok=True)
+        for sub in('js','data'):
+            if (ROOT/base/sub).exists():shutil.copytree(ROOT/base/sub,OUT/base/sub,dirs_exist_ok=True)
         if (ROOT/base/(rep+'.pdf')).exists():shutil.copy(ROOT/base/(rep+'.pdf'),OUT/base)
 def redirect(path,to,label):
     t=to if not PREVIEW else '../'*path.count('/')+to.lstrip('/')+'index.html'

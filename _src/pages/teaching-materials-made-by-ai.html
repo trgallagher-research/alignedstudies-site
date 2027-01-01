@@ -1,6 +1,6 @@
 <!--
 title: Teaching materials made by AI
-line: Investigating whether AI models build evidence-informed teaching practices into teaching materials by default, or only when the prompt asks for them.
+line: Investigating how many evidence-informed teaching practices an AI model builds into teaching materials by default, and how the prompt changes this.
 status: finished
 date: December 2026
 background: #1f3fd6
@@ -8,13 +8,14 @@ text: #fff
 -->
 <svg viewBox="15 0 150 150" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><circle cx="40" cy="25" r="19" fill="#ffc629" stroke="#fff" stroke-width="3"/><circle cx="90" cy="25" r="19" fill="#ffc629" stroke="#fff" stroke-width="3"/><circle cx="140" cy="25" r="19" fill="#ffc629" stroke="#fff" stroke-width="3"/><circle cx="40" cy="75" r="19" fill="#ffc629" stroke="#fff" stroke-width="3"/><circle cx="90" cy="75" r="19" fill="none" stroke="#fff" stroke-width="3"/><circle cx="140" cy="75" r="19" fill="none" stroke="#fff" stroke-width="3"/><circle cx="40" cy="125" r="19" fill="none" stroke="#fff" stroke-width="3"/><circle cx="90" cy="125" r="19" fill="none" stroke="#fff" stroke-width="3"/><circle cx="140" cy="125" r="19" fill="none" stroke="#fff" stroke-width="3"/></svg>
 <!-- body -->
-<p>Many teachers now use AI to make lesson plans, quizzes and homework. Whether those materials use evidence-informed teaching practices, such as retrieval practice (asking students to recall what they have learned) and spacing (returning to it over time), may depend on how the prompt is written.</p>
-<p>In this study, an AI model was prompted to make four everyday teaching materials (a lesson plan, a quiz, a revision timetable and a homework sheet), and each response was checked for nine of these practices.</p>
-<p>With a plain prompt, 46% of the practices were built into the materials. Adding one sentence that asked for evidence-informed material raised this to 61%. A response can also mention a practice without using it, for example by recommending spacing and then giving a timetable that has none. With the added sentence, mentions rose much further than use, from 27% to 66%. When the prompt named the practices, 98% were built in.</p>
+<p>Many teachers now <a href="https://news.gallup.com/poll/691967/three-teachers-weekly-saving-six-weeks-year.aspx">use AI to prepare their lessons</a>. Whether the materials it makes use evidence-informed teaching practices, such as retrieval practice (asking students to recall what they have learned) and spacing (returning to it over time), may depend on how the prompt is written.</p>
+<p>In this study, an AI model was prompted to make a lesson plan, a quiz, a revision timetable and a homework sheet. Each was requested in four ways, five times each. The responses were checked for nine practices recommended in published guidance for teachers, which are retrieval practice, spacing, mixing related types of question, asking students to explain why, concrete examples, worked examples, checking understanding, feedback on how to improve, and pairing words with diagrams.</p>
+<p>With a plain prompt, responses used 46% of the nine practices on average, or about four. Adding one sentence that asked for evidence-informed teaching raised this to 61%. Asking first what research suggests, and then sending the plain prompt, gave 46% again. When the prompt described all nine practices and asked for them to be built in, responses used 98%.</p>
+<p>A response can also mention a practice without using it. With the added sentence, four of the five homework sheets mentioned spacing and none of them included it. Across all the materials, that sentence raised mentions from 27% to 66%, a larger rise than the rise in use.</p>
 <div class="use">
 <h2>In practice</h2>
-<p>In this study, naming the teaching practices in the prompt worked much better than asking for “evidence-informed” material, so it is worth naming the ones you want.</p></div>
+<p>Describing each teaching practice in the prompt, and asking for it to be built in, put far more of them into the materials than asking for “evidence-informed” teaching. The study did not test whether this made the materials better or helped students learn.</p></div>
 <h2>Data</h2>
 <p>The prompts were written for this study, and the materials were all made by AI.</p>
 <h2>Method and limits</h2>
-<p>This is a pilot of 80 responses from one small model, Claude Haiku 5.5. The coding was done by AI models, and not every task calls for all nine practices.</p>
+<p>This is a pilot of 80 responses from one small model, Claude Haiku 5.5. Another AI model, Claude Sonnet 5.5, decided which practices each response mentioned or used. Claude Haiku 5.5 repeated the check and agreed on 91% of the decisions about use, and no person checked them. Not every task calls for all nine practices. With a plain prompt, use ranged from 29% for homework sheets to 71% for lesson plans.</p>
