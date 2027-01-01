@@ -44,8 +44,8 @@ meta=lambda i:f'{STATUS[i["status"]]}, {i["date"]}'
 var=lambda i:f'style="--b:{i["background"]};--f:{i["text"]}"'
 def card(i,art=True,big=False):
     return f'<a class="cv {"big " if big else ""}{i["status"]}" {var(i)} href="/{i["slug"]}/">{i["svg"] if art else ""}<span><b>{H(i["title"])}</b>{"<em>"+i["line"]+"</em>" if art else ""}<small>{meta(i)}</small></span></a>'
-HOME='<h1>AlignED Studies</h1><p class="lead">Research and ideas on AI, education and alignment.</p>'
-DESC='Research and ideas on AI, education and alignment, by Timothy Gallagher.'
+HOME='<h1>AlignED Studies</h1><p class="lead">Research and ideas on AI and education, including AI alignment and educational alignment.</p>'
+DESC='Research and ideas on AI and education, including AI alignment and educational alignment, by Timothy Gallagher.'
 shell('',None,DESC,'covers','<div class="w home">'+HOME+''.join(f'<section><h2 class="gh">{t}</h2><div class="wall g{g}">'+''.join(card(P[s],True,g==0 and n<2) for n,s in enumerate(l))+'</div></section>' for g,(t,l) in enumerate(groups))+'</div>')
 rows=sorted(P.values(),key=lambda i:i['when'],reverse=True)
 shell('list/','All studies and ideas',DESC,'list','<div class="w home">'+HOME+'<ul class="ls">'+''.join(f'<li class="{i["status"]}"><a href="/{i["slug"]}/"><i style="--b:{i["background"]}"></i><span><b>{i["title"]}</b><em>{i["line"]}</em></span><small>{STATUS[i["status"]]}</small><small>{i["date"]}</small></a></li>' for i in rows)+'</ul></div>')
@@ -53,7 +53,7 @@ for _,l in groups:
     for n,s in enumerate(l):
         i=P[s];nx=[P[l[(n+j)%len(l)]] for j in(1,2)]
         shell(s+'/',i['title'],i['line'],'',f'<article {var(i)}><div class="hd {i["status"]}"><div class="w"><div><p class="tag">{meta(i)}</p><h1>{H(i["title"])}</h1><p class="sub">{i["line"]}</p></div>{i["svg"]}</div></div><div class="w"><div class="body">{i["body"]}</div><div class="nx">{"".join(card(x,False) for x in nx)}</div></div></article>',s)
-for s,t,d in(('tools','Tools','Tools built for research and teaching.'),('about','About','Independent research on AI, education and alignment by Timothy Gallagher.')):
+for s,t,d in(('tools','Tools','Tools built for research and teaching.'),('about','About','Independent research on AI and education, including AI alignment and educational alignment, by Timothy Gallagher.')):
     shell(s+'/',t,d,s,(SRC/f'{s}.html').read_text())
 def report(path,slug,title_line,date,parts,pdf,scripts='',data=False,note=''):
     """parts: list of (id, heading, BeautifulSoup contents). Writes one long page with a contents list."""
