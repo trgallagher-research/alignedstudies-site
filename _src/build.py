@@ -5,7 +5,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup as B
 SRC=Path(__file__).parent;ROOT=SRC.parent;PREVIEW=len(sys.argv)>1;OUT=Path(sys.argv[1]) if PREVIEW else ROOT
 SITE='https://alignedstudies.org';E=html.escape
-STATUS={'finished':'Finished study','progress':'Study in progress','idea':'Idea'}
+STATUS={'finished':'Study','progress':'Study in progress','idea':'Idea'}
 MONTHS='January February March April May June July August September October November December'.split()
 groups=json.loads((SRC/'order.json').read_text())
 def load(slug):
