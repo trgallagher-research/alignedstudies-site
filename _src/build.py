@@ -5,14 +5,25 @@ from pathlib import Path
 from bs4 import BeautifulSoup as B
 SRC=Path(__file__).parent;ROOT=SRC.parent;PREVIEW=len(sys.argv)>1;OUT=Path(sys.argv[1]) if PREVIEW else ROOT
 SITE='https://alignedstudies.org';E=html.escape
-STATUS={'finished':'Finished study','progress':'Study in progress','idea':'Idea','earlier':'Earlier report'}
+STATUS={'finished':'Finished study','progress':'Study in progress','idea':'Idea'}
 MONTHS='January February March April May June July August September October November December'.split()
 groups=json.loads((SRC/'order.json').read_text())
 def load(slug):
     t=(SRC/'pages'/f'{slug}.html').read_text();head,rest=t.split('-->\n',1);svg,body=rest.split('<!-- body -->\n',1)
     d=dict(l.split(': ',1) for l in head.splitlines()[1:] if l.strip());d.update(slug=slug,svg=svg.strip(),body=body.strip());m,y=d['date'].split();d['when']=(int(y),MONTHS.index(m));return d
 P={s:load(s) for _,l in groups for s in l}
-REPORTS={'benchmarking-ai-for-teaching':('ai-on-brain-myths-and-teacher-exams','February 2026'),'ai-education-usage':('how-people-use-claude-for-education','March 2026'),'assessing-complex-competencies':('ai-essay-scoring','March 2026'),'worked-example-fading':('worked-examples-written-by-ai','March 2026')}
+def composite():
+    """Ranks the models that took all three tests: brain myths 25%, classroom scenarios 25%, certification exams 50%."""
+    r=lambda f:{x['model']:x for x in json.loads((ROOT/f'studies/benchmarking-ai-for-teaching/data/{f}_scores.json').read_text())['results']}
+    n,s,p=r('neuromyths'),r('scenarios'),r('pedagogy');out=[]
+    for m in set(n)&set(s)&set(p):
+        a,b,c=100*n[m]['correct']/n[m]['total_items'],100*s[m]['raw_score']/s[m]['max_score'],p[m]['pedagogy_total_pct'];out.append((round(.25*a+.25*b+.5*c,1),m,a,b,c))
+    return sorted(out,key=lambda x:(-x[0],x[1]))
+CS=composite()
+RANKING='<ol class="rk">'+''.join(f'<li title="Brain myths {a:.0f}%, classroom scenarios {b:.0f}%, certification exams {c:.0f}%"><span>{1+sum(x[0]>t for x in CS)}</span><b>{m.replace("(Thinking)","(thinking)")}</b><u><i style="width:{t}%"></i></u><strong>{t}</strong></li>' for t,m,a,b,c in CS)+'</ol>'
+BARS='<svg viewBox="0 0 290 140" aria-hidden="true" preserveAspectRatio="xMinYMid meet">'+''.join(f'<rect x="{10+j*11.8:.1f}" y="{135-t*1.25:.1f}" width="7" height="{t*1.25:.1f}" fill="#1f3fd6"/>' for j,(t,*_) in enumerate(CS))+'</svg>'
+b=P['science-of-learning-benchmark'];b['svg']=BARS;b['body']=b['body'].replace('<!-- ranking -->',RANKING)
+REPORTS={'benchmarking-ai-for-teaching':('science-of-learning-benchmark','February 2026'),'ai-education-usage':('how-people-use-claude-for-education','March 2026'),'assessing-complex-competencies':('ai-essay-scoring','March 2026'),'worked-example-fading':('worked-examples-written-by-ai','March 2026')}
 css=(SRC/'site.css').read_text();rcss=(SRC/'report.css').read_text()
 made=[]
 def write(path,text):
@@ -126,7 +137,7 @@ for rep,(slug,date) in REPORTS.items():
 def redirect(path,to,label):
     t=to if not PREVIEW else '../'*path.count('/')+to.lstrip('/')+'index.html'
     write(path,f'<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><title>{label}</title><link rel="canonical" href="{SITE}{to}"><meta http-equiv="refresh" content="0;url={t}"></head><body><a href="{t}">This page has moved</a></body></html>\n')
-if not PREVIEW:redirect('studies/','/list/','All studies and ideas');redirect('thesis/','/about/','About')
+if not PREVIEW:redirect('studies/','/list/','All studies and ideas');redirect('thesis/','/about/','About');redirect('ai-on-brain-myths-and-teacher-exams/','/science-of-learning-benchmark/',P['science-of-learning-benchmark']['title'])
 a=SRC/'reports'/'ai-assessment'
 if (a/'body.html').exists():
     s=B((a/'body.html').read_text(),'html.parser');parts=[(x['id'],x['data-title'],x) for x in s.find_all('section',recursive=False)]
@@ -136,7 +147,7 @@ if (a/'body.html').exists():
     if PREVIEW and p.exists():shutil.copy(p,OUT/'ai-assessment-of-student-work/report/')
 if not PREVIEW:
     shell('404.html','Page not found','This page does not exist.','','<div class="w"><div class="body"><h1 style="font-size:60px">Page not found</h1><p style="margin-top:20px">The <a href="/list/">list of studies and ideas</a> has everything on the site.</p></div></div>')
-    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{p}</loc></url>' for p in made if (p=='' or p.endswith('/')) and p not in('studies/','thesis/'))+'</urlset>\n')
+    (OUT/'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{SITE}/{p}</loc></url>' for p in made if (p=='' or p.endswith('/')) and p not in('studies/','thesis/','ai-on-brain-myths-and-teacher-exams/'))+'</urlset>\n')
 A=OUT/'assets';A.mkdir(exist_ok=True)
 (A/'site.css').write_text(re.sub(r'^@font-face.*\n','',css) if PREVIEW else css);(A/'report.css').write_text(rcss)
 (A/'icon.svg').write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path fill="#f0432b" d="M0 0h32v32H0z"/><path fill="#151515" d="M6 6h8v8H6zM18 6h8v8h-8zM6 18h8v8H6z"/><path fill="#fff" d="M18 18h8v8h-8z"/></svg>\n')
