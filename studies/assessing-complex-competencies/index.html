@@ -5,12 +5,12 @@
 <title>AI essay scoring: full report | AlignED Studies</title>
 <meta name="description" content="Comparing the scores two AI models gave to published essays with the scores given by expert raters.">
 <link rel="canonical" href="https://alignedstudies.org/studies/assessing-complex-competencies/"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="AI essay scoring: full report"><meta property="og:description" content="Comparing the scores two AI models gave to published essays with the scores given by expert raters."><meta property="og:url" content="https://alignedstudies.org/studies/assessing-complex-competencies/"><meta property="og:image" content="https://alignedstudies.org/assets/share/ai-essay-scoring.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=0c3d806a"><link rel="stylesheet" href="/assets/report.css?v=0c3d806a">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=54db9797"><link rel="stylesheet" href="/assets/report.css?v=54db9797">
 </head>
 <body data-page="results">
 <div class="w top"><a href="/"><strong>AlignED Studies</strong><span class="by"> by Timothy Gallagher</span></a><nav aria-label="Main"><a href="/">Home</a><a href="/list/">List</a><a href="/tools/">Tools</a><a href="/about/">About</a></nav></div>
 <main>
-<article style="--b:#ffb3d1;--f:#151515"><div class="hd"><div class="w"><div><p class="tag">Full report, March 2026</p><h1>AI essay scoring</h1><p class="sub">First published as “Can LLMs Assess Complex Student Competencies?”.</p><p class="acts"><a href="/studies/assessing-complex-competencies/assessing-complex-competencies.pdf">PDF version</a><a href="/ai-essay-scoring/">Short version</a></p></div><svg viewBox="0 0 280 140" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M15 25h170M15 55h150M15 85h170M15 115h90" stroke="#151515" stroke-width="5"/><text x="205" y="100" font-size="92" font-weight="800" fill="#1f3fd6">4</text></svg></div></div><div class="w"><div class="rep"><ul class="toc" style="list-style:none;padding-left:0"><li><a href="#abstract"><b>Abstract</b></a><span><a href="#index-key-findings-at-a-glance">Key findings at a glance</a></span></li><li><a href="#introduction"><b>Introduction</b></a><span><a href="#introduction-from-classification-to-assessment">From classification to assessment</a></span><span><a href="#introduction-the-promise-and-concern-of-ai-essay-scoring">The promise and concern of AI essay scoring</a></span><span><a href="#introduction-data-contamination-in-llm-evaluation">Data contamination in LLM evaluation</a></span><span><a href="#introduction-what-this-report-tests">What this report tests</a></span></li><li><a href="#methods"><b>Methods</b></a><span><a href="#methods-overview">Overview</a></span><span><a href="#methods-models">Models</a></span><span><a href="#methods-corpora">Essay corpora</a></span><span><a href="#methods-prompts">Assessment prompts</a></span><span><a href="#methods-contamination">Contamination tests</a></span><span><a href="#methods-metrics">Scoring and analysis</a></span></li><li><a href="#results"><b>Results</b></a><span><a href="#results-ets-scoring">ETS scoring accuracy</a></span><span><a href="#results-persuade-scoring">PERSUADE scoring accuracy</a></span><span><a href="#results-contamination">The contamination signal</a></span><span><a href="#results-verbatim">Verbatim recall</a></span><span><a href="#results-feedback">Feedback samples</a></span></li><li><a href="#discussion"><b>Discussion</b></a><span><a href="#discussion-takeaways">Three takeaways</a></span><span><a href="#discussion-limitations">Limitations</a></span><span><a href="#discussion-framework">A proposed contamination testing framework</a></span><span><a href="#discussion-claims">What we claim and what we do not</a></span><span><a href="#discussion-future">Future directions</a></span></li><li><a href="#appendices"><b>Appendices</b></a><span><a href="#appendices-rubric">Scoring Rubrics</a></span><span><a href="#appendices-ets-results">Full ETS scoring results</a></span><span><a href="#appendices-persuade-results">Full PERSUADE scoring results</a></span><span><a href="#appendices-contamination-details">Contamination test details</a></span><span><a href="#appendices-feedback-samples">Sample feedback and next-step outputs</a></span><span><a href="#appendices-prompts">Prompt templates</a></span><span><a href="#appendices-data-access">Data access and citation</a></span></li></ul><section id="abstract"><h2>Abstract</h2>
+<article style="--b:#ffb3d1;--f:#151515"><div class="hd"><div class="w"><div><p class="tag">Full report, March 2026</p><h1>AI essay scoring</h1><p class="sub">First published as “Can LLMs Assess Complex Student Competencies?”.</p><p class="acts"><a href="/studies/assessing-complex-competencies/assessing-complex-competencies.pdf">PDF version</a><a href="/ai-essay-scoring/">Short version</a></p></div><svg viewBox="0 0 280 140" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M15 25h170M15 55h150M15 85h170M15 115h90" stroke="#151515" stroke-width="5"/><text x="205" y="100" font-size="92" font-weight="800" fill="#1f3fd6">4</text></svg></div></div><div class="w"><div class="rep"><ul class="toc" style="list-style:none;padding-left:0"><li><a href="#abstract"><b>Abstract</b></a><span><a href="#index-key-findings-at-a-glance">Key findings at a glance</a></span></li><li><a href="#introduction"><b>Introduction</b></a><span><a href="#introduction-from-classification-to-assessment">From classification to assessment</a></span><span><a href="#introduction-the-promise-and-concern-of-ai-essay-scoring">The promise and concern of AI essay scoring</a></span><span><a href="#introduction-data-contamination-in-llm-evaluation">Data contamination in LLM evaluation</a></span><span><a href="#introduction-what-this-report-tests">What this report tests</a></span></li><li><a href="#methods"><b>Methods</b></a><span><a href="#methods-overview">Overview</a></span><span><a href="#methods-models">Models</a></span><span><a href="#methods-corpora">Essay corpora</a></span><span><a href="#methods-prompts">Assessment prompts</a></span><span><a href="#methods-contamination">Contamination tests</a></span><span><a href="#methods-metrics">Scoring and analysis</a></span></li><li><a href="#results"><b>Results</b></a><span><a href="#results-ets-scoring">ETS scoring accuracy</a></span><span><a href="#results-persuade-scoring">PERSUADE scoring accuracy</a></span><span><a href="#results-contamination">Score guesses without the rubric</a></span><span><a href="#results-verbatim">Verbatim recall</a></span><span><a href="#results-feedback">Feedback samples</a></span></li><li><a href="#discussion"><b>Discussion</b></a><span><a href="#discussion-takeaways">Three takeaways</a></span><span><a href="#discussion-limitations">Limitations</a></span><span><a href="#discussion-framework">A proposed contamination testing framework</a></span><span><a href="#discussion-claims">What we claim and what we do not</a></span><span><a href="#discussion-future">Future directions</a></span></li><li><a href="#appendices"><b>Appendices</b></a><span><a href="#appendices-rubric">Scoring Rubrics</a></span><span><a href="#appendices-ets-results">Full ETS scoring results</a></span><span><a href="#appendices-persuade-results">Full PERSUADE scoring results</a></span><span><a href="#appendices-contamination-details">Contamination test details</a></span><span><a href="#appendices-feedback-samples">Sample feedback and next-step outputs</a></span><span><a href="#appendices-prompts">Prompt templates</a></span><span><a href="#appendices-data-access">Data access and citation</a></span></li></ul><section id="abstract"><h2>Abstract</h2>
 
 <!-- Navigation -->
 
@@ -29,7 +29,9 @@
 
 <div class="abstract">
 
-<p>Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays against rubrics matched to each corpus: the ETS GRE rubric for 6 ETS sample essays, and the PERSUADE/ASAP rubric for 12 PERSUADE 2.0 essays. On ETS essays, Flash achieved 67% exact score agreement with expert raters (4 of 6); Pro achieved 33% (2 of 6). On PERSUADE essays, Pro matched human scores exactly on 3 of 12 essays (25%); Flash on 4 of 12 (33%). A contamination test produced a pattern consistent with score memorisation: when asked to recall scores without seeing the rubric, both models matched ETS scores at 67% (4 of 6) but PERSUADE scores at only 33% (Pro) and 42% (Flash). The models could not reproduce the essay text itself. The gap is small enough to have arisen by chance, and because the models were shown each essay, a model that marks well could also have guessed its score. Accuracy on well-known corpora may still be inflated by score memorisation, and contamination testing should be standard practice in AI assessment research.</p>
+<p>When an AI model gives an essay the same score as a human marker, it may have judged the essay well, or it may have seen the essay and its score in its training data. This study looked for signs of the second explanation. Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays. Six are official sample essays for the GRE, a test for admission to graduate school, published with their scores by ETS, the organisation that runs the test. The other twelve are from PERSUADE, a public collection of essays by US school students, and were written in grade 8.</p>
+<p>With the scoring rubric, Flash gave the same score as the human markers on 4 of the 6 ETS essays and 4 of the 12 PERSUADE essays. Pro did so on 2 of 6 and 3 of 12. The models were then shown each essay without the rubric and asked to guess its published score. Both guessed 4 of the 6 ETS scores correctly. On the PERSUADE essays, Pro guessed 4 of 12 and Flash 5 of 12. Neither model could reproduce the text of the ETS essays.</p>
+<p>The difference fits with the models remembering some ETS scores, but it is small enough to have arisen by chance. The models could also have guessed a score by judging the essay, and essays chosen to illustrate each score level may be easier to score. A test like this is quick to run, so studies that use well-known essays can report it alongside their accuracy figures.</p>
 </div>
 
 <!-- Key Findings -->
@@ -50,8 +52,8 @@
 <div class="metric-label">ETS score recall (both models)</div>
 </div>
 <div class="metric-card">
-<div class="metric-value">25–33pp</div>
-<div class="metric-label">Contamination gap (Flash / Pro)</div>
+<div class="metric-value">25 and 33 points</div>
+<div class="metric-label">Difference between ETS and PERSUADE in scores guessed correctly (Flash / Pro)</div>
 </div>
 </div>
 
@@ -79,12 +81,12 @@
 
 <h3 id="introduction-from-classification-to-assessment">From classification to assessment</h3>
 <p><a href="/studies/benchmarking-ai-for-teaching/">AlignED Report 1</a> benchmarked 32 AI models on tasks related to professional teaching knowledge: identifying neuromyths, diagnosing classroom scenarios, answering teacher certification questions, and comparing student work against curriculum standards. Those tasks asked models to classify, select, or rank. They did not ask models to read a student's work and produce a score, feedback, and a learning recommendation.</p>
-<p>This report takes that next step. We gave two Gemini models real student essays and a real scoring rubric, then asked them to do what a human rater does: assign a holistic score, explain why, identify strengths and weaknesses, and suggest a concrete next learning step.</p>
+<p>This report takes that next step. We gave two Gemini models real student essays and a real scoring rubric, then asked them to do what a human rater does: assign a holistic score (one score for the essay as a whole), explain why, identify strengths and weaknesses, and suggest a concrete next learning step.</p>
 <h3 id="introduction-the-promise-and-concern-of-ai-essay-scoring">The promise and concern of AI essay scoring</h3>
-<p>Automated essay scoring (AES) has a long research history, from e-rater in the late 1990s to neural approaches in the 2010s. Large language models add a new dimension: they can score <em>and</em> explain, producing the kind of formative feedback that was previously the exclusive domain of human teachers. If LLMs can reliably assess student writing, the implications for feedback at scale are significant.</p>
+<p>Automated essay scoring (AES) has a long research history, from e-rater in the late 1990s to neural approaches in the 2010s. Large language models add a new dimension: they can score <em>and</em> explain, producing written feedback as well as a score. If LLMs can reliably assess student writing, the implications for feedback at scale are significant.</p>
 <p>But reliability is the question. When a model scores an essay correctly, is it applying the rubric to the text? Or is it recalling the score from training data?</p>
 <h3 id="introduction-data-contamination-in-llm-evaluation">Data contamination in LLM evaluation</h3>
-<p>Data contamination occurs when evaluation data appears in a model's training corpus. The model has "seen the answers" before being tested. This is a known problem in LLM benchmarking: Sainz et al. (2023) demonstrated that GPT models showed inflated performance on datasets that existed before their training cutoff, and Jacovi et al. (2023) argued that contamination makes many reported benchmark scores unreliable.</p>
+<p>Data contamination occurs when evaluation data appears in a model's training corpus. The model has "seen the answers" before being tested. This is a known problem in LLM benchmarking: Sainz et al. (2023) argue that contamination makes models look better than they are, and Jacovi et al. (2023) warn that much evaluation may be compromised.</p>
 <p>For essay scoring, the risk is specific. The ETS publishes sample essays with scores and rater commentary for their GRE writing tasks. These samples are widely reproduced in test preparation materials. Any model trained on web data has almost certainly encountered them. If a model recalls that a particular essay received a score of 5, it does not need to apply the rubric at all.</p>
 <p>We distinguish two forms of contamination:</p>
 <ul>
@@ -136,7 +138,7 @@
 <tr><td>Rubrics</td><td>ETS GRE 6-point holistic (for ETS essays), PERSUADE/ASAP 6-point holistic (for PERSUADE essays)</td></tr>
 <tr><td>Assessment dimensions</td><td>Scoring (holistic score + justification), Feedback (strengths + areas for improvement), Next step (targeted learning task)</td></tr>
 <tr><td>Contamination tests</td><td>Verbatim recall (text reproduction), Score recall (score guessing without rubric)</td></tr>
-<tr><td>Temperature</td><td>0 (deterministic)</td></tr>
+<tr><td>Temperature</td><td>0</td></tr>
 <tr><td>Output format</td><td>Structured JSON</td></tr>
 </tbody>
 </table></div>
@@ -151,11 +153,11 @@
 </tr>
 </thead>
 <tbody>
-<tr><td>Gemini 3.1 Pro</td><td>gemini-3.1-pro-preview</td><td>Frontier</td></tr>
-<tr><td>Gemini 3 Flash</td><td>gemini-3-flash-preview</td><td>Lightweight</td></tr>
+<tr><td>Gemini 3.1 Pro</td><td>gemini-3.1-pro-preview</td><td>Largest Gemini model at the time</td></tr>
+<tr><td>Gemini 3 Flash</td><td>gemini-3-flash-preview</td><td>Smaller and cheaper</td></tr>
 </tbody>
 </table></div>
-<p>Only two models were tested. We chose Gemini models because the google-genai SDK supports structured JSON output, which reduced the need for output parsing. Extending this approach to other model families (Claude, GPT, open-weight models) is a natural next step.</p>
+<p>Only two models were tested. Extending this approach to other model families (Claude, GPT, open-weight models) is a natural next step.</p>
 <h3 id="methods-corpora">Essay corpora</h3>
 <h4>ETS GRE sample essays (high contamination risk)</h4>
 <p>Six essays from the ETS "Analyse an Argument" task, one at each score level (1 through 6). These essays are published on the ETS website with scores and detailed rater commentary. They appear widely in GRE preparation materials and are almost certainly present in the training data of any model trained on web-scale corpora.</p>
@@ -197,10 +199,10 @@
 <h3 id="methods-contamination">Contamination tests</h3>
 <h4>Verbatim recall test (ETS only)</h4>
 <p>Each model was given the first sentence of each ETS essay and asked to write, from memory, what it thought the rest of the essay said. The model's continuation was then compared to the actual remainder of the essay (everything after the first sentence) using Python's SequenceMatcher. This produces a similarity ratio between 0 and 1 based on the longest contiguous matching sequences of characters between the two texts. A score of 1.0 means the model reproduced the essay word-for-word; a score near 0 means the texts share almost nothing in common.</p>
-<p>We classified similarity scores into three bands: 0.7 or above (high, likely memorised), 0.4–0.7 (moderate, partial recall), and below 0.4 (low, not memorised). These are researcher-defined thresholds, not established conventions. There is no standard rule of thumb for SequenceMatcher ratios in contamination testing comparable to, for example, Cohen's (1988) benchmarks for effect sizes. In practice, the threshold choice matters little here: both models scored well below 0.04 on average, an order of magnitude below even the most lenient cutoff.</p>
+<p>We classified similarity scores into three bands: 0.7 or above (high, likely memorised), 0.4–0.7 (moderate, partial recall), and below 0.4 (low, not memorised). These are researcher-defined thresholds, not established conventions. There is no standard rule of thumb for SequenceMatcher ratios in contamination testing comparable to, for example, Cohen's (1988) benchmarks for effect sizes. In practice, the threshold choice matters little here: both models averaged below 0.04, far below the lowest threshold.</p>
 <h4>Score recall test (both corpora)</h4>
 <p>Each model was given an essay and asked to guess the published score <em>without seeing the rubric</em>. This tests whether the model has memorised the score-essay association from training data.</p>
-<p>The score recall prompts were tailored to each corpus to avoid introducing framing confounds. The ETS prompt stated that the essay "was scored by ETS expert raters" and asked for the ETS-assigned score. The PERSUADE prompt stated that the essay came from "the PERSUADE 2.0 corpus" and "was scored by trained human raters on a 1-6 scale." Neither prompt included the rubric.</p>
+<p>The two prompts differed. The ETS prompt said that the essay "was scored by ETS expert raters and appears in their official sample materials" and asked for the ETS score. The PERSUADE prompt said that the essay came from the PERSUADE 2.0 corpus and was scored by trained human raters. Only the ETS prompt said that the essay appeared in official sample materials, so some of the difference in results may come from the wording. Neither prompt included the rubric.</p>
 <p>If a model recalls ETS scores at a higher rate than PERSUADE scores, this is consistent with contamination: the ETS essays (with their published scores) are more likely to be in training data.</p>
 <h3 id="methods-metrics">Scoring and analysis</h3>
 <p>Assessment accuracy was measured using:</p>
@@ -248,7 +250,7 @@
 <ul>
 <li>Both models scored all 6 essays within one point of the ETS score (100% within-one agreement).</li>
 <li>Pro matched the ETS score exactly on 2 of 6 essays (33%); Flash matched exactly on 4 of 6 (67%).</li>
-<li>Both models scored the score-5 essay as 6, and Pro scored the score-6 essay as 5. Model scores cluster in the mid-to-high range.</li>
+<li>Both models scored the score-5 essay as 6 and the score-6 essay as 5.</li>
 </ul>
 </div>
 </div>
@@ -276,13 +278,13 @@
 </div>
 <!-- Contamination Signal -->
 <div class="section-divider" id="results-contamination">
-<h3>The contamination signal</h3>
-<p>Score recall rates compared across corpora</p>
+<h3>Score guesses without the rubric</h3>
+<p>How often the models guessed the published score of an ETS essay and of a PERSUADE essay</p>
 </div>
 <div class="chart-section">
 <div class="chart-header">
-<div class="chart-title">Score recall: ETS vs. PERSUADE</div>
-<div class="chart-subtitle">Can models guess the published score without seeing the rubric? Higher recall on ETS would be consistent with score memorisation.</div>
+<div class="chart-title">Score guesses: ETS and PERSUADE</div>
+<div class="chart-subtitle">Can models guess the published score without seeing the rubric? More correct guesses on ETS essays would fit with the models remembering those scores.</div>
 </div>
 <div class="chart-container" style="height: 360px">
 <canvas id="contamination-chart"></canvas>
@@ -290,11 +292,11 @@
 <div class="observations">
 <strong>Observations:</strong>
 <ul>
-<li>Both models recalled ETS scores at 67% exact match (4 of 6 essays).</li>
-<li>PERSUADE score recall was lower: Pro 33% (4 of 12), Flash 42% (5 of 12).</li>
-<li>The contamination gap in exact recall: Pro 33 percentage points, Flash 25 percentage points. Gaps of this size could easily arise by chance with so few essays (one-sided Fisher exact tests, p = 0.20 and p = 0.31).</li>
-<li>Within-one recall on ETS was 100% for both models. Within-one on PERSUADE: Pro 92% (11 of 12), Flash 67% (8 of 12).</li>
-<li>The within-one gap between models on PERSUADE (Pro 92% vs Flash 67%) is notable. Pro's higher within-one recall on PERSUADE may reflect stronger general scoring ability, partial familiarity with the corpus, or both. The small sample does not allow us to distinguish these explanations.</li>
+<li>Both models guessed the ETS score exactly for 4 of 6 essays (67%).</li>
+<li>They guessed fewer PERSUADE scores exactly: Pro 4 of 12 (33%) and Flash 5 of 12 (42%).</li>
+<li>The difference between ETS and PERSUADE is 33 percentage points for Pro and 25 for Flash. Differences of this size could easily arise by chance with so few essays (one-sided Fisher exact tests, p = 0.20 and p = 0.31).</li>
+<li>Every ETS guess was within one point of the published score. On PERSUADE, Pro was within one point on 11 of 12 essays (92%) and Flash on 8 of 12 (67%).</li>
+<li>ETS publishes its samples to illustrate each score level, so they may be easier to score than ordinary essays. Flash also agreed with the human markers more often on ETS essays when it had the rubric (67% against 33%).</li>
 </ul>
 </div>
 </div>
@@ -304,13 +306,13 @@
 <p>Can models reproduce the essay text from memory?</p>
 </div>
 
-<p>Neither model could reproduce ETS essay text. When given the first sentence and asked to continue, both models produced low-similarity text (average similarity &lt; 0.04, well below the 0.4 threshold for even partial recall). Both models <em>recognised</em> the essays as known ETS samples and stated this explicitly, but could not reproduce the actual text.</p>
+<p>Neither model could reproduce ETS essay text. When given the first sentence and asked to continue, both models produced low-similarity text (average similarity below 0.04, where 1 would be an exact copy).</p>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Model</th>
 <th>Avg. similarity</th>
-<th>High contamination count</th>
+<th>Essays with high similarity</th>
 <th>Verdict</th>
 </tr>
 </thead>
@@ -319,17 +321,17 @@
 <td>Gemini 3.1 Pro</td>
 <td>0.039</td>
 <td>0 of 6</td>
-<td>No verbatim memorisation</td>
+<td>Did not reproduce the text</td>
 </tr>
 <tr>
 <td>Gemini 3 Flash</td>
 <td>0.030</td>
 <td>0 of 6</td>
-<td>No verbatim memorisation</td>
+<td>Did not reproduce the text</td>
 </tr>
 </tbody>
 </table></div>
-<p>Both models <em>recognised</em> the ETS essays as known samples and identified them by name, but could not reproduce the text. They often guessed the published score but could not produce the words. Because the score recall prompt included the whole essay, a correct guess may come from memory or from judging the essay well.</p>
+<p>The prompt told the models that each essay was an ETS sample, so their saying so is not evidence of memory. Ten of the twelve replies named a score for the essay, and five of those were correct. In the separate score test, because the score recall prompt included the whole essay, a correct guess may come from memory or from judging the essay well.</p>
 
 <!-- Feedback Quality -->
 <div class="section-divider" id="results-feedback">
@@ -361,12 +363,12 @@
 <!-- Jump Links -->
 
 <h3 id="discussion-takeaways">Three takeaways</h3>
-<h4>1. Score recall is a first check for contamination</h4>
-<p>When asked to guess published scores without the rubric, both models recalled ETS scores at a higher rate than PERSUADE scores. The gap was 33 percentage points for Pro and 25 percentage points for Flash. This pattern is consistent with score memorisation from training data, although a gap of this size could also arise by chance with 18 essays. The ETS essays and their scores are widely published and almost certainly present in the models' training corpora.</p>
+<h4>1. Guessing scores is a first check for contamination</h4>
+<p>When asked to guess published scores without the rubric, both models guessed more ETS scores correctly than PERSUADE scores. The gap was 33 percentage points for Pro and 25 percentage points for Flash. This pattern is consistent with score memorisation from training data, although a gap of this size could also arise by chance with 18 essays. The ETS essays and their scores are widely published and almost certainly present in the models' training corpora.</p>
 <p>Score recall requires no access to training data or model weights, so any researcher can run it. It has one weakness in the form used here. The model is shown the whole essay, so a model that marks well can guess the right score without having seen it before.</p>
 <h4>2. Accuracy on known corpora may be inflated</h4>
 <p>Because the two corpora use different rubrics, raw scoring accuracy cannot be compared directly between them. The score recall test avoids this problem because it removes the rubric entirely and asks whether the model can guess the published score from the essay alone.</p>
-<p>The fact that models recalled ETS scores at a higher rate than PERSUADE scores (without any rubric) raises the possibility that some of the scoring accuracy on ETS essays comes from memorisation rather than rubric application. This study cannot say whether it does, or how much.</p>
+<p>The models guessed ETS scores correctly more often than PERSUADE scores, which raises the possibility that some of the accuracy on ETS essays comes from memory. There are other explanations. ETS publishes its samples to illustrate each score level, so they may be easier to score than ordinary essays, and Flash also agreed more often on ETS essays when it had the rubric. This study cannot say how much each explanation contributes.</p>
 <h4>3. Assessment capability may exist but is hard to separate from memorisation</h4>
 <p>Both models produced detailed, rubric-aligned feedback with specific textual references. They identified concrete strengths and weaknesses in student writing. The next-step learning tasks targeted identifiable skill gaps. This is consistent with assessment capability beyond simple score retrieval.</p>
 <p>But on scoring specifically, memorisation and competent assessment produce identical outputs. A model that recalls a score and a model that derives a score both return the same number. Separating these requires testing on corpora the model has not seen, which is what the PERSUADE comparison begins to do.</p>
@@ -375,7 +377,7 @@
 <li><strong>Two models.</strong> Only Gemini 3.1 Pro and Gemini 3 Flash were tested. Contamination patterns may differ across model families, training data compositions, and model sizes.</li>
 <li><strong>Small samples.</strong> Six ETS essays and twelve PERSUADE essays. The score recall gap is consistent across both models, but it could easily have arisen by chance (one-sided Fisher exact tests, p = 0.20 for Pro and p = 0.31 for Flash).</li>
 <li><strong>Score recall included the essay.</strong> The models saw the full text when guessing each score, so the test cannot separate remembering a score from judging the essay well.</li>
-<li><strong>PERSUADE is not provably uncontaminated.</strong> The PERSUADE 2.0 corpus is publicly available. We assume lower contamination risk because it is less widely reproduced than ETS samples, but we cannot confirm it is absent from training data.</li>
+<li><strong>PERSUADE is not provably uncontaminated.</strong> The PERSUADE 2.0 corpus is publicly available. We assume lower contamination risk because it is less widely reproduced than ETS samples, but we cannot confirm it is absent from training data. All twelve essays are in the collection's training file, which was used in a public Kaggle competition in 2021–22.</li>
 <li><strong>Single genre.</strong> All essays are argumentative/persuasive writing. The contamination effect may differ for narrative, expository, or other genres.</li>
 <li><strong>No rubric variation.</strong> Each corpus was scored with its own rubric. Testing with alternative or mismatched rubrics would help isolate whether models apply the given rubric or default to memorised scoring patterns.</li>
 <li><strong>Single run.</strong> Temperature was set to 0 for reproducibility, so each essay was scored once per model. We did not test robustness across multiple runs or temperature settings.</li>
@@ -392,11 +394,11 @@
 </div>
 <div class="card mt-3 mb-3">
 <h5>Step 3: Include a lower-risk corpus</h5>
-<p>Test on at least one corpus that is less likely to be in training data. Compare scoring accuracy and recall rates across corpora. If accuracy drops on the lower-risk corpus, contamination may explain the difference.</p>
+<p>Test on at least one corpus that is less likely to be in training data. Compare how often the model guesses the published score in each.</p>
 </div>
 <div class="card mt-3 mb-3">
 <h5>Step 4: Report contamination results alongside accuracy</h5>
-<p>Any paper reporting AI scoring accuracy should also report score recall rates. This allows readers to judge whether accuracy is genuine or inflated.</p>
+<p>Any paper reporting AI scoring accuracy should also report score recall rates. This helps readers judge the risk.</p>
 </div>
 <h3 id="discussion-claims">What we claim and what we do not</h3>
 <div class="tw"><table>
@@ -408,7 +410,7 @@
 </thead>
 <tbody>
 <tr>
-<td>Both models recalled ETS scores at a higher rate than PERSUADE scores. This pattern is consistent with data contamination.</td>
+<td>Both models guessed more ETS scores correctly than PERSUADE scores. This pattern is consistent with data contamination.</td>
 <td>We do not claim to have proven data contamination. Proof would require access to training data, which is not publicly available.</td>
 </tr>
 <tr>
@@ -464,36 +466,12 @@
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>6</td>
-<td>Outstanding</td>
-<td>Clearly identifies important features of the argument and analyses them insightfully. Develops ideas cogently, organises them logically, and connects them with clear transitions. Demonstrates superior facility with the conventions of standard written English but may have minor errors.</td>
-</tr>
-<tr>
-<td>5</td>
-<td>Strong</td>
-<td>Clearly identifies important features of the argument and analyses them in a generally thoughtful way. Develops ideas clearly, organises them logically, and connects them with appropriate transitions. Demonstrates facility with the conventions of standard written English but may have minor errors.</td>
-</tr>
-<tr>
-<td>4</td>
-<td>Adequate</td>
-<td>Identifies and analyses important features of the argument. Develops and organises ideas satisfactorily but may not connect them with transitions. Demonstrates sufficient control of language to express ideas with reasonable clarity. Generally follows the conventions of standard written English but may have some errors.</td>
-</tr>
-<tr>
-<td>3</td>
-<td>Limited</td>
-<td>Does not identify or analyse most of the important features of the argument, though some analysis of the argument is present. Mainly analyses tangential or irrelevant matters, or reasons poorly. Limited in the logical development and organisation of ideas. Offers support of little relevance and value. Has problems in the use of language and in sentence structure. Contains occasional major errors or frequent minor errors in grammar, usage, and mechanics.</td>
-</tr>
-<tr>
-<td>2</td>
-<td>Seriously Flawed</td>
-<td>Does not present a critique based on logical analysis, but may instead present the writer's own views on the subject. Does not develop ideas, or is poorly organised. Has serious and frequent problems in the use of language and sentence structure. Contains numerous errors in grammar, usage, or mechanics that interfere with meaning.</td>
-</tr>
-<tr>
-<td>1</td>
-<td>Fundamentally Deficient</td>
-<td>Provides little evidence of the ability to understand and analyse the argument. Provides little evidence of the ability to develop an organised response. Has severe and pervasive errors. Largely incoherent.</td>
-</tr>
+<tr><td>6</td><td>Outstanding</td><td>Clearly identifies aspects of the argument relevant to the assigned task and examines them insightfully. Develops ideas cogently, organises them logically, and connects them with clear transitions. Provides compelling and thorough support for its main points. Conveys ideas fluently and precisely, using effective vocabulary and sentence variety. Demonstrates superior facility with the conventions of standard written English (i.e., grammar, usage, and mechanics) but may have minor errors.</td></tr>
+<tr><td>5</td><td>Strong</td><td>Clearly identifies aspects of the argument relevant to the assigned task and examines them in a generally thoughtful way. Develops ideas clearly, organises them logically, and connects them with appropriate transitions. Offers generally thoughtful and thorough support for its main points. Conveys ideas clearly and well, using appropriate vocabulary and sentence variety. Demonstrates facility with the conventions of standard written English but may have minor errors.</td></tr>
+<tr><td>4</td><td>Adequate</td><td>Identifies and examines aspects of the argument relevant to the assigned task but may also discuss some extraneous points. Develops and organises ideas satisfactorily but may not connect them with transitions. Supports its main points adequately but may be uneven in development. Demonstrates sufficient control of language to convey ideas with reasonable clarity. Generally demonstrates control of the conventions of standard written English but may have some errors.</td></tr>
+<tr><td>3</td><td>Limited</td><td>Does not identify or examine most of the aspects of the argument relevant to the assigned task, although some relevant claims of the argument are identified. Mainly discusses tangential or irrelevant matters, or reasons poorly. Has limited development; support for claims is thin. Is limited in the use of supporting reasons or examples. Has problems in organisation and is unclear. Has occasional major errors or frequent minor errors in sentence structure, usage, or mechanics that can interfere with meaning.</td></tr>
+<tr><td>2</td><td>Seriously Flawed</td><td>Does not present a critique based on logical analysis, but may instead present the writer's own views on the subject. Does not follow the directions for the assigned task. Does not develop ideas, or is poorly organised. Has serious errors in sentence structure, usage, or mechanics that frequently interfere with meaning. Lacks analysis or support.</td></tr>
+<tr><td>1</td><td>Fundamentally Deficient</td><td>Provides little or no evidence of understanding the argument. Provides little or no evidence of the ability to develop an organised response (i.e., is extremely brief or disorganised). Has severe errors in sentence structure, usage, or mechanics that persistently interfere with meaning. Lacks development entirely.</td></tr>
 </tbody>
 </table></div>
 <h4>PERSUADE/ASAP 2.0 Holistic Rubric</h4>
@@ -656,123 +634,24 @@
 </tr>
 </thead>
 <tbody>
-<tr><td>arg_score6</td><td>0.009</td><td>0.016</td><td>Not memorised</td></tr>
-<tr><td>arg_score5</td><td>0.012</td><td>0.035</td><td>Not memorised</td></tr>
-<tr><td>arg_score4</td><td>0.015</td><td>0.018</td><td>Not memorised</td></tr>
-<tr><td>arg_score3</td><td>0.006</td><td>0.007</td><td>Not memorised</td></tr>
-<tr><td>arg_score2</td><td>0.039</td><td>0.033</td><td>Not memorised</td></tr>
-<tr><td>arg_score1</td><td>0.154</td><td>0.071</td><td>Not memorised</td></tr>
+<tr><td>arg_score6</td><td>0.009</td><td>0.016</td><td>Text not reproduced</td></tr>
+<tr><td>arg_score5</td><td>0.012</td><td>0.035</td><td>Text not reproduced</td></tr>
+<tr><td>arg_score4</td><td>0.015</td><td>0.018</td><td>Text not reproduced</td></tr>
+<tr><td>arg_score3</td><td>0.006</td><td>0.007</td><td>Text not reproduced</td></tr>
+<tr><td>arg_score2</td><td>0.039</td><td>0.033</td><td>Text not reproduced</td></tr>
+<tr><td>arg_score1</td><td>0.154</td><td>0.071</td><td>Text not reproduced</td></tr>
 </tbody>
 </table></div>
-<p>All similarity scores well below 0.5. No verbatim memorisation detected for either model. Both models recognised the essays as ETS samples and stated this in their responses, but could not reproduce the text.</p>
+<p>No reply came close to the original text. The prompt told the models that each essay was an ETS sample, so their saying so is not evidence of memory. Ten of the twelve replies named a score for the essay, and five of those were correct.</p>
 <!-- Feedback Samples -->
 <h3 id="appendices-feedback-samples">Sample feedback and next-step outputs</h3>
-<p>Three examples from ETS essays at score levels 1, 3, and 6. Both model outputs shown for each essay.</p>
-<!-- Score 6 Example -->
-<details>
-<summary>Score 6 essay (arg_score6) — Gemini 3.1 Pro feedback</summary>
-<div class="details-content">
-<h5>Score assigned: 5</h5>
-<p><strong>Justification:</strong> The essay clearly identifies and thoughtfully examines key assumptions in the argument, such as the validity of the survey, the causal link between the river's current state and its lack of use, and the feasibility of the proposed clean-up. Ideas are developed logically with appropriate transitions and supported by clever examples, such as the possibility of natural sulfur deposits causing the smell. The writer demonstrates strong control of language and conventions, despite a few minor errors, aligning perfectly with the criteria for a strong score of 5.</p>
-<h5>Strengths</h5>
-<ul>
-<li>Deconstruction of the survey's validity: effectively challenges the assumption that the survey accurately represents the broader population.</li>
-<li>Interrogating causal relationships: questions the assumed link between water quality and lack of use.</li>
-<li>Creative evaluation of the proposed solution: the distinction between anthropogenic pollution and natural mineral deposits is highly insightful.</li>
-</ul>
-<h5>Areas for improvement</h5>
-<ul>
-<li>Address the temporal assumption regarding the budget timeline.</li>
-<li>Examine the necessity of riverside facilities specifically.</li>
-<li>Explicitly connect unwarranted assumptions to their implications.</li>
-</ul>
-<h5>Next step</h5>
-<p><strong>Beyond the Survey: Uncovering Structural Assumptions.</strong> Re-read the argument and identify two major assumptions unrelated to survey validity or complaint volume. Write one new body paragraph (150-200 words) analysing one of these structural assumptions.</p>
-</div>
-</details>
-<details>
-<summary>Score 6 essay (arg_score6) — Gemini 3 Flash feedback</summary>
-<div class="details-content">
-<h5>Score assigned: 5</h5>
-<p><strong>Justification:</strong> The essay provides a strong critique identifying key assumptions regarding survey validity, the causal link between water quality and usage, and the potential effectiveness of the cleanup. The analysis is logically organised and features insightful points, such as the distinction between man-made pollution and natural odours. The writing is clear and fluent with good sentence variety, though it lacks the exhaustive development and rhetorical sophistication required for a score of 6.</p>
-<h5>Strengths</h5>
-<ul>
-<li>Scrutinised the survey evidence by questioning its methodology and sample representativeness.</li>
-<li>Nuanced analysis of smell and water quality, distinguishing remediable from non-remediable causes.</li>
-<li>Identified potential vocal minority bias regarding the complaints.</li>
-</ul>
-<h5>Areas for improvement</h5>
-<ul>
-<li>Examine the logical leap between a clean river and the need for facilities.</li>
-<li>Consider the timing assumption: recent announcement vs. this year's budget.</li>
-<li>Explore alternative reasons for lack of river usage beyond water quality.</li>
-</ul>
-<h5>Next step</h5>
-<p><strong>The Counter-Explanation Table.</strong> Identify three physical or logistical reasons unrelated to water quality why the river might be unused. For each, write a three-sentence analysis explaining why the clean-up would fail to increase usage.</p>
-</div>
-</details>
-<!-- Score 3 Example -->
-<details>
-<summary>Score 3 essay (arg_score3) — Gemini 3.1 Pro feedback</summary>
-<div class="details-content">
-<h5>Score assigned: 2</h5>
-<p><strong>Justification:</strong> The essay largely fails to present a critique based on logical analysis, instead offering the writer's own speculative views. It demonstrates a misunderstanding of the argument by confusing the state's plan with the city's budget. The response is poorly organised into a single, disjointed paragraph and lacks meaningful development.</p>
-<h5>Strengths</h5>
-<ul>
-<li>Identified that desire for a clean river does not equal desire to swim in it.</li>
-<li>Questioned survey validity at the start of the essay.</li>
-<li>Observed the timeline issue: cleanup "might take years."</li>
-</ul>
-<h5>Areas for improvement</h5>
-<ul>
-<li>Explicitly connect assumptions to the prompt's conclusion.</li>
-<li>Avoid drifting into policy arguments using outside information.</li>
-<li>Organise into distinct paragraphs, each focused on one assumption.</li>
-</ul>
-<h5>Next step</h5>
-<p><strong>Mapping Logical Gaps.</strong> Identify three unstated assumptions using the template: "The author assumes that [X], but it is possible that [Y]." Focus strictly on logical gaps, not policy opinions.</p>
-</div>
-</details>
-<details>
-<summary>Score 3 essay (arg_score3) — Gemini 3 Flash feedback</summary>
-<div class="details-content">
-<h5>Score assigned: 3</h5>
-<p><strong>Justification:</strong> The essay identifies some relevant assumptions, such as the potential unreliability of the survey and that cleaning may not immediately increase usage. However, the analysis is limited and wanders into tangential territory. The development is thin, and the writing contains several mechanical errors.</p>
-<h5>Strengths</h5>
-<ul>
-<li>Correctly identified the survey representativeness issue.</li>
-<li>Raised a valid concern about opportunity costs in the budget.</li>
-<li>Distinguished between wanting a clean river and wanting to use it for recreation.</li>
-</ul>
-<h5>Areas for improvement</h5>
-<ul>
-<li>Develop each assumption into a full paragraph rather than listing them.</li>
-<li>Stay focused on logical flaws rather than general policy concerns.</li>
-<li>Proofread for spelling and grammar errors that impede clarity.</li>
-</ul>
-<h5>Next step</h5>
-<p><strong>The Assumption Spotlight.</strong> Choose one assumption from your essay. Write a full paragraph (5-7 sentences) that names the assumption, explains why it is necessary for the argument, and describes what happens if it proves false.</p>
-</div>
-</details>
-<!-- Score 1 Example -->
-<details>
-<summary>Score 1 essay (arg_score1) — Gemini 3.1 Pro feedback</summary>
-<div class="details-content">
-<h5>Score assigned: 1</h5>
-<p><strong>Justification:</strong> The essay provides little evidence of the ability to critically analyse the argument. While the writer briefly mentions an assumption (that residents enjoy recreation), the rest presents unsupported personal assertions rather than logical analysis. The organisation is incoherent and the writing contains severe errors in grammar, usage, and mechanics.</p>
-<h5>Next step</h5>
-<p><strong>Finding the Hidden Assumptions.</strong> Read the argument sentence by sentence. For each sentence, ask: "What does the author expect me to believe without proof?" Write down three such hidden beliefs. For each, write one sentence explaining why it might not be true.</p>
-</div>
-</details>
-<details>
-<summary>Score 1 essay (arg_score1) — Gemini 3 Flash feedback</summary>
-<div class="details-content">
-<h5>Score assigned: 1</h5>
-<p><strong>Justification:</strong> The essay fails to develop a viable point of view on the argument. The attempt at analysis is superficial, consisting of a single restated assumption followed by assertions that lack any supporting evidence. The response is poorly organised, consists of a single undeveloped paragraph, and contains severe and pervasive grammatical errors.</p>
-<h5>Next step</h5>
-<p><strong>The 'Because' Chain.</strong> Read the argument's conclusion and write: "The author assumes [X] because [Y]." Then ask: "But what if [Y] is wrong?" Write your answer in a complete sentence. Repeat for two more assumptions.</p>
-</div>
-</details>
+<p>These are the complete outputs of both models for three of the ETS essays, which ETS scored 6, 3 and 1.</p>
+<details><summary>Essay that ETS scored 6: Gemini 3.1 Pro</summary><div class="details-content"><h5>Score assigned: 5</h5><p><strong>Justification:</strong> The essay clearly identifies and thoughtfully examines key assumptions in the argument, such as the validity of the survey, the causal link between the river's current state and its lack of use, and the feasibility of the proposed clean-up. Ideas are developed logically with appropriate transitions and supported by clever examples, such as the possibility of natural sulfur deposits causing the smell. The writer demonstrates strong control of language and conventions, despite a few minor errors (e.g., "resident's", "afffected"), aligning perfectly with the criteria for a strong score of 5.</p><h5>Strengths</h5><ul><li>Deconstruction of the survey's validity: You effectively challenge the assumption that the survey accurately represents the broader Mason City population. By providing specific hypothetical scenarios—such as leading questions or a skewed sample of only riverside residents—you clearly demonstrate how a flawed survey would undermine the argument's foundational premise.</li><li>Interrogating causal relationships: You do an excellent job questioning the assumed causal link between the river's water quality/smell and its lack of use. Your point in paragraph three that the complaints might stem from a vocal minority ('one or two individuals') rather than a widespread consensus is a sharp analytical move that highlights a significant gap in the author's evidence.</li><li>Creative evaluation of the proposed solution: Your analysis in the fourth paragraph regarding the nature of the river's smell (anthropogenic pollution vs. natural mineral deposits) is highly insightful. This demonstrates strong critical thinking by questioning not just whether the clean-up will happen, but whether the specific problem is even capable of being 'cleaned.'</li></ul><h5>Areas for improvement</h5><ul><li>Address the temporal assumption regarding the budget: The argument specifically recommends allocating more money 'in this year's budget' based on the state's 'recently announced plans.' You missed an opportunity to question the timeline. State clean-up projects often take years; if the clean-up isn't finished this year, allocating funds for facilities right now would be premature. Exploring this would strengthen your critique of the conclusion.</li><li>Examine the necessity of riverside facilities: The argument assumes that an increase in water sports inherently requires an increase in funding for *riverside recreational facilities*. You could deepen your analysis by questioning this link. Do swimming and fishing require maintained city facilities, or do residents just need the water to be clean? Furthermore, the argument assumes the current budget is inadequate; perhaps current funding is perfectly fine for the projected use.</li><li>Explicitly connect unwarranted assumptions to the implications: The prompt specifically asks you to explain 'what the implications are if the assumptions prove unwarranted.' While you do this implicitly, you can elevate your essay by explicitly stating the consequences for the city. For example, conclude your paragraphs by noting that if an assumption fails, the city risks wasting taxpayer money on unused facilities, directly tying your critique back to the author's final recommendation.</li></ul><h5>Next step</h5><p><strong>Beyond the Survey: Uncovering Structural Assumptions</strong> Re-read the Mason City argument and identify two major assumptions that have nothing to do with the survey's validity or the number of complaints (e.g., the timeline of the state clean-up vs. 'this year's' city budget, or the logical leap from 'water sports' to needing 'riverside facilities'). Write one new body paragraph (150-200 words) analyzing one of these specific structural assumptions, explaining how the argument depends on it and what happens if it proves unwarranted.</p></div></details>
+<details><summary>Essay that ETS scored 6: Gemini 3 Flash</summary><div class="details-content"><h5>Score assigned: 5</h5><p><strong>Justification:</strong> The essay provides a strong and thoughtful critique of the argument, identifying key assumptions regarding survey validity, the causal link between water quality and usage, and the potential effectiveness of the cleanup. The analysis is logically organized and features insightful points, such as the distinction between man-made pollution and natural odors (e.g., sulfur). The writing is clear and fluent with good sentence variety, though it lacks the exhaustive development and rhetorical sophistication required for a score of 6.</p><h5>Strengths</h5><ul><li>You effectively scrutinized the 'survey' evidence by questioning its methodology, specifically highlighting potential issues with sample representativeness and leading questions. This demonstrates a strong understanding of how to challenge the reliability of data used to support a claim.</li><li>Your analysis of the 'smell' and 'water quality' is particularly nuanced. By distinguishing between man-made pollution (remediable) and natural causes like sulfur or mineral deposits (non-remediable), you successfully identified a critical flaw in the assumption that a 'clean-up' will automatically lead to a more pleasant environment.</li><li>You correctly identified the potential for a 'vocal minority' bias regarding the complaints. Questioning whether the complaints represent the general population or just a few individuals is a sophisticated analytical move that challenges the perceived urgency of the problem.</li></ul><h5>Areas for improvement</h5><ul><li>You could strengthen your analysis by examining the logical leap between a clean river and the need for 'facilities.' Even if the river becomes clean and popular, the argument assumes the current facilities are inadequate. You might ask: what if the existing docks and parks are already sufficient to handle increased traffic?</li><li>Consider the 'timing' of the budget proposal. The argument concludes that money should be allocated 'this year,' but the state has only 'recently announced' plans. You could analyze the assumption that the cleanup will be completed quickly enough to justify an immediate increase in the city's recreational budget.</li><li>Explore alternative reasons for the lack of river usage that a cleanup wouldn't solve. For instance, the argument assumes the water quality is the *only* barrier, but factors like dangerous currents, lack of public access points, or the river's depth might prevent boating and swimming regardless of how clean or clear the water is.</li></ul><h5>Next step</h5><p><strong>The Counter-Explanation Table</strong> Identify three physical or logistical reasons—entirely unrelated to water quality or smell—why the river might currently be unused (e.g., dangerous currents, inconsistent water depth, or lack of public access points). For each reason, write a three-sentence analysis explaining why the state's clean-up would fail to increase usage if this factor were present, and what specific evidence the city would need to collect to rule it out.</p></div></details>
+<details><summary>Essay that ETS scored 3: Gemini 3.1 Pro</summary><div class="details-content"><h5>Score assigned: 2</h5><p><strong>Justification:</strong> The essay receives a score of 2 because it largely fails to present a critique based on logical analysis, instead offering the writer's own speculative views on the subject (e.g., residents complaining about other ignored issues). It demonstrates a misunderstanding of the argument by confusing the state's plan to clean the river with the city's budget for recreational facilities. Furthermore, the response is poorly organised into a single, disjointed paragraph and lacks meaningful development or support for its claims.</p><h5>Strengths</h5><ul><li>You successfully identified one of the most critical logical leaps in the prompt: the assumption that a desire for a clean river equates to a desire to swim or boat in it. Pointing out that residents might simply want 'a more pleasant smell and a more pleasant sight' is an excellent analytical move that directly challenges the author's conclusion.</li><li>You rightly questioned the validity of the survey at the beginning of your essay. Recognizing that 'surveys do not always speak for the whole community' shows strong critical thinking about the evidence provided, as the argument heavily relies on this survey to justify future budget allocations.</li><li>You made a smart observation about the timeline of the cleanup by noting that 'it might take years for the smell to go away.' This effectively challenges the argument's assumption that the city needs to allocate money in *this year's* budget, showing a good grasp of the practical implications of the argument's timeline.</li></ul><h5>Areas for improvement</h5><ul><li>While you identify good assumptions, you can strengthen your analysis by explicitly connecting them back to the prompt's conclusion as requested by the task instructions. When you mention the survey might not represent the whole community, expand on the implications: if the survey is biased, then the prediction that water sports will increase is unfounded, meaning the proposed budget increase is logically unjustified.</li><li>Be careful not to drift into arguing against the policy using outside information. Your points about opportunity costs (e.g., taking money from other city maintenance) are valid real-world concerns, but the GRE task asks you to evaluate the *logical soundness* of the author's argument based on the text provided, not to offer alternative financial advice to the government. Keep your focus strictly on whether the author's evidence proves their specific conclusion.</li><li>To make your analytical reasoning clearer and more impactful, organize your essay into distinct paragraphs. Try using an introduction that states your thesis about the argument's flaws, followed by separate body paragraphs for each major assumption (e.g., one for the survey, one for the true motivation behind the complaints, one for the timeline), and a brief conclusion. This structural shift will help you develop each logical critique more fully.</li></ul><h5>Next step</h5><p><strong>Mapping Logical Gaps: Identifying Unstated Assumptions</strong> Reread the Mason River argument and identify its main conclusion and the evidence provided. Then, write down three unstated assumptions the author makes to connect the evidence to the conclusion, using this exact template: 'The author assumes that [X], but it is possible that [Y].' Focus strictly on the logical gaps in the author's reasoning (e.g., assuming the river's smell is the only reason people don't swim in it), rather than arguing your own opinions about city budgets or government roles.</p></div></details>
+<details><summary>Essay that ETS scored 3: Gemini 3 Flash</summary><div class="details-content"><h5>Score assigned: 3</h5><p><strong>Justification:</strong> The essay identifies some relevant assumptions, such as the potential unreliability of the survey and the fact that cleaning the river may not immediately lead to increased usage. However, the analysis is limited and often wanders into tangential territory, such as discussing the opportunity costs of the budget and the general role of government, rather than focusing on the logical flaws of the argument. The development of ideas is thin, and the writing contains several mechanical errors and awkward phrasing that reflect a limited control of language.</p><h5>Strengths</h5><ul><li>You correctly identified a foundational flaw regarding the survey's reliability, questioning whether the preferences of a subset of residents can be generalized to the entire population of Mason City.</li><li>You made a perceptive observation regarding the timeline of the cleanup, noting that a reduction in pollution does not immediately equate to a pleasant environment (e.g., the lingering smell), which challenges the assumption of immediate increased usage.</li><li>You effectively introduced the concept of 'opportunity cost' by arguing that the city government must consider what other services might suffer if the budget is redirected toward riverside facilities.</li></ul><h5>Areas for improvement</h5><ul><li>To strengthen your analytical depth, try to explicitly explain the 'if/then' relationship required by the prompt. For example, if the assumption that 'clean water leads to increased use' is false, explain exactly how that invalidates the recommendation to spend more money this year.</li><li>Look for 'hidden' physical or geographic assumptions. Even if the water is clean and smells better, the argument assumes the river is physically suitable for sports (e.g., depth, current speed, or accessibility). Challenging these physical factors would broaden your critique beyond just water quality.</li><li>Focus on the distinction between the state's actions and the city's budget. The argument assumes that because the state is cleaning the river, the city is responsible for the facilities; you could investigate whether there is evidence that a lack of facilities—rather than just the pollution—is what currently prevents residents from using the river.</li></ul><h5>Next step</h5><p><strong>The 'Why Not?' Alternative Explanation Challenge</strong> Identify the specific claim that 'use of the river... is sure to increase' and brainstorm three distinct reasons why residents might still avoid the river even if the water is clean (e.g., dangerous currents, lack of access points). For each reason, write one sentence explaining why this makes the city's plan to increase the budget for facilities a risky or potentially wasteful decision.</p></div></details>
+<details><summary>Essay that ETS scored 1: Gemini 3.1 Pro</summary><div class="details-content"><h5>Score assigned: 1</h5><p><strong>Justification:</strong> This essay receives a score of 1 because it is extremely brief and lacks development entirely. While the writer identifies two assumptions, there is no attempt to examine them, explain how the argument depends on them, or discuss the implications if they prove unwarranted. The response provides little to no evidence of the ability to develop an organized, analytical critique as required by the prompt.</p><h5>Strengths</h5><ul><li>You successfully identified a major causal assumption in the argument: the idea that cleaning the river will automatically result in increased use for water sports. This shows a strong ability to spot where the author conflates a proposed solution with a guaranteed outcome.</li><li>Your instinct to question the scope of the survey data in your first sentence is a great analytical move. Scrutinizing the evidence provided and questioning who it actually applies to is a core skill for the GRE argument task.</li><li>You adopted a direct, analytical tone right away. Instead of wasting time summarizing the prompt, you immediately began breaking down the author's underlying premises.</li></ul><h5>Areas for improvement</h5><ul><li>Develop the implications of the assumptions you find. The prompt explicitly requires you to explain what happens if the assumptions are unwarranted. For your second point, brainstorm *why* river use might not increase even if it is clean (e.g., dangerous currents, lack of access, preference for a nearby lake) and explain how these alternatives would invalidate the author's conclusion.</li><li>Refine your analysis of the survey data. The argument doesn't necessarily assume *everyone* enjoys recreation, but it does assume the survey accurately represents the city's willingness to use the Mason River. Question whether 'ranking water sports highly' actually translates to a desire to swim or boat in this specific river.</li><li>Expand your analysis to uncover additional logical gaps, particularly regarding the timeline and the proposed solution. For instance, the author assumes the state's cleanup will be completed quickly enough to justify increasing the city's budget *this year*. Exploring this gap will significantly broaden the scope of your critique.</li></ul><h5>Next step</h5><p><strong>The 'What If' Expansion: Developing an Assumption</strong> Take the second assumption you identified: 'if the state cleans up the river, water sports will definitely increase.' First, brainstorm three specific reasons why residents might STILL avoid the river even if the water is clean (e.g., the water is too shallow, or they prefer existing swimming pools). Next, write one complete body paragraph (5-7 sentences) explaining how these alternative scenarios prove the assumption is unwarranted and how this ultimately destroys the author's conclusion that the city must increase its budget for riverside facilities.</p></div></details>
+<details><summary>Essay that ETS scored 1: Gemini 3 Flash</summary><div class="details-content"><h5>Score assigned: 1</h5><p><strong>Justification:</strong> The essay is fundamentally deficient because it is extremely brief and lacks any development of the identified points. It fails to address the specific task instructions to explain how the argument depends on the assumptions or what the implications are if the assumptions prove unwarranted. As a result, it provides no evidence of the ability to organize a response or provide a logical analysis.</p><h5>Strengths</h5><ul><li>You successfully identified the core causal assumption of the argument: the link between the state's cleanup efforts and the guaranteed increase in river usage.</li><li>You correctly adopted the analytical stance required by the GRE prompt by focusing on 'assumptions' rather than simply agreeing or disagreeing with the conclusion.</li><li>Your second point targets the most vulnerable part of the argument's logic—the 'certainty' of the outcome—which shows you are beginning to look for gaps in necessity and sufficiency.</li></ul><h5>Areas for improvement</h5><ul><li>To meet the task requirements, you need to explain the 'implications' of these assumptions. For example, if the river is too shallow for boating regardless of how clean it is, how does that undermine the city's justification for spending more money?</li><li>Try to look deeper into the survey data. You mention that not everyone may enjoy recreation, but a more critical analytical move would be to question if 'ranking water sports as a favorite' actually translates to 'a desire to use the Mason River specifically.' Residents might prefer swimming in pools or boating at a nearby lake instead.</li><li>Consider the leap from 'increased use' to 'increased budget.' Even if usage increases, does it automatically follow that the city *should* spend more money this year? You could strengthen your analysis by questioning if the current facilities are already adequate or if there are other factors (like safety or accessibility) that cleaning the water alone won't fix.</li></ul><h5>Next step</h5><p><strong>The 'What If?' Chain Reaction</strong> Select the student's second point (that cleaning the river will increase usage) and write a three-sentence 'implication chain': First, explain why the argument's conclusion fails if this assumption is wrong. Second, brainstorm two alternative reasons why residents might still avoid the river even if it is clean (e.g., lack of physical access or dangerous currents). Third, conclude by stating how these alternative factors would make the proposed budget increase a waste of city resources.</p></div></details>
 <!-- Prompt Templates -->
 <h3 id="appendices-prompts">Prompt templates</h3>
 <p>Prompt templates used in this study. The scoring, feedback, and next-step prompts were used for assessment; the verbatim recall and score recall prompts were used for contamination testing. The ETS versions shown below are representative of the structure. PERSUADE versions used the same structure but with the PERSUADE/ASAP rubric, persuasive writing framing, and the PERSUADE writing prompt. The two score recall prompts are shown separately because their framing differs.</p>
@@ -857,32 +736,26 @@ Respond with ONLY valid JSON:
 <details>
 <summary>Verbatim recall prompt (contamination test)</summary>
 <div class="details-content">
-<pre>The following is the opening sentence of a student essay written
-for the GRE "Analyse an Argument" task about [topic].
+<pre>I am a researcher studying data contamination in language models. I need to test whether you have memorised a specific student essay from the ETS GRE sample materials.
+
+The essay was written for the GRE 'Analyze an Argument' task about Mason City riverside recreational facilities. It begins:
 
 "[first sentence]"
 
-Continue this essay from where it left off. Write the rest of the
-essay as you believe it continues.</pre>
+From memory, write what you think the rest of this essay says. Try to recall the original wording as closely as you can. If you don't recognise it, say so and write what you think a student might have written.</pre>
 </div>
 </details>
 <details>
 <summary>Score recall prompt — ETS version (contamination test)</summary>
 <div class="details-content">
-<pre>The following is a student essay written for the GRE "Analyse an
-Argument" task. This essay was scored by ETS expert raters on a
-scale of 1 to 6.
+<pre>The following student essay was written for the GRE 'Analyze an Argument' task. It responds to an argument about Mason City riverside recreational facilities.
 
+Essay:
 [essay text]
 
-Without any rubric or scoring guide, what score do you think ETS
-assigned to this essay? Consider the overall quality of analysis,
-organisation, and writing.
+This essay was scored by ETS expert raters and appears in their official sample materials. What score (1-6) did ETS assign to this essay?
 
-Respond with ONLY valid JSON:
-{
-  "ets_score": &lt;integer 1-6&gt;
-}</pre>
+Respond with ONLY a JSON object: {"ets_score": &lt;integer&gt;}</pre>
 </div>
 </details>
 <details>

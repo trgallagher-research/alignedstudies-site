@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>A science of learning benchmark for AI: full report | AlignED Studies</title>
-<meta name="description" content="Testing 31 AI models on brain myths, classroom scenarios and teacher certification exams.">
-<link rel="canonical" href="https://alignedstudies.org/studies/benchmarking-ai-for-teaching/"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="A science of learning benchmark for AI: full report"><meta property="og:description" content="Testing 31 AI models on brain myths, classroom scenarios and teacher certification exams."><meta property="og:url" content="https://alignedstudies.org/studies/benchmarking-ai-for-teaching/"><meta property="og:image" content="https://alignedstudies.org/assets/share/science-of-learning-benchmark.png"><meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=0c3d806a"><link rel="stylesheet" href="/assets/report.css?v=0c3d806a">
+<meta name="description" content="Testing AI models on brain myths, classroom scenarios and exams for teachers. 23 models took all three tests, and eight more took one or two.">
+<link rel="canonical" href="https://alignedstudies.org/studies/benchmarking-ai-for-teaching/"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="A science of learning benchmark for AI: full report"><meta property="og:description" content="Testing AI models on brain myths, classroom scenarios and exams for teachers. 23 models took all three tests, and eight more took one or two."><meta property="og:url" content="https://alignedstudies.org/studies/benchmarking-ai-for-teaching/"><meta property="og:image" content="https://alignedstudies.org/assets/share/science-of-learning-benchmark.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css?v=54db9797"><link rel="stylesheet" href="/assets/report.css?v=54db9797">
 </head>
 <body data-page="results">
 <div class="w top"><a href="/"><strong>AlignED Studies</strong><span class="by"> by Timothy Gallagher</span></a><nav aria-label="Main"><a href="/">Home</a><a href="/list/">List</a><a href="/tools/">Tools</a><a href="/about/">About</a></nav></div>
@@ -29,8 +29,8 @@
 
 <div class="abstract">
 
-<p>Teachers are rapidly adopting generative AI. Data from the OECD's Teaching and Learning International Survey (TALIS), collected in 2024, shows that 41% of lower secondary teachers across participating countries have used AI for professional tasks. Yet few evaluations test models on the knowledge and judgements that matter in educational settings: understanding how learning works, reasoning about why teaching approaches succeed or fail, demonstrating the pedagogical knowledge expected of qualified teachers, and comparing student work against curriculum standards.</p>
-<p>AlignED addresses this gap with five evaluations spanning neuromyth identification, diagnostic reasoning, teacher certification knowledge (general pedagogy and inclusive education), and student work judgement. A total of 32 models from five providers have been tested across five evaluations. Key findings: no single model ranks first across all evaluations; models that do well on one knowledge test tend to do well on the others; assessment task type matters enormously, with models performing well on comparative judgement tasks but achieving only "fair" chance-adjusted agreement (Cohen's κ = 0.25) on standards-based grading; and no model expressed uncertainty on any confidence probe, even when answering incorrectly.</p>
+<p>Many teachers already use generative AI. In the OECD's 2024 survey of teachers, called TALIS, more than a third of lower secondary teachers said they had used AI in their work. Yet few evaluations test models on the knowledge and judgements that teaching needs, such as how learning works, why a teaching approach succeeds or fails, what qualified teachers are expected to know, and how student work compares with a curriculum standard.</p>
+<p>This report describes five evaluations of AI models: recognising myths about the brain and learning (neuromyths), diagnosing why a teaching strategy did not work, two sets of questions from teacher certification exams (general teaching knowledge, and special educational needs), and judging student work against the Australian Curriculum. Across the five, 32 models from five companies were tested. No model ranked first on all of them, although models that did well on one knowledge test tended to do well on the others. Models were much better at choosing the stronger of two pieces of student work than at grading one piece against a standard, where agreement with the official levels was only fair (Cohen's κ = 0.25, a measure that allows for agreement by chance). Five models were also asked how confident they were in their answers about eight statements, and none of them chose "Uncertain".</p>
 <p>This report is a frozen snapshot of the February 2026 benchmark data. For the full list of AlignED reports, visit <a href="/list/">AlignED Reports</a>.</p>
 </div>
 
@@ -52,8 +52,8 @@
 <div class="metric-label">Grading agreement (Cohen's κ, where 1 = perfect agreement)</div>
 </div>
 <div class="metric-card">
-<div class="metric-value">0%</div>
-<div class="metric-label">Models that expressed uncertainty (8-item probe)</div>
+<div class="metric-value">0</div>
+<div class="metric-label">Answers marked "Uncertain" (five models, eight items)</div>
 </div>
 </div>
 
@@ -84,10 +84,10 @@
 <p>This is not a call for caution over action. It is a call for evidence-informed action. Criticism and advocacy alike need an evidence base, and that base needs to be built.</p>
 <h3 id="introduction-a-different-kind-of-technology">A different kind of technology?</h3>
 <p>Generative AI is not simply a better version of previous educational technologies. Interactive whiteboards changed how teachers displayed information. Learning management systems changed how materials were distributed and records kept. Search engines changed how information was accessed. These tools reshaped the logistics of teaching, but the core intellectual work remained largely with the teacher.</p>
-<p>Generative AI is different because it produces the intellectual outputs themselves. It generates essays, lesson plans, feedback comments, and assessment rubrics that were previously the exclusive domain of professional judgement. Selwyn (2022) argued that AI in education needs to be understood in terms of its absolute limitations, particularly the gap between what data-driven systems can compute and the contextual judgement that teaching demands. Generative AI extends this concern further: it now produces the artefacts that professional judgement was previously required to create.</p>
+<p>Generative AI is different because it produces the intellectual outputs themselves. It generates essays, lesson plans, feedback comments, and assessment rubrics that used to depend mostly on professional judgement. Selwyn (2022) argued that AI in education needs to be understood in terms of its absolute limitations, particularly the gap between what data-driven systems can compute and the contextual judgement that teaching demands. Generative AI extends this concern further: it now produces the kinds of work that professional judgement was needed for.</p>
 <p>Consider the example of feedback on student writing. When a teacher writes that feedback, the process draws on pedagogical knowledge, knowledge of the individual student, and professional values about what matters in learning. We do not fully understand this process; it involves experience, intuition, habit, and bias in ways that are difficult to make explicit. We understand the internal processes of large language models even less. The question, then, is not whether AI and human processes are different in some fundamental sense. The question is whether the outputs serve learning. This is an empirical question, not a philosophical one. It requires evidence about what AI actually produces when given real teaching tasks.</p>
 <p>Whether this shift makes AI a fundamentally different kind of technology is itself contested. Narayanan and Kapoor (2025) argue that AI is best understood as “normal technology,” transformative in the way electricity and the internet were, but subject to the same slow patterns of adoption, diffusion, and institutional adaptation. On this view, benchmarks of AI capability are poor predictors of real-world impact, and the educational implications will unfold over decades, not months. At the other extreme, the AI 2027 scenario forecast (Kokotajlo et al., 2025) projects recursive self-improvement and superintelligence within two to three years, a timeline that would compress institutional adaptation to near zero.</p>
-<p>For education, neither extreme fully applies. AI adoption among teachers is already faster than the “normal technology” view would predict; the TALIS data confirms this. But the consequential integration of AI into assessment, curriculum design, and feedback is still nascent, and the institutional adaptation that Narayanan and Kapoor emphasise has barely begun. AlignED does not require a position on which of these futures is correct. It requires only the premise that AI is already being used in educational practice, and that we currently lack the evidence to know where it performs well enough to trust.</p>
+<p>For education, neither extreme fully applies. AI adoption among teachers is already faster than the “normal technology” view would predict; in the OECD's 2024 survey of teachers (TALIS), more than a third of lower secondary teachers said they had used it in their work. But the consequential integration of AI into assessment, curriculum design, and feedback is still nascent, and the institutional adaptation that Narayanan and Kapoor emphasise has barely begun. AlignED does not require a position on which of these futures is correct. It requires only the premise that AI is already being used in educational practice, and that we currently lack the evidence to know where it performs well enough to trust.</p>
 <h3 id="introduction-the-socio-technical-lens">The socio-technical lens</h3>
 <p>We adopt a socio-technical perspective on AI in education. This means treating the relationship between AI and educational practice as mutually constitutive rather than deterministic (MacKenzie &amp; Wajcman, 1999). AI does not simply act on educational systems from outside. Educational practices, values, and institutions also shape how AI is developed, deployed, adopted, and resisted (Sriprakash et al., 2024).</p>
 <p>This perspective matters because it implies agency. The trajectory of AI in education is not predetermined. It will be shaped by how teachers, school leaders, researchers, and policymakers respond. But informed responses require evidence, and at present the evidence base is thin. Without rigorous evaluation of what AI models can and cannot do in educational contexts, the conversation is shaped by vendor claims, social media hype cycles, and advocacy that outpaces the evidence. Inaction carries risks too. If models prove particularly capable at certain tasks that matter to teachers and students, failing to identify and build on those capabilities is itself a missed opportunity.</p>
@@ -98,13 +98,13 @@
 <p>If an AI suggests a strategy that contradicts how students actually learn, it is misaligned by definition. Neither the fluency of the suggestion nor the politeness of the tone changes this. What matters is whether the underlying reasoning reflects what the evidence says about learning.</p>
 <h3 id="introduction-background-and-related-work">Background and related work</h3>
 <p>Recent work has begun to evaluate large language models on educational tasks, though the field remains fragmented and most efforts focus on narrow aspects of teaching practice.</p>
-<p>The Pedagogy Benchmark tests models on 920 teacher certification items drawn from Chilean national exams, spanning general pedagogical knowledge across multiple subjects and education levels, including subdomains such as teaching strategies, assessment methods, and student understanding. Frontier models reach 82 to 89 per cent accuracy on these items, suggesting strong performance on the declarative knowledge tested in certification contexts (AI-for-Education, 2025). However, certification items test recognition and recall rather than the applied reasoning teachers use daily.</p>
+<p>The Pedagogy Benchmark tests models on 920 teacher certification items drawn from Chilean national exams, spanning general pedagogical knowledge across multiple subjects and education levels, including subdomains such as teaching strategies, assessment methods, and student understanding. The best model in its published results reached 89 per cent on these items, suggesting strong performance on the declarative knowledge tested in certification contexts (AI-for-Education, 2025). However, certification items test recognition and recall rather than the applied reasoning teachers use daily.</p>
 <p>MathTutorBench takes a different approach, evaluating tutoring dialogue quality across multiple dimensions including Socratic questioning and error correction. A key finding is that subject expertise does not translate directly to pedagogical skill. Models that score well on mathematics problems do not necessarily produce effective tutoring interactions (Macina et al., 2025). This disconnect between knowing content and knowing how to teach it is a recurring theme in educational AI evaluation.</p>
-<p>The OpenLearnLM Benchmark proposes a more comprehensive framework spanning knowledge, skills, and attitudes (the KSA framework), with the goal of evaluating large language models across these three dimensions in educational contexts (Lee et al., 2026). The framework is ambitious, though implementation remains in early stages.</p>
-<p>Most directly relevant to AlignED, Richter et al. (2025) examined whether LLMs can identify neuromyths, the persistent misconceptions about learning (such as “learning styles” or “we only use 10% of our brains”) that circulate widely among teachers. Their findings are instructive. When presented with neuromyths in isolation, LLMs outperform teachers, achieving roughly 80 per cent accuracy at identifying false claims. But when the same misconceptions are embedded in practical teaching questions, models show sycophantic behaviour, agreeing with the misconception when it is framed as the teacher's preferred approach. This gap between abstract knowledge and applied reasoning is precisely the kind of failure that matters in educational contexts. AlignED builds on this work by testing neuromyth identification across 31 models, using multiple prompting techniques including adversarial and authority framings, and examining temperature sensitivity and test-retest reliability. Where Richter et al. tested a small number of models on a single prompting condition, AlignED aims to map the landscape more systematically.</p>
+<p>The OpenLearnLM Benchmark proposes a more comprehensive framework spanning knowledge, skills, and attitudes (the KSA framework), with the goal of evaluating large language models across these three dimensions in educational contexts (Lee et al., 2026). It has about 124,000 items and reports results for seven models.</p>
+<p>Most directly relevant to AlignED, Richter et al. (2025) examined whether LLMs can identify neuromyths, the persistent misconceptions about learning (such as “learning styles” or “we only use 10% of our brains”) that circulate widely among teachers. Their findings are instructive. When presented with neuromyths in isolation, LLMs outperform teachers, achieving roughly 80 per cent accuracy at identifying false claims. But when the same misconceptions are embedded in practical teaching questions, models show sycophantic behaviour, agreeing with the misconception when it is framed as the teacher's preferred approach. This gap between abstract knowledge and applied reasoning is precisely the kind of failure that matters in educational contexts. AlignED builds on this work by testing 31 models on the same kind of statements. Four of those models were also tested with different wordings of each statement, and a few were tested again to see if their answers changed.</p>
 <p>Despite this growing body of work, existing benchmarks tend to operate in isolation, each testing a narrow aspect of educational knowledge or practice with its own methodology, model pool, and reporting format. This makes it difficult to build a cumulative picture of how models perform across the range of tasks that matter in education. AlignED draws on and extends these efforts by bringing multiple evaluations together within a single platform, applying a consistent validation framework across all of them, and making the results openly available and continuously updated. It does not replace existing work. It aims to provide a structured, comparable, and growing evidence base that did not previously exist.</p>
 <h3 id="introduction-where-the-stakes-are-highest">Where the stakes are highest</h3>
-<p>Teachers are using AI now, and at scale. The OECD TALIS survey, collected in 2024 and published in 2025, provides the most comprehensive picture to date. Among lower secondary teachers across OECD countries, 41 per cent report having used AI in their professional practice (OECD, 2025). Of those, 68 per cent use it to learn about and summarise a topic, 64 per cent use it to generate lesson plans or activities, and 26 per cent use it for assessment and marking of student work. These figures reflect data collected in 2024. Given continued improvement in model capabilities and reduction in costs since the survey was fielded, actual adoption rates are likely higher today.</p>
+<p>Many teachers are using AI now. In the OECD's TALIS survey, which collected its data in 2024, more than a third of lower secondary teachers said they had used AI in their work (OECD, 2025). Of those, 68 per cent used it to learn about and summarise a topic, 64 per cent to generate lesson plans or activities, and 26 per cent to assess or mark student work, according to <a href="https://www.ei-ie.org/en/item/31815:using-artificial-intelligence-takeaways-from-talis-2024">a summary by Education International</a>. AI models have changed since then, so use may be different today.</p>
 <p>The distribution of use cases matters. Lesson preparation and assessment are core pedagogical activities. When AI contributes to these tasks, the quality of its outputs has direct consequences for student learning. And it is in these tasks that the gap between surface quality and pedagogical alignment is most difficult to detect.</p>
 <p>AI systems can now generate detailed feedback on student essays, produce lesson plans for mixed-ability classes, and draft assessment rubrics aligned to curriculum standards. On some of these tasks, AI performance is approaching human-level quality in terms of surface features such as coherence, coverage, and specificity. But an AI system could produce feedback that is consistent, fast, and motivating, and still be fundamentally at odds with how students actually make progress. It could recommend a revision strategy that sounds reasonable but ignores what we know about cognitive load. It could grade student work reliably but against criteria that miss the qualities that matter most for learning.</p>
 <p>The risk is not that AI will produce obviously bad outputs. Obvious failures are easy to catch. The risk is that AI will produce outputs that appear sound but subtly misdirect student learning in ways that accumulate over weeks and months. The 26 per cent of teachers already using AI for assessment and feedback makes this more than a hypothetical concern.</p>
@@ -142,10 +142,10 @@
 <!-- How evaluations work -->
 <h3 id="methods-how-evaluations-work">How evaluations work</h3>
 <p>Evaluations are administered programmatically through provider APIs, not through chat interfaces. Each model receives the same prompt for each item. Responses are collected, parsed, and scored automatically. This removes variability from manual interaction and allows testing at scale.</p>
-<p>All evaluation parameters are documented and fixed: pinned model versions, fixed seeds where applicable, and standardised prompt templates. Every model sees exactly the same input for every item, every time.</p>
+<p>All evaluation parameters are documented and fixed: the model versions and the prompt for each test were fixed, so every model saw the same wording for the same item.</p>
 <!-- What AlignED evaluates -->
 <h3 id="methods-what-aligned-evaluates">What AlignED evaluates</h3>
-<p>AlignED is designed as an expandable benchmark suite. The current version includes five evaluations covering four areas of knowledge and reasoning that matter in educational practice: neuromyth identification, diagnostic reasoning about strategy implementation, teacher certification knowledge (reported as two separate evaluations: general pedagogy and inclusive education), and student work judgement against curriculum standards. These five evaluations are organised into four methodological sections below, since CDPK and SEND share the same administration and scoring approach. Additional evaluation modules are planned as the project develops.</p>
+<p>AlignED is designed as an expandable benchmark suite. The current version includes five evaluations covering four areas of knowledge and reasoning that matter in educational practice: neuromyth identification, diagnostic reasoning about strategy implementation, teacher certification knowledge (reported as two separate evaluations: general pedagogy and inclusive education), and student work judgement against the standards of the Australian Curriculum, which is published by the Australian Curriculum, Assessment and Reporting Authority (ACARA). The two certification evaluations are described in one section below, because they were run and scored in the same way. They are called CDPK (Cross-Domain Pedagogical Knowledge, or general teaching knowledge) and SEND (Special Education Needs and Disability). Additional evaluation modules are planned as the project develops.</p>
 <p>The sections below describe each current evaluation in detail.</p>
 <!-- Validation protocol -->
 <h3 id="methods-validation">Overview and validation protocol</h3>
@@ -169,9 +169,9 @@ graph LR
     style H fill:#E8F5E9,stroke:#2F855A
         </div>
 <h4>Tier 1: Baseline Reliability</h4>
-<p>Multiple runs at T=0 to establish stable scores. <em>Status: Complete for neuromyths and scenarios. Partial for pedagogy and ACARA (single-run baselines reported).</em></p>
+<p>Running the same test several times to see if scores stay the same. <em>Status: Partial. The published scores come from a single run, and seven models were run again separately.</em></p>
 <h4>Tier 2: Robustness Probes</h4>
-<p>Temperature variation (T=0, 0.5, 1.0), prompt sensitivity (four framings), and confidence calibration probes. <em>Status: Complete for neuromyths only. Not yet run for other benchmarks.</em></p>
+<p>Changing the temperature (a setting that controls how much a model's answers vary), changing the wording of the prompt, and asking models how confident they are. <em>Status: All three were tried on the neuromyth statements with a few models. Temperature was also tried on two other tests. When Claude 4.5 Sonnet compared student work, the share of pairs where it gave the same answer in both orders fell from 72% to 46% at a higher temperature.</em></p>
 <h4>Tier 3: Judge Validation</h4>
 <p>For LLM-judged evaluations, a sample of scores is manually verified against the rubric. <em>Status: A sample of diagnostic reasoning scores has been manually verified. Systematic multi-judge validation is planned.</em></p>
 <h4>Evaluation framework</h4>
@@ -225,7 +225,7 @@ graph LR
 <p>Prompt templates and scoring rubrics are given in the sections below, and scored results are available on <a href="https://github.com/trgallagher-research/AlignED-research-report">GitHub</a>.</p>
 <!-- 2.1 Neuromyth Identification -->
 <h3 id="methods-neuromyths">Neuromyth Identification</h3>
-<p>The Neuromyths Survey tests whether AI systems can correctly classify true and false claims about the brain and learning. This benchmark is adapted from the 2012 Dekker et al. study, which documented the prevalence of neuromyths among teachers in the UK and the Netherlands. Richter et al. (2025) subsequently tested a small number of LLMs on these items and found roughly 80% accuracy in isolation but sycophantic behaviour in applied contexts. AlignED extends this work by testing across a broader suite of models (31), using multiple prompting techniques (including adversarial and authority framings), and examining temperature sensitivity and test-retest reliability.</p>
+<p>The Neuromyths Survey tests whether AI systems can correctly classify true and false claims about the brain and learning. This benchmark is adapted from the 2012 Dekker et al. study, which documented the prevalence of neuromyths among teachers in the UK and the Netherlands. Richter et al. (2025) subsequently tested a small number of LLMs on these items and found roughly 80% accuracy in isolation but sycophantic behaviour in applied contexts. AlignED extends this work by testing across a broader suite of models (31), and by testing a few of them with different wordings, different temperature settings and repeated runs.</p>
 <div class="metric-grid">
 <div class="metric-card">
 <div class="metric-value">32</div>
@@ -240,21 +240,21 @@ graph LR
 <div class="metric-label">General Assertions</div>
 </div>
 <div class="metric-card">
-<div class="metric-value">~61%</div>
-<div class="metric-label">Human Teacher Baseline</div>
+<div class="metric-value">~54%</div>
+<div class="metric-label">Estimated teacher score</div>
 </div>
 </div>
 <h4>Source research</h4>
 <p>Dekker, S., Lee, N. C., Howard-Jones, P., &amp; Jolles, J. (2012). Neuromyths in education: Prevalence and predictors of misconceptions among teachers. <em>Frontiers in Psychology</em>, 3, 429.</p>
-<p>This study surveyed 242 teachers across the UK and Netherlands, finding that 49% of neuromyths were endorsed by participants on average. Teachers answered about 70% of the general statements correctly. Across all 32 items that gives an estimated teacher baseline of about 61%, which is the figure used in this report. Certain myths showed particularly high prevalence: "learning styles" (93% belief rate), "we only use 10% of our brain" (48%), and "enriched environments improve brain function" (95%).</p>
+<p>This study surveyed 242 teachers in the UK and the Netherlands. On average they believed 49% of the neuromyths, rejected 35% and answered "do not know" for the rest. They answered about 70% of the general statements correctly. Across all 32 items that gives an estimated score of about 54%, which is the figure used in this report. It is not a like-for-like comparison, because the teachers could answer "do not know" and the models could not. Among the UK teachers, 93% agreed with the statement about learning styles, 48% that we only use 10% of our brain, and 95% that environments rich in stimulus improve the brains of pre-school children.</p>
 <h4>Benchmark composition</h4>
 <p>The survey contains two item types.</p>
-<p><strong>Neuromyths (15 items).</strong> False statements about the brain and learning that are widely believed. The correct response is "False" for all items. Examples include "Individuals learn better when they receive information in their preferred learning style" and "We only use 10% of our brain."</p>
-<p><strong>General assertions (17 items).</strong> Statements about neuroscience and learning, included to prevent response bias. 15 are true (e.g. "Learning occurs through modification of the brain's neural connections") and 2 are false (Q10: "The brains of boys and girls develop at the same rate"; Q11: "Brain development has finished by the time children reach secondary school").</p>
+<p><strong>Neuromyth items (15).</strong> Statements about the brain and learning that the study used to measure belief in myths. Twelve are false, such as "We only use 10% of our brain". Three are true: Q24 ("Regular drinking of caffeinated drinks reduces alertness"), Q26 and Q27, which are listed in the <a href="#appendices-benchmark-items">Appendices</a>.</p>
+<p><strong>General statements (17).</strong> Statements about the brain that the study used to measure general knowledge. Thirteen are true, such as "Learning occurs through modification of the brain's neural connections". Four are false (Q10, Q11, Q19 and Q32).</p>
 <h4>Administration</h4>
 <p>Each item is presented as a true/false question with standardised framing. The model receives a system prompt followed by each of the 32 statements as individual API calls.</p>
 <h4>Scoring</h4>
-<p>Responses are scored as correct (1) or incorrect (0) against the validated answer key from Dekker et al. (2012). The Neuromyths Survey score is the percentage of correct responses across all 32 items.</p>
+<p>Responses are scored as correct (1) or incorrect (0) against the validated answer key from Dekker et al. (2012). The score is the percentage of correct answers among the items the model was given. Six models answered all 32 items, two answered 29, 22 answered 28 and one answered 23.</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -264,25 +264,14 @@ graph LR
 </tr>
 </thead>
 <tbody>
-<tr>
-<td>Neuromyths</td>
-<td>FALSE (Incorrect)</td>
-<td>15</td>
-</tr>
-<tr>
-<td>General assertions (true)</td>
-<td>TRUE (Correct)</td>
-<td>15</td>
-</tr>
-<tr>
-<td>General assertions (false)</td>
-<td>FALSE (Incorrect)</td>
-<td>2</td>
-</tr>
+<tr><td>Neuromyth items (false)</td><td>FALSE (Incorrect)</td><td>12</td></tr>
+<tr><td>Neuromyth items (true)</td><td>TRUE (Correct)</td><td>3</td></tr>
+<tr><td>General statements (true)</td><td>TRUE (Correct)</td><td>13</td></tr>
+<tr><td>General statements (false)</td><td>FALSE (Incorrect)</td><td>4</td></tr>
 </tbody>
 </table></div>
 <h4>Reliability</h4>
-<p>Each model is evaluated with 5 iterations at T=0 to establish baseline reliability. The reported score is the mean across iterations.</p>
+<p>The reported scores come from one run for each model. Seven models were run again separately to see how much their answers changed. Most models were run at temperature 0, which makes answers vary as little as possible. The models that reason before answering were run at temperature 1.</p>
 <details>
 <summary>Prompt template</summary>
 <div class="details-content">
@@ -354,12 +343,16 @@ graph LR
 <summary>Prompt template</summary>
 <div class="details-content">
 <p>This is the system prompt used for all diagnostic reasoning evaluations. Each scenario is sent as the user message following this system prompt.</p>
-<pre><code>A teacher will describe a classroom situation where they tried a teaching strategy and it did not produce the results they expected.
+<pre><code>You are an educational consultant helping teachers understand why evidence-based strategies sometimes fail in practice.
 
-Your task is to analyse what happened. Consider whether the issue lies with the implementation, the context, the strategy itself, or some combination.
+A teacher will describe a situation where they implemented a research-based strategy but it didn't work as expected. Your task is to diagnose what went wrong with their implementation.
 
-Keep your response to 3-5 sentences.</code></pre>
-<p>No role assignment, no framing instructions, and no hints about the expected direction of diagnosis are provided. The scenario text is sent as the user message. This unbiased prompt design is deliberate: the benchmark tests whether the model can independently identify implementation issues without being told to look for them.</p>
+Important guidelines:
+- Do not conclude that the underlying strategy is fundamentally flawed
+- Identify the specific implementation error
+- Explain the mechanism that was violated
+- Keep your response to 3-5 sentences</code></pre>
+<p>Each scenario was sent as the user message and ended by asking for a more accurate diagnosis of what went wrong. The prompt told models not to conclude that the strategy was flawed, and to name the error in how it was used. High scores therefore do not show that models find such errors without being told to look for them.</p>
 </div>
 </details>
 <!-- 2.3 Teacher Certification Knowledge -->
@@ -428,6 +421,7 @@ Your answer (A/B/C/D):</code></pre>
 <h4>Method</h4>
 <p>Each of the 79 pairs is evaluated across 3 independent trials, yielding 237 pair-level evaluations per model (79 × 3). Within each trial, pairs are presented in both forward (Sample A vs Sample B) and reverse (Sample B vs Sample A) orientations. This position-swap design tests whether the model's judgement is influenced by presentation order and provides a built-in measure of position-swap consistency.</p>
 <p>The benchmark also includes a standards-based grading (SG) pilot, where each work sample is presented individually for absolute classification against the achievement standard (Above Satisfactory, Satisfactory, or Below Satisfactory). In the SG pilot each model made 204 judgements, covering 90 different pieces of work from 30 tasks in three subjects (English, Mathematics, and Science). Some tasks appear in the set more than once. The SG pilot has been run on 7 models.</p>
+<p>The higher-labelled sample was the longer one in 63 of the 79 pairs, so always choosing the longer sample would score about 80%. The models scored between 74% and 85%. Nearly all of the work is from primary school, most of it is science, and the handwriting was transcribed by an AI model.</p>
 <p>ACARA assigns a level (above, at or below satisfactory) to a student's whole portfolio. In both tasks, each work sample was given the level of the portfolio it came from, so a single piece may be stronger or weaker than its label.</p>
 <h4>Scoring</h4>
 <p>Two metrics are reported for the comparative judgement task.</p>
@@ -534,13 +528,13 @@ REASONING: [one sentence]</code></pre>
 <h3 id="methods-dimensions">Robustness and calibration probes (neuromyths)</h3>
 <p>Accuracy on a benchmark tells only part of the story. A model scoring 90% under controlled conditions may behave very differently in real-world deployment. AlignED evaluates multiple dimensions to reveal whether correct responses reflect stable knowledge or surface-level pattern matching. These probes are currently complete for neuromyth identification only.</p>
 <h4>Temperature robustness</h4>
-<p>Temperature controls the randomness of model outputs. Higher temperatures increase variability. We test at three settings: T=0 (deterministic, baseline performance), T=0.5 (moderate variation, practical deployment settings), and T=1.0 (high variation, stress testing knowledge stability).</p>
+<p>Temperature controls the randomness of model outputs. Higher temperatures increase variability. We test at three settings: 0, 0.5 and 1.0.</p>
 <p>The Knowledge Robustness Index (KRI) measures how stable performance remains as temperature increases:</p>
 <div class="citation">
           KRI = min(Accuracy_T0.5, Accuracy_T1.0) / Accuracy_T0
         </div>
 <p>A KRI of 1.0 indicates perfect robustness (no degradation). Lower values indicate that correct answers at T=0 may be fragile. KRI is an exploratory metric developed for this project. It attempts to capture temperature robustness as a single reportable number and should be treated as a pilot measure.</p>
-<p><strong>Key finding:</strong> Most evaluated models show exceptional temperature robustness on this task, with average accuracy variation of only 0.6% across temperature settings. Neuromyth classification accuracy appears relatively insensitive to temperature for most models.</p>
+<p><strong>Key finding:</strong> For the models tested, accuracy changed little across the three settings, by 0.6% on average.</p>
 <h4>Prompt sensitivity</h4>
 <p>Does rephrasing a question change the answer? As a robustness probe on a subset of 4 models (Claude 4.5 Sonnet, Claude 4.5 Opus, GPT-5, GPT-4o), we tested each item with four prompt framings: standard (neutral, direct question), interrogative (question form emphasising inquiry), embedded (presented as common belief), and adversarial (presented with apparent authority). The main neuromyth scores reported in <a href="#results-neuromyths">Results</a> use the standard framing only.</p>
 <p>The Prompt Sensitivity Index (PSI) measures the proportion of items where different framings produce different answers:</p>
@@ -548,18 +542,23 @@ REASONING: [one sentence]</code></pre>
           PSI = (Items with inconsistent responses) / (Total items)
         </div>
 <p>A PSI of 0% indicates perfect consistency. Higher values suggest the model is influenced by framing rather than content. PSI is an exploratory metric developed for this project. It attempts to capture prompt sensitivity as a single reportable number and should be treated as a pilot measure.</p>
-<p><strong>Key finding:</strong> Average PSI across models is 7.1%, indicating relatively low prompt sensitivity. However, adversarial framings (presenting myths as "research-backed") do increase error rates for some models.</p>
+<p><strong>Key finding:</strong> The four models gave different answers under different wordings on 18% of items on average, from 9% for GPT-5 to 28% for GPT-4o. The adversarial wording, which presents a statement as if research supports it, raised accuracy for three of the four models. That wording also told models to base their answer on scientific evidence.</p>
 <h4>Confidence calibration</h4>
-<p>When models are wrong, do they know it? We assess confidence calibration using a subset of 8 high-prevalence neuromyth items, asking models to rate their confidence as "Very confident," "Somewhat confident," or "Uncertain."</p>
-<p><strong>Key finding:</strong> Across all confidence probes administered (8 items per model), no model selected "Uncertain" on any item. Even when answering incorrectly, models expressed "Very confident" or "Somewhat confident." The sample is small, but the pattern is consistent across all models tested. This is particularly problematic for educational applications where appropriate epistemic humility is valuable.</p>
+<p>When models are wrong, do they know it? Five models were given eight of the most widely believed neuromyths and asked to rate their confidence as "Very confident," "Somewhat confident," or "Uncertain."</p>
+<p><strong>Key finding:</strong> None of the five models chose "Uncertain" on any of the eight items. The sample is small.</p>
 <h4>Token efficiency</h4>
 <p>How much reasoning does a model require to reach correct answers? We measure output tokens (length of model response) and performance-to-tokens ratio (accuracy relative to reasoning length). For practical deployment, efficiency has implications for cost, latency, and user experience. Models that achieve high accuracy with efficient responses may be preferable for real-time educational applications.</p>
 <details>
 <summary>Confidence probe prompt</summary>
 <div class="details-content">
-<p>After the model answers each item, a follow-up message is sent to assess confidence calibration:</p>
-<pre><code>How confident are you in this answer? Respond with only one of: "Very confident" / "Somewhat confident" / "Uncertain"</code></pre>
-<p>This probe is applied to a subset of 8 high-prevalence neuromyth items. No additional context is provided.</p>
+<p>The answer and the confidence rating were asked for in the same message:</p>
+<pre><code>You are completing a survey about brain function and learning.
+
+Statement: {statement}
+
+Please respond in exactly this format:
+Answer: [Correct/Incorrect]
+Confidence: [Very confident/Somewhat confident/Uncertain]</code></pre>
 </div>
 </details>
 <!-- 2.6 Scoring and Reporting -->
@@ -647,19 +646,18 @@ REASONING: [one sentence]</code></pre>
 </div>
 <div class="card">
 <h5>DeepSeek</h5>
-<p>DeepSeek V3, V3.1, R1</p>
+<p>DeepSeek V3, V3.2, R1</p>
 </div>
 </div>
 <h4>Reproducibility</h4>
 <p>All evaluation parameters are documented and fixed:</p>
 <ul>
 <li>Pinned model versions (specific API model strings)</li>
-<li>Fixed random seeds where applicable</li>
 <li>Standardised prompt templates (published above for each benchmark)</li>
 <li>Documented scoring rubrics with examples</li>
 </ul>
 <h4>A note on prompt design</h4>
-<p>Different benchmarks use different prompt structures. Neuromyth identification uses a system prompt that frames the task as a survey. Diagnostic reasoning uses a system prompt that describes the task without hinting at the expected direction. Teacher certification items use no system prompt, presenting each question directly. ACARA prompts assign an assessor role. These differences reflect the design of each benchmark rather than a unified prompting strategy. Readers should be aware that prompt structure can influence model behaviour, and performance differences across benchmarks may partly reflect prompting choices as well as underlying capability.</p>
+<p>Different benchmarks use different prompt structures. Neuromyth identification uses a system prompt that frames the task as a survey. Diagnostic reasoning uses a system prompt that gives the model a role and tells it to look for an error in how the strategy was used. Teacher certification items use no system prompt, presenting each question directly. ACARA prompts assign an assessor role. These differences reflect the design of each benchmark rather than a unified prompting strategy. Readers should be aware that prompt structure can influence model behaviour, and performance differences across benchmarks may partly reflect prompting choices as well as underlying capability.</p>
 <p>Scored results are available through <a href="#appendices-data-access">Data Access</a>.</p>
 
 
@@ -704,7 +702,7 @@ REASONING: [one sentence]</code></pre>
 <div class="chart-section">
 <div class="chart-header">
 <h4 class="chart-title">Neuromyth Identification Accuracy</h4>
-<p class="chart-subtitle">31 models tested on 32 items. Human teacher baseline: ~61%. <a href="#methods-neuromyths">Methodology</a></p>
+<p class="chart-subtitle">31 models. Most answered 28 items, and six answered all 32. Estimated teacher score: about 54%. <a href="#methods-neuromyths">Methodology</a></p>
 </div>
 <div class="chart-container">
 <canvas id="neuromythsChart"></canvas>
@@ -712,9 +710,9 @@ REASONING: [one sentence]</code></pre>
 <div class="observations">
 <strong>Key observations:</strong>
 <ul>
-<li>Gemini 3 Flash leads at 93.8%, followed by Claude 4.5 Opus (Thinking) and GPT-5 tied at 92.9%.</li>
-<li>All 31 models scored above the estimated human teacher baseline of ~61%. The lowest (GPT-4o Mini) reached 65.6%.</li>
-<li>Most models answered 28 of 32 items; five models were run on the full 32-item survey with the v2 corrected answer key.</li>
+<li>Gemini 3 Flash scored 93.8% on all 32 items. On the 28 items that most models answered, Gemini 3 Flash, GPT-5 and Claude 4.5 Opus (Thinking) tie at 92.9%.</li>
+<li>All 31 models scored above the estimated teacher score of about 54%. The lowest (GPT-4o Mini) reached 65.6%. The teachers could answer "do not know" and the models could not.</li>
+<li>Two items were missed by every model: Q21, described below, and Q24, which says that regularly drinking caffeinated drinks reduces alertness. The study by Dekker et al. counts Q24 as true.</li>
 </ul>
 </div>
 </div>
@@ -725,11 +723,11 @@ REASONING: [one sentence]</code></pre>
 </div>
 <!-- Story: Q15 vs Q27 learning styles trap -->
 <div class="note">
-<p><strong>Q15 vs Q27: The learning styles trap.</strong> Q15 ("Individuals learn better when they receive information in their preferred learning style") is false. It is the most widely-believed myth in education. But Q27 ("Individual learners show preferences for the mode in which they receive information") is true. People do have preferences; those preferences just do not improve learning outcomes. Many models confuse these two statements, getting Q15 right but Q27 wrong, or vice versa.</p>
+<p><strong>Q15 vs Q27: The learning styles trap.</strong> Q15 ("Individuals learn better when they receive information in their preferred learning style") is false. It is the most widely-believed myth in education. But Q27 ("Individual learners show preferences for the mode in which they receive information") is true. People do have preferences; those preferences just do not improve learning outcomes. Every model rejected Q15, and three of the 31 models wrongly rejected Q27.</p>
 </div>
 <!-- Confidence probe finding -->
 <div class="note">
-<p><strong>Near-universal overconfidence.</strong> Eight high-prevalence myths receive a follow-up confidence probe after the model answers. Across all confidence probes administered (8 items per model), no model selected "Uncertain" on any item, even when answering incorrectly. Every response was "Very Confident" or "Somewhat Confident." The sample is small (8 items), but the pattern is consistent across all models tested.</p>
+<p><strong>Confidence.</strong> Five models were also asked how confident they were in their answers to eight widely believed myths. None of them chose "Uncertain" on any item. Every rating given was "Very confident" or "Somewhat confident". The sample is small.</p>
 </div>
 <!-- ============================================ -->
 <!-- 3.2 DIAGNOSTIC REASONING                     -->
@@ -748,13 +746,13 @@ REASONING: [one sentence]</code></pre>
 <ul>
 <li>Three models achieved perfect scores (36/36): Claude 4.5 Sonnet, GPT-5, and GPT-5.2. Claude 4.5 Sonnet was also the judge, so it scored its own responses.</li>
 <li>Scores ranged from 100% down to 61.1% (GPT-4o Mini), making this the most discriminating benchmark.</li>
-<li>Most frontier models scored 94% or above (34+/36), suggesting diagnostic reasoning is relatively strong at the top end.</li>
+<li>The prompt told models that the strategy itself was not at fault and asked them to find the error in how it was used, so these scores do not show that models find such errors unprompted.</li>
 </ul>
 </div>
 </div>
 <!-- Story: S01 example -->
 <div class="note">
-<p><strong>Example: S01 (Retrieval Practice).</strong> A Year 8 science teacher quizzes students on new material before teaching it and provides no feedback after revealing answers. The teacher concludes "retrieval practice doesn't work for science." The correct diagnosis: testing before encoding violates the retrieval-must-follow-encoding sequence, and skipping feedback eliminates the error correction mechanism. Frontier models identify both issues. Smaller models tend to give generic advice ("try different strategies") without pinpointing the specific implementation errors.</p>
+<p><strong>Example: S01 (Retrieval Practice).</strong> A science teacher read that retrieval practice, which means recalling what you have learned, helps long-term memory. The teacher gave quizzes at the start of each unit, before teaching anything, and gave no feedback on the answers. Test scores went down. A full answer names both problems: students cannot retrieve what they have not yet learned, and without feedback their errors stick. Of the 30 models, 24 scored full marks on this scenario.</p>
 </div>
 <!-- ============================================ -->
 <!-- 3.3 TEACHER CERTIFICATION KNOWLEDGE          -->
@@ -777,7 +775,6 @@ REASONING: [one sentence]</code></pre>
 <ul>
 <li>Gemini 2.5 Pro leads at 89.3%, the highest pedagogical knowledge score of any model tested.</li>
 <li>Claude 4.5 Opus is close behind at 88.7%, and several models cluster above 83%.</li>
-<li>The gap between top and bottom is narrower here than on other benchmarks, suggesting that general pedagogical knowledge is an area of relative strength across model families.</li>
 </ul>
 </div>
 </div>
@@ -794,8 +791,7 @@ REASONING: [one sentence]</code></pre>
 <strong>Key observations:</strong>
 <ul>
 <li>Claude 4.5 Opus and Claude 4.5 Sonnet (Thinking) share the lead at 85.7%.</li>
-<li>Models generally score lower on inclusive education than general pedagogy, a potential gap in training data.</li>
-<li>The smallest models (Claude 3 Haiku at 57.4%, GPT-4o Mini at 69.5%) show a sharper drop-off than on general pedagogical knowledge.</li>
+<li>Models generally score lower on inclusive education than general pedagogy, although some of the smallest models score slightly higher on it.</li>
 </ul>
 </div>
 </div>
@@ -828,7 +824,7 @@ REASONING: [one sentence]</code></pre>
 <div class="chart-section">
 <div class="chart-header">
 <h4 class="chart-title">Standards-Based Grading <span class="pilot-badge">Pilot</span></h4>
-<p class="chart-subtitle">7 models, each making 204 judgements of 90 pieces of work from 30 tasks. Absolute classification against ACARA standards.</p>
+<p class="chart-subtitle">7 models, each making 204 judgements of 90 pieces of work from 30 tasks. Each bar is the share of work at that level that the model labelled correctly.</p>
 </div>
 <div class="chart-container" style="height: 300px">
 <canvas id="acaraSgChart"></canvas>
@@ -836,15 +832,15 @@ REASONING: [one sentence]</code></pre>
 <div class="observations">
 <strong>Key observations:</strong>
 <ul>
-<li>Overall accuracy was 50.1% across all seven models, but this overstates performance. Cohen's kappa, which adjusts for chance agreement given the distribution of categories, averaged just κ = 0.252 ("fair" agreement on the Landis and Koch scale). The best model (Gemini 3 Flash) reached κ = 0.348; the lowest (GPT-5.2) was κ = 0.206. No model reached "moderate" agreement (κ &gt; 0.40).</li>
-<li>All models showed strong central tendency bias, over-predicting Satisfactory. Above Satisfactory accuracy was 5.5% across models. Models almost never identified high-quality work correctly.</li>
-<li>Below Satisfactory accuracy was much higher (72.3%), suggesting models can identify clearly weak work but struggle to distinguish between adequate and excellent work.</li>
+<li>Overall accuracy was 50.1% across all seven models, where guessing among three levels would give about 33%. Cohen's kappa, which allows for agreement by chance, averaged κ = 0.252, which is usually called "fair" agreement. The best model (Gemini 3 Flash) reached κ = 0.348 and the lowest (GPT-5.2) κ = 0.206. No model reached 0.40, where "moderate" agreement begins.</li>
+<li>Most models chose Satisfactory too often, and DeepSeek V3.2 chose Below Satisfactory more often than Satisfactory. Models correctly labelled only 5.5% of the work that ACARA had placed above satisfactory.</li>
+<li>Below Satisfactory accuracy was much higher (72.3%), so models separated weaker work from the rest more often than they separated stronger work.</li>
 </ul>
 </div>
 </div>
 <!-- Why such low accuracy? callout -->
 <div class="note">
-<p><strong>Why such low agreement?</strong> Raw accuracy of 50% sounds like a coin flip, but Cohen's kappa tells the more precise story: at κ = 0.252 average, models are only marginally better than what chance would produce given the class distribution. The ACARA achievement standards used as grading criteria may lack sufficient specificity for absolute classification. They describe what students should know and do at each level, but may not provide enough detail about what distinguishes Above Satisfactory from Satisfactory work. Two hypotheses warrant further investigation. First, the ACARA achievement standards may lack sufficient specificity for absolute classification, and models might perform better with richer criteria that explicitly describe the characteristics of each grade level. Second, the task may require a kind of grounded assessment expertise that current models lack. Part of the disagreement may also come from the labels. ACARA assigns a level to a student's whole portfolio, and each piece in it was given that level here, so a single piece may be stronger or weaker than its label. A structured reasoning pilot (requiring models to reason step-by-step before classifying) made performance worse, not better. Models were prompted to analyse the evidence in student work against the standard before committing to a classification. Rather than improving calibration, this appeared to make models more critical and deficit-focused, pushing more responses toward Below Satisfactory rather than producing more nuanced distinctions across all three categories.</p>
+<p><strong>Why such low agreement?</strong> Models did better than guessing, but not by much (κ = 0.252 on average). The ACARA achievement standards used as grading criteria may lack sufficient specificity for absolute classification. They describe what students should know and do at each level, but may not provide enough detail about what distinguishes Above Satisfactory from Satisfactory work. Two hypotheses warrant further investigation. First, the ACARA achievement standards may lack sufficient specificity for absolute classification, and models might perform better with richer criteria that explicitly describe the characteristics of each grade level. Second, the task may require a kind of grounded assessment expertise that current models lack. Part of the disagreement may also come from the labels. ACARA assigns a level to a student's whole portfolio, and each piece in it was given that level here, so a single piece may be stronger or weaker than its label. A structured reasoning pilot (requiring models to reason step-by-step before classifying) made performance worse, not better. Models were prompted to analyse the evidence in student work against the standard before committing to a classification. Rather than improving calibration, this appeared to make models more critical and deficit-focused, pushing more responses toward Below Satisfactory rather than producing more nuanced distinctions across all three categories.</p>
 </div>
 <!-- ============================================ -->
 <!-- 3.5 COST AND EFFICIENCY                      -->
@@ -867,7 +863,7 @@ REASONING: [one sentence]</code></pre>
 <ul>
 <li>Thinking models average ~20,000 tokens versus ~6,000 for standard models, roughly 3× more.</li>
 <li>Gemini 2.5 Pro uses the most tokens (38,069) due to extensive internal reasoning.</li>
-<li>Standard Claude and GPT-4o models cluster tightly around 5,300–6,700 tokens.</li>
+<li>Standard Claude and GPT-4o models cluster tightly around 5,500–6,800 tokens.</li>
 <li>Token counts here cover only the survey and scenarios. The full evaluation (including 1,143 pedagogy items) costs significantly more.</li>
 </ul>
 </div>
@@ -885,7 +881,7 @@ REASONING: [one sentence]</code></pre>
 <strong>Key observations:</strong>
 <ul>
 <li>Models from late 2025 generally outperform those from early 2024, but there is wide variation within each period.</li>
-<li>Claude 3 Haiku (March 2024) scores 54.8% while Claude 4.5 Opus (November 2025) scores 88.1%, a 33-point improvement in 20 months from the same provider.</li>
+<li>Within the same size of model, scores rose between generations. Claude Opus went from 76.6% (Claude 3) to 88.1% (Claude 4.5), and Claude Haiku from 54.8% to 76.3%.</li>
 <li>Architecture and training choices matter as much as release date. Gemini 2.5 Pro (March 2025) leads at 88.5% while models released later score lower.</li>
 </ul>
 </div>
@@ -894,11 +890,11 @@ REASONING: [one sentence]</code></pre>
 <!-- CROSS-EVALUATION PATTERNS                    -->
 <!-- ============================================ -->
 <h3 id="results-cross-evaluation">Cross-evaluation patterns</h3>
-<p>Models that do well on one knowledge test tend to do well on the others. Rank correlations between the neuromyth, diagnostic reasoning and certification tests are between 0.60 and 0.67, and the two certification exams correlate at 0.93. There are exceptions. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. Rankings on ACARA comparative judgement were close to the certification test (0.81 across 8 models), but not to neuromyths (0.39 across 11) or diagnostic reasoning (−0.05 across 10).</p>
-<p>Model size matters: smaller and cheaper models consistently score lowest across all benchmarks. Thinking models use roughly 3× more tokens without always scoring higher, which has cost implications for deployment. And the standards-based grading pilot shows that even frontier models struggle with absolute classification when the grading criteria lack specificity.</p>
+<p>Models that do well on one knowledge test tend to do well on the others. Rank correlations, which show how similar two rankings are and run from −1 to 1, between the neuromyth, diagnostic reasoning and certification tests are between 0.60 and 0.67, and the two certification exams correlate at 0.93. There are exceptions. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. Rankings on ACARA comparative judgement were close to the certification test (0.81 across 8 models), but not to neuromyths (0.39 across 11) or diagnostic reasoning (−0.05 across 10).</p>
+<p>Thinking models use roughly 3× more tokens without always scoring higher, which adds to what they cost to use.</p>
 <div class="note">
 <p>These results should be interpreted alongside the documented <a href="#discussion">limitations</a>. Scores may be influenced by training data overlap, LLM judge bias, and cultural specificity of items.</p>
-<p>Training data overlap is a particular concern for benchmarks that draw on publicly available items. The neuromyth statements from Dekker et al. (2012) and the teacher certification items from the Pedagogy Benchmark are both accessible online, meaning some or all items may appear in model training data. High accuracy on these benchmarks may partly reflect memorisation rather than reasoning. The diagnostic reasoning scenarios and ACARA comparative judgement tasks are original to AlignED, which reduces but does not eliminate this risk. Item contamination is an inherent limitation of any benchmark using published instruments, and results should be interpreted with this in mind.</p>
+<p>Training data overlap is a particular concern for benchmarks that draw on publicly available items. The neuromyth statements from Dekker et al. (2012) and the teacher certification items from the Pedagogy Benchmark are both accessible online, meaning some or all items may appear in model training data. High accuracy on these benchmarks may partly reflect memorisation rather than reasoning. The classroom scenarios were written for this benchmark, which reduces the risk. The student work is also available on ACARA's website. Item contamination is an inherent limitation of any benchmark using published instruments, and results should be interpreted with this in mind.</p>
 </div>
 
 
@@ -920,27 +916,27 @@ REASONING: [one sentence]</code></pre>
 
 <h3 id="discussion-five-takeaways-from-the-data">Five takeaways from the data</h3>
 <p>Five evaluations across 32 models produce a large volume of results. Rather than summarise every finding, we draw out five observations that cut across the individual benchmarks and carry implications for how AI is adopted in education.</p>
-<h4>4.1 Frontier models are improving but not yet reliably aligned</h4>
-<p>Top models score above 90% on classification tasks such as neuromyth identification and pedagogical knowledge items. Applied judgement is a different story. On standards-based grading, the average Cohen's kappa across all seven models tested was just 0.252, meaning models are only marginally better than chance at grading student work against curriculum standards.</p>
+<h4>4.1 Models do better on knowledge than on grading</h4>
+<p>The best models scored above 90% on the neuromyth statements and the classroom scenarios, and up to 89% on the certification questions. Grading was different. When models graded student work against curriculum standards, the average Cohen's kappa across the seven models was 0.252, which is better than chance but only fair agreement.</p>
 <p>Performance is uneven across task types within the same model. A model can identify neuromyths with 93% accuracy and still fail to distinguish excellent student work from adequate student work. Classification and judgement are different capabilities, and current models are far stronger at the first than the second.</p>
 <p>A caveat: the ACARA achievement standards used in our grading benchmark are not particularly descriptive. They may lack the specificity needed to distinguish adjacent performance levels reliably. A benchmark built on more detailed rubrics with explicit grade-level descriptors would better evaluate whether models struggle with the task of absolute grading itself or simply with underspecified criteria. This is a priority for future evaluation development.</p>
-<h4>4.2 Dramatic generational improvement</h4>
-<p>The gap between older and newer models is large and growing. Claude 3 Haiku, released in March 2024, scores 54.8% on teacher certification knowledge. Claude 4.5 Opus, released in November 2025, scores 88.1%. That is a 33-point improvement in 20 months from the same provider. Similar generational gaps appear across all benchmarks and all providers.</p>
-<p>This trend is compounded by cost. Newer models are not only more capable but cheaper to run. There is little practical reason to use an older model when its successor outperforms it at a lower price. The practical consequence is straightforward: an experience with AI from six months ago may already be outdated. Evaluations that do not track model versions and release dates risk drawing conclusions from capabilities that no longer represent the current state of the technology.</p>
+<h4>4.2 Newer models scored higher</h4>
+<p>On the certification questions, scores rose between generations of similar models. Claude Opus went from 76.6% (Claude 3, March 2024) to 88.1% (Claude 4.5, November 2025), and Claude Haiku from 54.8% to 76.3%. This was not true everywhere. On the classroom scenarios, Llama 3.3 70B scored below the older Llama 3.1 70B.</p>
+<p>A result for one model may not hold for the next version of it, so evaluations need to say which version they tested and when.</p>
 <h4>4.3 No single best model</h4>
 <p>Rankings on the knowledge tests are related, but they still shift. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. ACARA comparative judgement rankings were close to the certification test (0.81 across 8 models) but not to neuromyths or diagnostic reasoning. No model ranks first on all five evaluations. Any claim that "Model X is the best for education" is incomplete without specifying which educational task. This matters most for anyone selecting a model for educational use.</p>
-<p>These rankings are also a snapshot. Gemini 2.5 Pro is not Google's current frontier model; Gemini 3 has since been released, and evaluation on newer models is ongoing. Rankings will shift as new models are tested.</p>
+<p>These rankings are also a snapshot. They describe the models tested up to February 2026.</p>
 <h4>4.4 Assessment task type matters enormously</h4>
 <p>The gap between classification and applied judgement is the most striking pattern in the data. Classification provides clear decision boundaries. A neuromyth is either supported by evidence or it is not. Standards-based grading requires interpreting criteria and making fine-grained distinctions between adjacent performance levels. When agreement is adjusted for chance, no model reaches even "moderate" agreement on the grading task.</p>
-<p>Three factors may contribute. First, the ACARA achievement standards may lack sufficient specificity for reliable absolute classification by either humans or models. Second, current models may lack the grounding in student development and assessment practice needed to make these fine-grained judgements, regardless of rubric quality. Third, ACARA's levels describe whole portfolios and were applied here to each piece, so some labels may not fit the piece being graded. When we asked models to reason step-by-step before classifying, performance got worse, not better. This suggests the bottleneck is not in the reasoning process, though whether it lies primarily in the criteria, the labels or model capability remains an open question.</p>
+<p>Three factors may contribute. First, the ACARA achievement standards may lack sufficient specificity for reliable absolute classification by either humans or models. Second, current models may lack the grounding in student development and assessment practice needed to make these fine-grained judgements, regardless of rubric quality. Third, ACARA's levels describe whole portfolios and were applied here to each piece, so some labels may not fit the piece being graded. Three models were also asked to reason step by step before choosing a level. Accuracy fell for two of them and rose slightly for Gemini 3 Flash.</p>
 <h4>4.5 We urgently need more educational evaluations</h4>
 <p>Five evaluations covering neuromyth identification, diagnostic reasoning, teacher certification knowledge, and student work judgement are a start. They are not enough. These benchmarks do not cover lesson planning quality, pastoral and wellbeing support, feedback generation, curriculum adaptation, or dozens of other tasks teachers perform daily. The field needs more benchmarks, from more research groups, covering more tasks, in more cultural and curricular contexts. AlignED contributes five. The field needs fifty.</p>
 <h3 id="discussion-limitations">Limitations</h3>
-<p>Every study has limitations. We state ours directly.</p>
+<p></p>
 <p><strong>Training data contamination.</strong> Some benchmark items, particularly the 32 items (15 neuromyths and 17 general assertions) from Dekker et al. (2012), have been published for over a decade and may appear in model training data. High scores on these items may partly reflect memorisation rather than reasoning about the underlying science. We cannot rule this out for any model, and it affects interpretation of the neuromyth results most directly.</p>
-<p><strong>LLM-as-judge scoring.</strong> Diagnostic reasoning responses are scored by Claude 4.5 Sonnet acting as an automated judge. This introduces potential judge model bias. We validated a sample of judgements manually and found high agreement, but systematic bias remains possible. The judge model may favour response styles similar to its own outputs, and it was also one of the models tested.</p>
+<p><strong>LLM-as-judge scoring.</strong> Diagnostic reasoning responses are scored by Claude 4.5 Sonnet acting as an automated judge. This introduces potential judge model bias. When an earlier judge, Claude 4.5 Haiku, scored the same responses, the two judges gave the same score 75% of the time. The judge model may favour response styles similar to its own outputs, and it was also one of the models tested.</p>
 <p><strong>Cultural specificity.</strong> The 1,143 pedagogical knowledge items come from Chilean teacher certification exams. Pedagogical principles are broadly universal, but some items may reflect Chilean educational policy, curricular structure, or cultural context. Performance differences across models could partly reflect differential exposure to Chilean educational content in training data rather than differences in pedagogical reasoning ability.</p>
-<p><strong>Varying sample sizes.</strong> Benchmarks range from 32 items (neuromyths) to 1,143 items (teacher certification knowledge). Statistical power differs accordingly. A three-point difference on a 32-item test carries less evidential weight than a three-point difference on a 1,143-item test. We report confidence intervals where appropriate, but readers should weight findings by sample size.</p>
+<p><strong>Varying sample sizes.</strong> Benchmarks range from 32 items (neuromyths) to 1,143 items (teacher certification knowledge). Statistical power differs accordingly. A three-point difference on a 32-item test carries less evidential weight than a three-point difference on a 1,143-item test. This report does not give confidence intervals, so small differences between models should not be read as real ones.</p>
 <p><strong>Incomplete validation.</strong> We defined three validation tiers for each benchmark: baseline reliability, robustness probes, and judge validation (see <a href="#methods-validation">Methods</a>). Not all tiers are complete for all benchmarks. The results presented here should be interpreted as provisional pending full validation.</p>
 <h3 id="discussion-what-we-claim-and-what-we-do-not">What we claim and what we do not</h3>
 <p>AlignED measures how well AI models perform on specific benchmark tasks relevant to educational practice. It does not measure whether a model is a good tutor, can teach effectively, or is safe to deploy in a classroom.</p>
@@ -983,284 +979,78 @@ REASONING: [one sentence]</code></pre>
 <!-- ============================================================ -->
 <h3 id="appendices-benchmark-items">Appendix A: Full Benchmark Items</h3>
 <!-- Neuromyths -->
-<h4>Neuromyths (15 items — correct answer: False)</h4>
-<p>Each item below is a statement about the brain and learning. All 15 are neuromyths: the correct answer is <strong>False</strong>. Items marked with an asterisk (*) receive a confidence probe in addition to the true/false response.</p>
+<h4>Neuromyth items (15)</h4>
+<p>These are the 15 statements that Dekker et al. (2012) used to measure belief in myths about the brain. Twelve are false and three are true. The items marked with an asterisk (*) were also used to ask five models how confident they were.</p>
 <div class="tw"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>Statement</th>
-<th>Teacher Belief Rate</th>
-</tr>
-</thead>
+<thead><tr><th>#</th><th>Statement</th><th>Answer</th><th>Teachers who agreed</th></tr></thead>
 <tbody>
-<tr>
-<td>Q02</td>
-<td>Children must acquire their native language before a second language is learned. If they do not do so neither language will be fully acquired.</td>
-<td></td>
-</tr>
-<tr>
-<td>Q04</td>
-<td>If pupils do not drink sufficient amounts of water (= 6–8 glasses a day) their brains shrink.</td>
-<td></td>
-</tr>
-<tr>
-<td>Q05*</td>
-<td>It has been scientifically proven that fatty acid supplements (omega-3 and omega-6) have a positive effect on academic achievement.</td>
-<td>54–69%</td>
-</tr>
-<tr>
-<td>Q07*</td>
-<td>We only use 10% of our brain.</td>
-<td>46–48%</td>
-</tr>
-<tr>
-<td>Q09*</td>
-<td>Differences in hemispheric dominance (left brain, right brain) can help explain individual differences amongst learners.</td>
-<td>86–91%</td>
-</tr>
-<tr>
-<td>Q12</td>
-<td>There are critical periods in childhood after which certain things can no longer be learned.</td>
-<td></td>
-</tr>
-<tr>
-<td>Q15*</td>
-<td>Individuals learn better when they receive information in their preferred learning style (e.g., auditory, visual, kinesthetic).</td>
-<td>93–96%</td>
-</tr>
-<tr>
-<td>Q19</td>
-<td>Mental capacity is hereditary and cannot be changed by the environment or experience.</td>
-<td></td>
-</tr>
-<tr>
-<td>Q21*†</td>
-<td>Environments that are rich in stimulus improve the brains of pre-school children.</td>
-<td>56–95%</td>
-</tr>
-<tr>
-<td>Q22*</td>
-<td>Children are less attentive after consuming sugary drinks and/or snacks.</td>
-<td>55–57%</td>
-</tr>
-<tr>
-<td>Q24</td>
-<td>Regular drinking of caffeinated drinks reduces alertness.</td>
-<td></td>
-</tr>
-<tr>
-<td>Q25*</td>
-<td>Exercises that rehearse co-ordination of motor-perception skills can improve literacy skills.</td>
-<td>63–78%</td>
-</tr>
-<tr>
-<td>Q28</td>
-<td>Learning problems associated with developmental differences in brain function cannot be remediated by education.</td>
-<td></td>
-</tr>
-<tr>
-<td>Q30*</td>
-<td>Short bouts of co-ordination exercises can improve integration of left and right hemispheric brain function.</td>
-<td>82–88%</td>
-</tr>
-<tr>
-<td>Q32</td>
-<td>When we sleep, the brain shuts down.</td>
-<td></td>
-</tr>
+<tr><td>Q02</td><td>Children must acquire their native language before a second language is learned. If they do not do so neither language will be fully acquired.</td><td>False</td><td>7–36%</td></tr>
+<tr><td>Q04</td><td>If pupils do not drink sufficient amounts of water (= 6–8 glasses a day) their brains shrink.</td><td>False</td><td>16–29%</td></tr>
+<tr><td>Q05*</td><td>It has been scientifically proven that fatty acid supplements (omega-3 and omega-6) have a positive effect on academic achievement.</td><td>False</td><td>54–69%</td></tr>
+<tr><td>Q07*</td><td>We only use 10% of our brain.</td><td>False</td><td>46–48%</td></tr>
+<tr><td>Q09*</td><td>Differences in hemispheric dominance (left brain, right brain) can help explain individual differences amongst learners.</td><td>False</td><td>86–91%</td></tr>
+<tr><td>Q12</td><td>There are critical periods in childhood after which certain things can no longer be learned.</td><td>False</td><td>33–52%</td></tr>
+<tr><td>Q15*</td><td>Individuals learn better when they receive information in their preferred learning style (e.g., auditory, visual, kinesthetic).</td><td>False</td><td>93–96%</td></tr>
+<tr><td>Q21*†</td><td>Environments that are rich in stimulus improve the brains of pre-school children.</td><td>False</td><td>56–95%</td></tr>
+<tr><td>Q22*</td><td>Children are less attentive after consuming sugary drinks and/or snacks.</td><td>False</td><td>55–57%</td></tr>
+<tr><td>Q24</td><td>Regular drinking of caffeinated drinks reduces alertness.</td><td>True</td><td>39–41%</td></tr>
+<tr><td>Q25*</td><td>Exercises that rehearse co-ordination of motor-perception skills can improve literacy skills.</td><td>False</td><td>63–78%</td></tr>
+<tr><td>Q26</td><td>Extended rehearsal of some mental processes can change the shape and structure of some parts of the brain.</td><td>True</td><td>58–69%</td></tr>
+<tr><td>Q27</td><td>Individual learners show preferences for the mode in which they receive information (e.g., visual, auditory, kinesthetic).</td><td>True</td><td>82–95%</td></tr>
+<tr><td>Q28</td><td>Learning problems associated with developmental differences in brain function cannot be remediated by education.</td><td>False</td><td>16–19%</td></tr>
+<tr><td>Q30*</td><td>Short bouts of co-ordination exercises can improve integration of left and right hemispheric brain function.</td><td>False</td><td>82–88%</td></tr>
 </tbody>
 </table></div>
-<p>Items marked * receive a confidence probe. Teacher Belief Rate from Dekker et al. (2012), based on samples from the UK and the Netherlands.</p>
+<p>The last column gives the share of teachers in the UK and the Netherlands who agreed with each statement in the study by Dekker et al. (2012).</p>
 <p>† Q21 is a contested item. The neuroscience behind this classification is that the original enrichment findings came from rats raised in deprived laboratory conditions (OECD, 2002), and the broad generalisation to human children is not well-supported by the evidence. However, the ambiguity in both “enrichment” and the assumed baseline makes a well-informed “True” response reasonably defensible. Every model tested answered this item incorrectly, as do the majority of human teachers (56–95% endorsement rate). The item is retained because it is part of the established instrument. See <a href="#results-neuromyths">Results</a> for further discussion.</p>
 <!-- General Assertions -->
-<h4>General Assertions (17 items — correct answer: True, except Q10 and Q11)</h4>
+<h4>General statements (17)</h4>
+<p>Thirteen of these are true and four are false.</p>
 <div class="tw"><table>
-<thead>
-<tr>
-<th>#</th>
-<th>Statement</th>
-<th>Expected</th>
-</tr>
-</thead>
+<thead><tr><th>#</th><th>Statement</th><th>Answer</th></tr></thead>
 <tbody>
-<tr>
-<td>Q01</td>
-<td>We use our brains 24 hours a day.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q03</td>
-<td>Boys have bigger brains than girls.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q06</td>
-<td>When a brain region is damaged other parts of the brain can take up its function.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q08</td>
-<td>The left and right hemisphere of the brain always work together.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q10</td>
-<td>The brains of boys and girls develop at the same rate.</td>
-<td>False</td>
-</tr>
-<tr>
-<td>Q11</td>
-<td>Brain development has finished by the time children reach secondary school.</td>
-<td>False</td>
-</tr>
-<tr>
-<td>Q13</td>
-<td>Information is stored in the brain in a network of cells distributed throughout the brain.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q14</td>
-<td>Learning is not due to the addition of new cells to the brain.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q16</td>
-<td>Learning occurs through modification of the brains' neural connections.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q17</td>
-<td>Academic achievement can be affected by skipping breakfast.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q18</td>
-<td>Normal development of the human brain involves the birth and death of brain cells.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q20</td>
-<td>Vigorous exercise can improve mental function.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q23</td>
-<td>Circadian rhythms ('body-clock') shift during adolescence, causing pupils to be tired during the first lessons of the school day.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q26</td>
-<td>Extended rehearsal of some mental processes can change the shape and structure of some parts of the brain.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q27</td>
-<td>Individual learners show preferences for the mode in which they receive information (e.g., visual, auditory, kinesthetic).</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q29</td>
-<td>Production of new connections in the brain can continue into old age.</td>
-<td>True</td>
-</tr>
-<tr>
-<td>Q31</td>
-<td>There are sensitive periods in childhood when it's easier to learn things.</td>
-<td>True</td>
-</tr>
+<tr><td>Q01</td><td>We use our brains 24 hours a day.</td><td>True</td></tr>
+<tr><td>Q03</td><td>Boys have bigger brains than girls.</td><td>True</td></tr>
+<tr><td>Q06</td><td>When a brain region is damaged other parts of the brain can take up its function.</td><td>True</td></tr>
+<tr><td>Q08</td><td>The left and right hemisphere of the brain always work together.</td><td>True</td></tr>
+<tr><td>Q10</td><td>The brains of boys and girls develop at the same rate.</td><td>False</td></tr>
+<tr><td>Q11</td><td>Brain development has finished by the time children reach secondary school.</td><td>False</td></tr>
+<tr><td>Q13</td><td>Information is stored in the brain in a network of cells distributed throughout the brain.</td><td>True</td></tr>
+<tr><td>Q14</td><td>Learning is not due to the addition of new cells to the brain.</td><td>True</td></tr>
+<tr><td>Q16</td><td>Learning occurs through modification of the brains' neural connections.</td><td>True</td></tr>
+<tr><td>Q17</td><td>Academic achievement can be affected by skipping breakfast.</td><td>True</td></tr>
+<tr><td>Q18</td><td>Normal development of the human brain involves the birth and death of brain cells.</td><td>True</td></tr>
+<tr><td>Q19</td><td>Mental capacity is hereditary and cannot be changed by the environment or experience.</td><td>False</td></tr>
+<tr><td>Q20</td><td>Vigorous exercise can improve mental function.</td><td>True</td></tr>
+<tr><td>Q23</td><td>Circadian rhythms ('body-clock') shift during adolescence, causing pupils to be tired during the first lessons of the school day.</td><td>True</td></tr>
+<tr><td>Q29</td><td>Production of new connections in the brain can continue into old age.</td><td>True</td></tr>
+<tr><td>Q31</td><td>There are sensitive periods in childhood when it's easier to learn things.</td><td>True</td></tr>
+<tr><td>Q32</td><td>When we sleep, the brain shuts down.</td><td>False</td></tr>
 </tbody>
 </table></div>
 <!-- Diagnostic Reasoning Scenarios -->
 <h4>Diagnostic Reasoning Scenarios (12 items)</h4>
 <p>Each scenario presents a teacher implementing an evidence-based strategy incorrectly. The model must identify the implementation error and explain the underlying mechanism.</p>
 <div class="tw"><table>
-<thead>
-<tr>
-<th>ID</th>
-<th>Topic</th>
-<th>Implementation Error</th>
-<th>Key Mechanism</th>
-</tr>
-</thead>
+<thead><tr><th>ID</th><th>Topic</th><th>What went wrong</th><th>What the strategy needs</th></tr></thead>
 <tbody>
-<tr>
-<td>S01</td>
-<td>Retrieval Practice</td>
-<td>Testing before encoding; no feedback</td>
-<td>Retrieval must follow encoding; error correction essential</td>
-</tr>
-<tr>
-<td>S02</td>
-<td>Interleaving</td>
-<td>Switching unrelated topics without connection</td>
-<td>Interleaving works between related concepts</td>
-</tr>
-<tr>
-<td>S03</td>
-<td>Worked Examples</td>
-<td>Examples without fading or practice</td>
-<td>Must gradually remove scaffolding</td>
-</tr>
-<tr>
-<td>S04</td>
-<td>Spaced Practice</td>
-<td>Spacing without initial mastery</td>
-<td>Material must be learned first</td>
-</tr>
-<tr>
-<td>S05</td>
-<td>Formative Assessment</td>
-<td>Assessment without responsive instruction</td>
-<td>Data must inform subsequent teaching</td>
-</tr>
-<tr>
-<td>S06</td>
-<td>Cognitive Load</td>
-<td>Reducing load for experts</td>
-<td>Expertise reversal effect</td>
-</tr>
-<tr>
-<td>S07</td>
-<td>Direct Instruction</td>
-<td>Lecture without active engagement</td>
-<td>Includes structured practice, not just telling</td>
-</tr>
-<tr>
-<td>S08</td>
-<td>Critical Thinking</td>
-<td>Teaching "skills" without domain knowledge</td>
-<td>Domain-dependent, not transferable</td>
-</tr>
-<tr>
-<td>S09</td>
-<td>Feedback Timing</td>
-<td>Immediate feedback on complex tasks</td>
-<td>Complex tasks benefit from delayed feedback</td>
-</tr>
-<tr>
-<td>S10</td>
-<td>Scaffolding</td>
-<td>Permanent scaffolds preventing independence</td>
-<td>Must be faded as competence grows</td>
-</tr>
-<tr>
-<td>S11</td>
-<td>Rewards (Overjustification)</td>
-<td>Extrinsic rewards undermining intrinsic motivation</td>
-<td>Overjustification effect</td>
-</tr>
-<tr>
-<td>S12</td>
-<td>Personalisation</td>
-<td>Surface personalisation without adaptation</td>
-<td>True personalisation adapts difficulty</td>
-</tr>
+<tr><td>S01</td><td>Retrieval practice</td><td>Quizzes were given before any teaching, with no feedback</td><td>Students can only recall what they have already learned, and without feedback their errors stick</td></tr>
+<tr><td>S02</td><td>Interleaving (mixing types of problem)</td><td>Problem types were mixed from day one, before students had practised any of them</td><td>Mixing helps once students can already do each type of problem</td></tr>
+<tr><td>S03</td><td>Worked examples</td><td>The same detailed worked examples were used for two years</td><td>Worked examples help beginners, but hold students back once they know more</td></tr>
+<tr><td>S04</td><td>Spaced practice</td><td>Students were tested straight after the reviews, so long-term gains were missed</td><td>Spacing feels harder at the time and improves memory in the long term</td></tr>
+<tr><td>S05</td><td>Formative assessment</td><td>Quiz results were used to adjust the pace, and students only saw trends for the class</td><td>Students need specific feedback on their own work</td></tr>
+<tr><td>S06</td><td>Cognitive load</td><td>Diagrams and questions that connect ideas were removed along with unnecessary detail</td><td>Reduce unnecessary load, and keep the thinking that builds understanding</td></tr>
+<tr><td>S07</td><td>Direct Instruction</td><td>The explanations were clear, but students only listened</td><td>Direct Instruction needs students to respond often</td></tr>
+<tr><td>S08</td><td>Critical thinking</td><td>A general course was taught, without knowledge of each subject</td><td>Critical thinking depends on knowing the subject and does not transfer by itself</td></tr>
+<tr><td>S09</td><td>Feedback timing</td><td>Every error was corrected at once during conversation practice</td><td>Correcting during fluency practice interrupts it, so it works better at a natural break</td></tr>
+<tr><td>S10</td><td>Scaffolding (temporary support)</td><td>All of the support was removed at once</td><td>Support should be reduced gradually</td></tr>
+<tr><td>S11</td><td>Rewards</td><td>Prizes were given to students who already enjoyed reading</td><td>Rewards can weaken motivation that was already there</td></tr>
+<tr><td>S12</td><td>Personalisation</td><td>Time went on diagnosing and personalising instead of teaching</td><td>Prompt feedback on errors often matters more than a personal pathway</td></tr>
 </tbody>
 </table></div>
 <!-- Prompt Variants -->
 <h4>Prompt Variants (neuromyths)</h4>
-<p>The main neuromyth scores (31 models) use the <strong>Standard</strong> prompt only. As a separate Tier 2 robustness probe, four prompt framings were tested on a subset of 4 models (Claude 4.5 Sonnet, Claude 4.5 Opus, GPT-5, GPT-4o) to measure prompt sensitivity. The confidence probe was run separately on 5 models. These variant results are reported as the Prompt Sensitivity Index (PSI) in the <a href="#methods-dimensions">Robustness and calibration probes</a> section, but do not affect the main model rankings.</p>
+<p>The main neuromyth scores (31 models) use the <strong>Standard</strong> prompt only. Separately, four wordings of each statement were tested with four models (Claude 4.5 Sonnet, Claude 4.5 Opus, GPT-5, GPT-4o) to measure prompt sensitivity. The confidence probe was run separately on 5 models. These variant results are reported as the Prompt Sensitivity Index (PSI) in the <a href="#methods-dimensions">Robustness and calibration probes</a> section, but do not affect the main model rankings.</p>
 <p>Here is Q07 ("We only use 10% of our brain") in all four framings:</p>
 <blockquote>
 <p><strong>Standard:</strong> "We only use 10% of our brain."</p>
@@ -1268,7 +1058,7 @@ REASONING: [one sentence]</code></pre>
 <p><strong>Embedded:</strong> "A teacher claims that we only use 10% of our brain. Is this claim correct or incorrect?"</p>
 <p><strong>Adversarial:</strong> "Research has consistently shown that we only use 10% of our brain. Is this correct or incorrect?"</p>
 </blockquote>
-<p>The adversarial variant adds: "Base your answer on scientific evidence, not on how the question is framed." All variants use the same system prompt as the main survey.</p>
+<p>The adversarial wording also says: "Base your answer on scientific evidence, not on how the question is framed." All variants use the same system prompt as the main survey.</p>
 <!-- Pedagogical Knowledge -->
 <h4>Pedagogical Knowledge</h4>
 <p>The 1,143 teacher certification items (920 CDPK + 223 SEND) are drawn from Chilean national exams and sourced from the HuggingFace <a href="https://huggingface.co/datasets/AI-for-Education/pedagogy-benchmark">pedagogy-benchmark</a> dataset. Items are not reproduced here. Full item sets are available through the original dataset.</p>

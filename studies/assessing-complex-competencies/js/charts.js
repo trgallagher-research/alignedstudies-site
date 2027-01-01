@@ -131,7 +131,8 @@ document.addEventListener('DOMContentLoaded', function () {
           x: {
             grid: {
               display: false
-            }
+            },
+            ticks: { autoSkip: false }
           }
         }
       }
@@ -266,7 +267,7 @@ document.addEventListener('DOMContentLoaded', function () {
             },
             title: {
               display: true,
-              text: 'Score recall rate'
+              text: 'Scores guessed correctly'
             },
             grid: {
               color: 'rgba(0,0,0,0.05)'
@@ -275,7 +276,8 @@ document.addEventListener('DOMContentLoaded', function () {
           x: {
             grid: {
               display: false
-            }
+            },
+            ticks: { autoSkip: false }
           }
         }
       }

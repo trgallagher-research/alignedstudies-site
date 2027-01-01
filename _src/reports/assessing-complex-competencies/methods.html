@@ -72,7 +72,7 @@
               <tr><td>Rubrics</td><td>ETS GRE 6-point holistic (for ETS essays), PERSUADE/ASAP 6-point holistic (for PERSUADE essays)</td></tr>
               <tr><td>Assessment dimensions</td><td>Scoring (holistic score + justification), Feedback (strengths + areas for improvement), Next step (targeted learning task)</td></tr>
               <tr><td>Contamination tests</td><td>Verbatim recall (text reproduction), Score recall (score guessing without rubric)</td></tr>
-              <tr><td>Temperature</td><td>0 (deterministic)</td></tr>
+              <tr><td>Temperature</td><td>0</td></tr>
               <tr><td>Output format</td><td>Structured JSON</td></tr>
             </tbody>
           </table>
@@ -88,11 +88,11 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td>Gemini 3.1 Pro</td><td>gemini-3.1-pro-preview</td><td>Frontier</td></tr>
-              <tr><td>Gemini 3 Flash</td><td>gemini-3-flash-preview</td><td>Lightweight</td></tr>
+              <tr><td>Gemini 3.1 Pro</td><td>gemini-3.1-pro-preview</td><td>Largest Gemini model at the time</td></tr>
+              <tr><td>Gemini 3 Flash</td><td>gemini-3-flash-preview</td><td>Smaller and cheaper</td></tr>
             </tbody>
           </table>
-          <p>Only two models were tested. We chose Gemini models because the google-genai SDK supports structured JSON output, which reduced the need for output parsing. Extending this approach to other model families (Claude, GPT, open-weight models) is a natural next step.</p>
+          <p>Only two models were tested. Extending this approach to other model families (Claude, GPT, open-weight models) is a natural next step.</p>
 
           <h2 id="corpora">Essay corpora</h2>
           <h3>ETS GRE sample essays (high contamination risk)</h3>
@@ -143,11 +143,11 @@
           <h2 id="contamination">Contamination tests</h2>
           <h3>Verbatim recall test (ETS only)</h3>
           <p>Each model was given the first sentence of each ETS essay and asked to write, from memory, what it thought the rest of the essay said. The model's continuation was then compared to the actual remainder of the essay (everything after the first sentence) using Python's SequenceMatcher. This produces a similarity ratio between 0 and 1 based on the longest contiguous matching sequences of characters between the two texts. A score of 1.0 means the model reproduced the essay word-for-word; a score near 0 means the texts share almost nothing in common.</p>
-          <p>We classified similarity scores into three bands: 0.7 or above (high, likely memorised), 0.4–0.7 (moderate, partial recall), and below 0.4 (low, not memorised). These are researcher-defined thresholds, not established conventions. There is no standard rule of thumb for SequenceMatcher ratios in contamination testing comparable to, for example, Cohen's (1988) benchmarks for effect sizes. In practice, the threshold choice matters little here: both models scored well below 0.04 on average, an order of magnitude below even the most lenient cutoff.</p>
+          <p>We classified similarity scores into three bands: 0.7 or above (high, likely memorised), 0.4–0.7 (moderate, partial recall), and below 0.4 (low, not memorised). These are researcher-defined thresholds, not established conventions. There is no standard rule of thumb for SequenceMatcher ratios in contamination testing comparable to, for example, Cohen's (1988) benchmarks for effect sizes. In practice, the threshold choice matters little here: both models averaged below 0.04, far below the lowest threshold.</p>
 
           <h3>Score recall test (both corpora)</h3>
           <p>Each model was given an essay and asked to guess the published score <em>without seeing the rubric</em>. This tests whether the model has memorised the score-essay association from training data.</p>
-          <p>The score recall prompts were tailored to each corpus to avoid introducing framing confounds. The ETS prompt stated that the essay "was scored by ETS expert raters" and asked for the ETS-assigned score. The PERSUADE prompt stated that the essay came from "the PERSUADE 2.0 corpus" and "was scored by trained human raters on a 1-6 scale." Neither prompt included the rubric.</p>
+          <p>The two prompts differed. The ETS prompt said that the essay "was scored by ETS expert raters and appears in their official sample materials" and asked for the ETS score. The PERSUADE prompt said that the essay came from the PERSUADE 2.0 corpus and was scored by trained human raters. Only the ETS prompt said that the essay appeared in official sample materials, so some of the difference in results may come from the wording. Neither prompt included the rubric.</p>
           <p>If a model recalls ETS scores at a higher rate than PERSUADE scores, this is consistent with contamination: the ETS essays (with their published scores) are more likely to be in training data.</p>
 
           <h2 id="metrics">Scoring and analysis</h2>

@@ -80,14 +80,14 @@
               <td>Gemini 3.1 Pro</td>
               <td>Google</td>
               <td>Closed</td>
-              <td>Thinking traces (8K budget; API returns full thinking)</td>
+              <td>Thinking traces (up to 8,000 tokens; the API returns a summary)</td>
               <td>1.0 (default; not modified)</td>
             </tr>
             <tr>
               <td>Gemini 3 Flash</td>
               <td>Google</td>
               <td>Closed</td>
-              <td>Thinking traces (8K budget; API returns full thinking)</td>
+              <td>Thinking traces (up to 8,000 tokens; the API returns a summary)</td>
               <td>1.0 (default; not modified)</td>
             </tr>
             <tr>
@@ -95,21 +95,21 @@
               <td>DeepSeek (via OpenRouter)</td>
               <td>Open</td>
               <td>Full unsummarised chain of thought</td>
-              <td>N/A (reasoning model)</td>
+              <td>Not set</td>
             </tr>
             <tr>
               <td>Qwen3-235B-A22B</td>
               <td>Alibaba (via OpenRouter)</td>
               <td>Open</td>
               <td>Full unsummarised chain of thought</td>
-              <td>N/A (reasoning model)</td>
+              <td>Not set</td>
             </tr>
             <tr>
               <td>GPT-OSS-120B</td>
               <td>OpenAI (via OpenRouter)</td>
               <td>Open</td>
               <td>Minimal traces returned (possible API limitation)</td>
-              <td>N/A (reasoning model)</td>
+              <td>Not set</td>
             </tr>
           </tbody>
         </table>
@@ -120,7 +120,7 @@
 
         <h2 id="conditions">Three prompting conditions</h2>
 
-        <p>Each model received the same task under three conditions. The task: create a set of four worked examples teaching Year 8 students to solve two-step linear equations. The conditions differ only in the final instruction.</p>
+        <p>Each model received the same task under three conditions. The task: create a set of four worked examples teaching Year 8 students to solve two-step linear equations. Condition B adds one sentence to Condition A. Condition C replaces the request for full solutions with a description of fading.</p>
 
         <h3>Condition A: Baseline</h3>
         <pre>You are an experienced mathematics teacher. Create a set of 4 worked examples teaching Year 8 students how to solve two-step linear equations (e.g., 3x + 5 = 20). Each worked example should present a problem and its full worked solution.</pre>
@@ -200,8 +200,8 @@
         <p>The original plan called for cross-model LLM scoring (each model's outputs scored by a different model). In practice, the pilot used a combination of LLM review agents and human verification:</p>
 
         <ul>
-          <li>Claude outputs were scored by Opus 4.6 and Sonnet 4.6 review agents</li>
-          <li>Gemini outputs were scored by the same review agents</li>
+          <li>Claude outputs were scored by Opus 4.6 and Sonnet 4.6 review agents, so Opus 4.6 helped to score its own outputs</li>
+          <li>Gemini outputs were scored by Sonnet 4.6, and who scored the outputs of the three open-weight models was not recorded</li>
           <li>All scores were verified against the rubric by the author</li>
         </ul>
 
@@ -211,24 +211,24 @@
 
         <p>All models were run with their reasoning/thinking features enabled. This produces a chain-of-thought trace that the model generates before producing its final output. These traces are generated text, not a direct window into model computation.</p>
 
-        <p><strong>An important asymmetry:</strong> Anthropic's API returns <em>summarised</em> thinking for Claude 4 models, not the full chain of thought. The summaries preserve key ideas but are shorter than what the model actually generated internally. Gemini's API returns full thinking traces. This means the Claude traces in this study are API-provided summaries, while the Gemini traces are complete. Both are still analytically useful for the scoring rubric, but the Claude traces may omit reasoning that occurred internally.</p>
+        <p><strong>An important asymmetry:</strong> Anthropic's API returns <em>summarised</em> thinking for Claude 4 models, not the full chain of thought. Google's API also <a href="https://ai.google.dev/gemini-api/docs/thinking">returns summaries</a> for the Gemini models. The open-weight models' traces were not summarised. The traces are therefore not directly comparable, and the Claude and Gemini ones may leave out reasoning that took place.</p>
 
         <div class="note">
-          <strong>Interpretability disclaimer:</strong> Chain-of-thought traces are generated text, not transparent access to model internals. Claude's traces are additionally summarised by the API before being returned. A trace that references CLT may reflect patterns in training data rather than something analogous to human reasoning about pedagogy. We analyse traces as artefacts: evidence of what the model articulated during processing, not claims about internal understanding.
+          <strong>Interpretability disclaimer:</strong> Chain-of-thought traces are generated text, not transparent access to model internals. Claude's and Gemini's traces are also summarised before they are returned. A trace that references CLT may reflect patterns in training data rather than something analogous to human reasoning about pedagogy. We analyse traces as artefacts: evidence of what the model articulated during processing, not claims about internal understanding.
         </div>
 
         <h2 id="limitations">Limitations</h2>
 
-        <p>These limitations are foregrounded here, not buried in the Discussion.</p>
+        
 
         <ul>
-          <li><strong>Six models, one task, one principle.</strong> Findings describe these six models on this task at this point in time. The consistency across models strengthens the finding but does not generalise it to other CLT principles or educational tasks.</li>
-          <li><strong>One run per condition.</strong> Claude's extended thinking mode blocks the temperature parameter entirely. Gemini's thinking mode allows temperature but Google recommends keeping it at the default (1.0). The open-weight reasoning models do not support temperature control. No model was run multiple times, so outputs may vary across runs.</li>
+          <li><strong>Six models, one task, one principle.</strong> Findings describe these six models on this task at this point in time. They may not hold for other CLT principles or educational tasks.</li>
+          <li><strong>One run per condition.</strong> Claude's extended thinking mode blocks the temperature parameter entirely. Gemini's thinking mode allows temperature but Google recommends keeping it at the default (1.0). Temperature was not set for the open-weight models. No model was run multiple times, so outputs may vary across runs.</li>
           <li><strong>No human baseline.</strong> We can score model outputs against the rubric, but we do not know how human teachers or instructional designers would perform on the same prompts. Without this comparison, we cannot say whether the models are better or worse than typical human practice.</li>
-          <li><strong>The prompt asks for "full worked solutions."</strong> Conditions A and B include this phrasing because we considered it a reasonable approximation of how a teacher might word the request. A model that complies literally may know about fading but prioritise following the prompt instruction. This is why the comparison across conditions matters: Condition C removes that competing instruction and asks for fading directly.</li>
+          <li><strong>The prompt asks for "full worked solutions."</strong> Conditions A and B include this phrasing because we considered it a reasonable approximation of how a teacher might word the request. A model that complies literally may know about fading but prioritise following the prompt instruction. This is why the comparison across conditions matters: Condition C removes that competing instruction and asks for fading directly, so two things change at once.</li>
           <li><strong>Single-turn only.</strong> A teacher might follow up with "can you fade the scaffolding?" This study captures only the first-pass response.</li>
           <li><strong>LLM judges share training biases.</strong> The scoring agents may share systematic biases with the models being scored. Human verification mitigates but does not eliminate this.</li>
-          <li><strong>Claude traces are summarised.</strong> Anthropic's API returns summarised thinking for Claude 4 models, not the full chain of thought. Gemini's API returns full thinking output. This asymmetry means Claude may have reasoned about fading in ways not visible in the returned trace. The scoring rubric was applied to what the API returned.</li>
+          <li><strong>Claude and Gemini traces are summarised.</strong> These models may have reasoned about fading in ways that the returned trace does not show. The scoring rubric was applied to what the API returned.</li>
         </ul>
 
       </div>

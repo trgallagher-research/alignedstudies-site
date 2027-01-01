@@ -1,30 +1,164 @@
 {
   "metadata": {
-    "title": "Education Share of AI Usage by Country (Top 20)",
+    "title": "Education share of Claude.ai conversations by country",
     "source": "Anthropic Economic Index V4 (release_2026_01_15)",
     "period": "Nov 13-20, 2025",
-    "notes": "Education tasks as percentage of all AI tasks per country. Absolute conversation counts not available. Small user bases may produce volatile percentages."
+    "notes": "Share of each country's conversations that were matched to education tasks: the 20 countries with the highest shares, and the United Kingdom and Australia for comparison. conversations = all conversations from that country in the sample. Tasks that came up rarely in a country are not named in the source data, so shares for smaller countries are probably too low. no_task_shown_pct = conversations with no matching task, or whose task is not named because it was rare."
   },
   "results": [
-    { "country": "Indonesia", "code": "ID", "edu_pct": 37.08 },
-    { "country": "Ecuador", "code": "EC", "edu_pct": 28.62 },
-    { "country": "Peru", "code": "PE", "edu_pct": 27.50 },
-    { "country": "Iraq", "code": "IQ", "edu_pct": 24.43 },
-    { "country": "Dominican Republic", "code": "DO", "edu_pct": 23.01 },
-    { "country": "Ukraine", "code": "UA", "edu_pct": 19.71 },
-    { "country": "Uzbekistan", "code": "UZ", "edu_pct": 19.23 },
-    { "country": "Bolivia", "code": "BO", "edu_pct": 17.51 },
-    { "country": "Ivory Coast", "code": "CI", "edu_pct": 17.18 },
-    { "country": "Mexico", "code": "MX", "edu_pct": 17.06 },
-    { "country": "Algeria", "code": "DZ", "edu_pct": 17.05 },
-    { "country": "Colombia", "code": "CO", "edu_pct": 16.48 },
-    { "country": "Cameroon", "code": "CM", "edu_pct": 16.05 },
-    { "country": "Kenya", "code": "KE", "edu_pct": 15.13 },
-    { "country": "Philippines", "code": "PH", "edu_pct": 14.63 },
-    { "country": "France", "code": "FR", "edu_pct": 14.00 },
-    { "country": "United States", "code": "US", "edu_pct": 13.97 },
-    { "country": "Italy", "code": "IT", "edu_pct": 13.96 },
-    { "country": "South Korea", "code": "KR", "edu_pct": 13.36 },
-    { "country": "Morocco", "code": "MA", "edu_pct": 13.32 }
+    {
+      "country": "Indonesia",
+      "code": "ID",
+      "edu_pct": 37.08,
+      "conversations": 25075,
+      "no_task_shown_pct": 25.69
+    },
+    {
+      "country": "Ecuador",
+      "code": "EC",
+      "edu_pct": 28.62,
+      "conversations": 3452,
+      "no_task_shown_pct": 53.97
+    },
+    {
+      "country": "Peru",
+      "code": "PE",
+      "edu_pct": 27.5,
+      "conversations": 7375,
+      "no_task_shown_pct": 45.99
+    },
+    {
+      "country": "Iraq",
+      "code": "IQ",
+      "edu_pct": 24.43,
+      "conversations": 3234,
+      "no_task_shown_pct": 57.98
+    },
+    {
+      "country": "Dominican Republic",
+      "code": "DO",
+      "edu_pct": 23.01,
+      "conversations": 1495,
+      "no_task_shown_pct": 60.27
+    },
+    {
+      "country": "Ukraine",
+      "code": "UA",
+      "edu_pct": 19.71,
+      "conversations": 7489,
+      "no_task_shown_pct": 41.05
+    },
+    {
+      "country": "Uzbekistan",
+      "code": "UZ",
+      "edu_pct": 19.23,
+      "conversations": 827,
+      "no_task_shown_pct": 65.54
+    },
+    {
+      "country": "Bolivia",
+      "code": "BO",
+      "edu_pct": 17.51,
+      "conversations": 1536,
+      "no_task_shown_pct": 64.71
+    },
+    {
+      "country": "Ivory Coast",
+      "code": "CI",
+      "edu_pct": 17.18,
+      "conversations": 1141,
+      "no_task_shown_pct": 68.8
+    },
+    {
+      "country": "Mexico",
+      "code": "MX",
+      "edu_pct": 17.06,
+      "conversations": 10345,
+      "no_task_shown_pct": 41.47
+    },
+    {
+      "country": "Algeria",
+      "code": "DZ",
+      "edu_pct": 17.05,
+      "conversations": 2710,
+      "no_task_shown_pct": 54.65
+    },
+    {
+      "country": "Colombia",
+      "code": "CO",
+      "edu_pct": 16.48,
+      "conversations": 8841,
+      "no_task_shown_pct": 44.68
+    },
+    {
+      "country": "Cameroon",
+      "code": "CM",
+      "edu_pct": 16.05,
+      "conversations": 1028,
+      "no_task_shown_pct": 64.88
+    },
+    {
+      "country": "Kenya",
+      "code": "KE",
+      "edu_pct": 15.13,
+      "conversations": 3940,
+      "no_task_shown_pct": 50.71
+    },
+    {
+      "country": "Philippines",
+      "code": "PH",
+      "edu_pct": 14.63,
+      "conversations": 9935,
+      "no_task_shown_pct": 36.25
+    },
+    {
+      "country": "France",
+      "code": "FR",
+      "edu_pct": 14.0,
+      "conversations": 30208,
+      "no_task_shown_pct": 28.94
+    },
+    {
+      "country": "United States",
+      "code": "US",
+      "edu_pct": 13.97,
+      "conversations": 219666,
+      "no_task_shown_pct": 12.85
+    },
+    {
+      "country": "Italy",
+      "code": "IT",
+      "edu_pct": 13.96,
+      "conversations": 16336,
+      "no_task_shown_pct": 38.08
+    },
+    {
+      "country": "South Korea",
+      "code": "KR",
+      "edu_pct": 13.36,
+      "conversations": 30618,
+      "no_task_shown_pct": 26.52
+    },
+    {
+      "country": "Morocco",
+      "code": "MA",
+      "edu_pct": 13.32,
+      "conversations": 5166,
+      "no_task_shown_pct": 42.08
+    },
+    {
+      "country": "United Kingdom",
+      "code": "GB",
+      "edu_pct": 11.24,
+      "conversations": 30707,
+      "no_task_shown_pct": 31.13
+    },
+    {
+      "country": "Australia",
+      "code": "AU",
+      "edu_pct": 10.74,
+      "conversations": 15488,
+      "no_task_shown_pct": 43.15
+    }
   ]
 }

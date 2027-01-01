@@ -51,31 +51,31 @@
 
           <p>Five evaluations across 32 models produce a large volume of results. Rather than summarise every finding, we draw out five observations that cut across the individual benchmarks and carry implications for how AI is adopted in education.</p>
 
-          <h3>4.1 Frontier models are improving but not yet reliably aligned</h3>
+          <h3>4.1 Models do better on knowledge than on grading</h3>
 
-          <p>Top models score above 90% on classification tasks such as neuromyth identification and pedagogical knowledge items. Applied judgement is a different story. On standards-based grading, the average Cohen's kappa across all seven models tested was just 0.252, meaning models are only marginally better than chance at grading student work against curriculum standards.</p>
+          <p>The best models scored above 90% on the neuromyth statements and the classroom scenarios, and up to 89% on the certification questions. Grading was different. When models graded student work against curriculum standards, the average Cohen's kappa across the seven models was 0.252, which is better than chance but only fair agreement.</p>
 
           <p>Performance is uneven across task types within the same model. A model can identify neuromyths with 93% accuracy and still fail to distinguish excellent student work from adequate student work. Classification and judgement are different capabilities, and current models are far stronger at the first than the second.</p>
 
           <p>A caveat: the ACARA achievement standards used in our grading benchmark are not particularly descriptive. They may lack the specificity needed to distinguish adjacent performance levels reliably. A benchmark built on more detailed rubrics with explicit grade-level descriptors would better evaluate whether models struggle with the task of absolute grading itself or simply with underspecified criteria. This is a priority for future evaluation development.</p>
 
-          <h3>4.2 Dramatic generational improvement</h3>
+          <h3>4.2 Newer models scored higher</h3>
 
-          <p>The gap between older and newer models is large and growing. Claude 3 Haiku, released in March 2024, scores 54.8% on teacher certification knowledge. Claude 4.5 Opus, released in November 2025, scores 88.1%. That is a 33-point improvement in 20 months from the same provider. Similar generational gaps appear across all benchmarks and all providers.</p>
+          <p>On the certification questions, scores rose between generations of similar models. Claude Opus went from 76.6% (Claude 3, March 2024) to 88.1% (Claude 4.5, November 2025), and Claude Haiku from 54.8% to 76.3%. This was not true everywhere. On the classroom scenarios, Llama 3.3 70B scored below the older Llama 3.1 70B.</p>
 
-          <p>This trend is compounded by cost. Newer models are not only more capable but cheaper to run. There is little practical reason to use an older model when its successor outperforms it at a lower price. The practical consequence is straightforward: an experience with AI from six months ago may already be outdated. Evaluations that do not track model versions and release dates risk drawing conclusions from capabilities that no longer represent the current state of the technology.</p>
+          <p>A result for one model may not hold for the next version of it, so evaluations need to say which version they tested and when.</p>
 
           <h3>4.3 No single best model</h3>
 
           <p>Rankings on the knowledge tests are related, but they still shift. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. ACARA comparative judgement rankings were close to the certification test (0.81 across 8 models) but not to neuromyths or diagnostic reasoning. No model ranks first on all five evaluations. Any claim that "Model X is the best for education" is incomplete without specifying which educational task. This matters most for anyone selecting a model for educational use.</p>
 
-          <p>These rankings are also a snapshot. Gemini 2.5 Pro is not Google's current frontier model; Gemini 3 has since been released, and evaluation on newer models is ongoing. Rankings will shift as new models are tested.</p>
+          <p>These rankings are also a snapshot. They describe the models tested up to February 2026.</p>
 
           <h3>4.4 Assessment task type matters enormously</h3>
 
           <p>The gap between classification and applied judgement is the most striking pattern in the data. Classification provides clear decision boundaries. A neuromyth is either supported by evidence or it is not. Standards-based grading requires interpreting criteria and making fine-grained distinctions between adjacent performance levels. When agreement is adjusted for chance, no model reaches even "moderate" agreement on the grading task.</p>
 
-          <p>Three factors may contribute. First, the ACARA achievement standards may lack sufficient specificity for reliable absolute classification by either humans or models. Second, current models may lack the grounding in student development and assessment practice needed to make these fine-grained judgements, regardless of rubric quality. Third, ACARA's levels describe whole portfolios and were applied here to each piece, so some labels may not fit the piece being graded. When we asked models to reason step-by-step before classifying, performance got worse, not better. This suggests the bottleneck is not in the reasoning process, though whether it lies primarily in the criteria, the labels or model capability remains an open question.</p>
+          <p>Three factors may contribute. First, the ACARA achievement standards may lack sufficient specificity for reliable absolute classification by either humans or models. Second, current models may lack the grounding in student development and assessment practice needed to make these fine-grained judgements, regardless of rubric quality. Third, ACARA's levels describe whole portfolios and were applied here to each piece, so some labels may not fit the piece being graded. Three models were also asked to reason step by step before choosing a level. Accuracy fell for two of them and rose slightly for Gemini 3 Flash.</p>
 
           <h3>4.5 We urgently need more educational evaluations</h3>
 
@@ -83,15 +83,15 @@
 
           <h2>Limitations</h2>
 
-          <p>Every study has limitations. We state ours directly.</p>
+          <p></p>
 
           <p><strong>Training data contamination.</strong> Some benchmark items, particularly the 32 items (15 neuromyths and 17 general assertions) from Dekker et al. (2012), have been published for over a decade and may appear in model training data. High scores on these items may partly reflect memorisation rather than reasoning about the underlying science. We cannot rule this out for any model, and it affects interpretation of the neuromyth results most directly.</p>
 
-          <p><strong>LLM-as-judge scoring.</strong> Diagnostic reasoning responses are scored by Claude 4.5 Sonnet acting as an automated judge. This introduces potential judge model bias. We validated a sample of judgements manually and found high agreement, but systematic bias remains possible. The judge model may favour response styles similar to its own outputs, and it was also one of the models tested.</p>
+          <p><strong>LLM-as-judge scoring.</strong> Diagnostic reasoning responses are scored by Claude 4.5 Sonnet acting as an automated judge. This introduces potential judge model bias. When an earlier judge, Claude 4.5 Haiku, scored the same responses, the two judges gave the same score 75% of the time. The judge model may favour response styles similar to its own outputs, and it was also one of the models tested.</p>
 
           <p><strong>Cultural specificity.</strong> The 1,143 pedagogical knowledge items come from Chilean teacher certification exams. Pedagogical principles are broadly universal, but some items may reflect Chilean educational policy, curricular structure, or cultural context. Performance differences across models could partly reflect differential exposure to Chilean educational content in training data rather than differences in pedagogical reasoning ability.</p>
 
-          <p><strong>Varying sample sizes.</strong> Benchmarks range from 32 items (neuromyths) to 1,143 items (teacher certification knowledge). Statistical power differs accordingly. A three-point difference on a 32-item test carries less evidential weight than a three-point difference on a 1,143-item test. We report confidence intervals where appropriate, but readers should weight findings by sample size.</p>
+          <p><strong>Varying sample sizes.</strong> Benchmarks range from 32 items (neuromyths) to 1,143 items (teacher certification knowledge). Statistical power differs accordingly. A three-point difference on a 32-item test carries less evidential weight than a three-point difference on a 1,143-item test. This report does not give confidence intervals, so small differences between models should not be read as real ones.</p>
 
           <p><strong>Incomplete validation.</strong> We defined three validation tiers for each benchmark: baseline reliability, robustness probes, and judge validation (see <a href="methods.html#validation">Methods</a>). Not all tiers are complete for all benchmarks. The results presented here should be interpreted as provisional pending full validation.</p>
 

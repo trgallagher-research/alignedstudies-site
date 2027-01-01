@@ -1,0 +1,99 @@
+{
+  "metadata": {
+    "title": "The ten most common education tasks",
+    "source": "Anthropic Economic Index V4 (release_2026_01_15)",
+    "period": "Nov 13-20, 2025"
+  },
+  "results": [
+    {
+      "rank": 1,
+      "task": "Assist students who need extra help with their coursework outside of class",
+      "group": "University and college teaching",
+      "share_pct": 2.73,
+      "success_rate": 74.5,
+      "share_of_education_pct": 18.0,
+      "coursework_pct": 93.7
+    },
+    {
+      "rank": 2,
+      "task": "Review class material with students by discussing text, working solutions to problems, or reviewing worksheets or other assignments",
+      "group": "Other teaching",
+      "share_pct": 1.47,
+      "success_rate": 81.3,
+      "share_of_education_pct": 9.7,
+      "coursework_pct": 89.7
+    },
+    {
+      "rank": 3,
+      "task": "Provide private instruction to individual or small groups of students to improve academic performance, improve occupational skills, or prepare for academic or occupational tests",
+      "group": "Other teaching",
+      "share_pct": 1.03,
+      "success_rate": 82.8,
+      "share_of_education_pct": 6.8,
+      "coursework_pct": 70.9
+    },
+    {
+      "rank": 4,
+      "task": "Develop instructional materials to be used by educators and instructors",
+      "group": "Education support",
+      "share_pct": 1.0,
+      "success_rate": 65.5,
+      "share_of_education_pct": 6.6,
+      "coursework_pct": 44.4
+    },
+    {
+      "rank": 5,
+      "task": "Develop instructional materials, such as lesson plans, handouts, or examinations",
+      "group": "Education support",
+      "share_pct": 0.79,
+      "success_rate": 68.3,
+      "share_of_education_pct": 5.2,
+      "coursework_pct": 42.5
+    },
+    {
+      "rank": 6,
+      "task": "Prepare and deliver lectures to undergraduate or graduate students on topics such as how to speak and write a foreign language and the cultural aspects of areas where a particular language is used",
+      "group": "University and college teaching",
+      "share_pct": 0.55,
+      "success_rate": 91.4,
+      "share_of_education_pct": 3.6,
+      "coursework_pct": 27.4
+    },
+    {
+      "rank": 7,
+      "task": "Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies",
+      "group": "School teaching",
+      "share_pct": 0.39,
+      "success_rate": 87.9,
+      "share_of_education_pct": 2.5,
+      "coursework_pct": 70.2
+    },
+    {
+      "rank": 8,
+      "task": "Conduct classes, workshops, and demonstrations to teach principles, techniques, or methods in subjects, such as basic English language skills, life skills, and workforce entry skills",
+      "group": "Other teaching",
+      "share_pct": 0.36,
+      "success_rate": 90.1,
+      "share_of_education_pct": 2.4,
+      "coursework_pct": 28.9
+    },
+    {
+      "rank": 9,
+      "task": "Develop teaching or training materials, such as handouts, study materials, or quizzes",
+      "group": "Other teaching",
+      "share_pct": 0.32,
+      "success_rate": 66.5,
+      "share_of_education_pct": 2.1,
+      "coursework_pct": 37.2
+    },
+    {
+      "rank": 10,
+      "task": "Evaluate and grade students' class work, assignments, and papers",
+      "group": "University and college teaching",
+      "share_pct": 0.26,
+      "success_rate": 78.4,
+      "share_of_education_pct": 1.7,
+      "coursework_pct": 66.6
+    }
+  ]
+}
