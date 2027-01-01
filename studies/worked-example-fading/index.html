@@ -61,7 +61,7 @@
         <h2>Abstract</h2>
         <p>The worked example fading effect is one of the most robust findings in cognitive load theory: instructional sequences should begin with fully worked examples and progressively remove solution steps so learners take over the problem-solving process. If teachers use LLMs to generate worked examples, do those models apply fading?</p>
         <p>This pilot study tested six models (three closed-source: Claude Opus 4.6, Gemini 3.1 Pro, Gemini 3 Flash; three open-weight: DeepSeek R1, Qwen3-235B, GPT-OSS-120B) across three prompting conditions: a baseline with no pedagogical instruction, general cognitive load theory instruction, and specific fading instruction. Both model outputs and reasoning traces (chain-of-thought) were collected and scored on two dimensions: whether the output implemented fading, and whether the trace referenced it.</p>
-        <p>The headline finding: all six models demonstrate knowledge of fading-related concepts in their reasoning traces when prompted with "apply cognitive load theory," but none applies fading in their output unless told specifically what it is. This knowledge-application gap has direct implications for teachers relying on AI-generated instructional materials.</p>
+        <p>The headline finding: none of the six models fully applied fading unless the prompt named it and explained it. When told to "apply cognitive load theory," all six referred to the theory in their reasoning traces, but only the three closed-source models mentioned fading. The first two prompts also asked for a "full worked solution" to each problem, so the models may have been following that instruction. For teachers, the practical point is that fading has to be asked for by name.</p>
         <p>This is a pilot study with six models, one run per condition, and no inferential statistics. All findings are descriptive. For the full list of AlignED reports, visit <a href="/studies/">AlignED Reports</a>.</p>
       </div>
     </div>
@@ -91,7 +91,7 @@
 
         <!-- Key Finding Callout -->
         <div class="note">
-          <strong>Key finding:</strong> All six models retrieved CLT-related knowledge in their reasoning traces when told to "apply cognitive load theory" (Condition B). None applied fading in their output without specific instruction (Condition C). The models have access to fading as a concept but do not select it from their repertoire of CLT principles unless the prompt names it directly.
+          <strong>Key finding:</strong> All six models retrieved CLT-related knowledge in their reasoning traces when told to "apply cognitive load theory" (Condition B). Three of them mentioned fading, and none fully applied it without specific instruction (Condition C). Conditions A and B asked for a "full worked solution" to each problem, which may explain part of this result.
         </div>
       </div>
     </section>

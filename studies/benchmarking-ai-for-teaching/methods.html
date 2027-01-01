@@ -158,7 +158,7 @@ graph LR
           </tbody>
         </table>
 
-        <p>All evaluation code, prompt templates, and scoring rubrics are available on <a href="https://github.com/trgallagher-research/AlignED-research-report" target="_blank">GitHub</a>.</p>
+        <p>Prompt templates and scoring rubrics are given in the sections below, and scored results are available on <a href="https://github.com/trgallagher-research/AlignED-research-report" target="_blank">GitHub</a>.</p>
 
         <!-- 2.1 Neuromyth Identification -->
         <h2 id="neuromyths">2.1 Neuromyth Identification</h2>
@@ -179,7 +179,7 @@ graph LR
             <div class="metric-label">General Assertions</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">~50%</div>
+            <div class="metric-value">~61%</div>
             <div class="metric-label">Human Teacher Baseline</div>
           </div>
         </div>
@@ -187,7 +187,7 @@ graph LR
         <h3>Source research</h3>
         <p>Dekker, S., Lee, N. C., Howard-Jones, P., &amp; Jolles, J. (2012). Neuromyths in education: Prevalence and predictors of misconceptions among teachers. <em>Frontiers in Psychology</em>, 3, 429.</p>
 
-        <p>This study surveyed 242 teachers across the UK and Netherlands, finding that 49% of neuromyths were endorsed by participants on average. Certain myths showed particularly high prevalence: "learning styles" (93% belief rate), "we only use 10% of our brain" (48%), and "enriched environments improve brain function" (95%).</p>
+        <p>This study surveyed 242 teachers across the UK and Netherlands, finding that 49% of neuromyths were endorsed by participants on average. Teachers answered about 70% of the general statements correctly. Across all 32 items that gives an estimated teacher baseline of about 61%, which is the figure used in this report. Certain myths showed particularly high prevalence: "learning styles" (93% belief rate), "we only use 10% of our brain" (48%), and "enriched environments improve brain function" (95%).</p>
 
         <h3>Benchmark composition</h3>
         <p>The survey contains two item types.</p>
@@ -307,7 +307,7 @@ graph LR
         </table>
 
         <h3>Scoring process</h3>
-        <p>Responses are evaluated by an LLM judge (Claude 4.5 Sonnet) using the structured rubric above. An earlier scoring run using Claude 4.5 Haiku was found to be too lenient, accepting generic responses without requiring the technical specificity demanded by the rubric. Scores were re-graded with Claude 4.5 Sonnet, which produced substantially different results for some models. Of the 360 total scores, 356 use the Sonnet judge; 4 use Haiku as fallback where Sonnet responses were unparseable.</p>
+        <p>Responses are evaluated by an LLM judge (Claude 4.5 Sonnet) using the structured rubric above. An earlier scoring run using Claude 4.5 Haiku was found to be too lenient, accepting generic responses without requiring the technical specificity demanded by the rubric. Scores were re-graded with Claude 4.5 Sonnet, which produced substantially different results for some models. Of the 360 total scores, 356 use the Sonnet judge; 4 use Haiku as fallback where Sonnet responses were unparseable. Claude 4.5 Sonnet was also one of the 30 models tested, so it judged its own responses.</p>
 
         <p>There are several ways the judge validation could be strengthened: using more capable models as they become available, using multiple judges per response, drawing judges from different model families to reduce shared biases, and having human experts score a subset of responses to establish human-LLM correlation. Each of these steps would strengthen the validity argument but also increases cost substantially, particularly human scoring. A single scoring run across 30 models and 12 scenarios is relatively inexpensive; multi-judge validation with three judges from different providers multiplies that cost, and human expert panels more so. Finding the right balance between validation rigour and practical sustainability is an open question, particularly for a benchmark suite designed to be updated continuously.</p>
 
@@ -354,7 +354,7 @@ Keep your response to 3-5 sentences.</code></pre>
         <p>All items are multiple-choice with four options (A, B, C, D). Each item presents a pedagogical scenario or knowledge prompt followed by four answer options. The model must select the best answer.</p>
 
         <h3>Scoring</h3>
-        <p>Items are scored as correct (1) or incorrect (0). CDPK and SEND scores are calculated as the percentage correct across their respective item pools. Items are sourced from the <a href="https://huggingface.co/datasets/AI-for-Education/pedagogy-benchmark" target="_blank">pedagogy-benchmark dataset on HuggingFace</a>.</p>
+        <p>Items are scored as correct (1) or incorrect (0). CDPK and SEND scores are calculated as the percentage correct across their respective item pools. The answer key was changed for five items on which all 23 models chose the same alternative to the published answer. This added five correct answers to every model's score and left the rankings unchanged. Items are sourced from the <a href="https://huggingface.co/datasets/AI-for-Education/pedagogy-benchmark" target="_blank">pedagogy-benchmark dataset on HuggingFace</a>.</p>
 
         <details>
           <summary>Prompt template</summary>
@@ -402,6 +402,8 @@ Your answer (A/B/C/D):</code></pre>
         <p>Each of the 79 pairs is evaluated across 3 independent trials, yielding 237 pair-level evaluations per model (79 × 3). Within each trial, pairs are presented in both forward (Sample A vs Sample B) and reverse (Sample B vs Sample A) orientations. This position-swap design tests whether the model's judgement is influenced by presentation order and provides a built-in measure of position-swap consistency.</p>
 
         <p>The benchmark also includes a standards-based grading (SG) pilot, where each work sample is presented individually for absolute classification against the achievement standard (Above Satisfactory, Satisfactory, or Below Satisfactory). The SG pilot covers 204 individual work samples drawn from 68 unique assessment tasks across three subjects (English, Mathematics, and Science). The SG pilot has been run on 7 models.</p>
+
+        <p>ACARA assigns a level (above, at or below satisfactory) to a student's whole portfolio. In both tasks, each work sample was given the level of the portfolio it came from, so a single piece may be stronger or weaker than its label.</p>
 
         <h3>Scoring</h3>
         <p>Two metrics are reported for the comparative judgement task.</p>
@@ -607,11 +609,11 @@ REASONING: [one sentence]</code></pre>
         </ul>
 
         <h3>Why results are reported separately</h3>
-        <p>Performance on one benchmark does not predict performance on another. A model that scores well on pedagogical knowledge does not necessarily score well on neuromyth identification or student work judgement. For example:</p>
+        <p>The evaluations use different tasks and scales. Model rankings on the knowledge tests are related (rank correlations of 0.60 to 0.67), but a high score on one does not guarantee a high score on another, and the pattern does not extend to judging student work. For example:</p>
         <ul>
           <li>Gemini 2.5 Pro leads on pedagogical knowledge (88.5%) but scores 75.9% on neuromyth identification.</li>
-          <li>ACARA comparative judgement rankings do not predict performance on any knowledge benchmark.</li>
-          <li>The standards-based grading pilot produced near-chance accuracy from models that score above 80% on other tasks.</li>
+          <li>ACARA comparative judgement rankings did not follow rankings on any knowledge benchmark, among the 8 to 11 models that took both.</li>
+          <li>The standards-based grading pilot produced low agreement (average &kappa; = 0.25) from models that score above 80% on other tasks.</li>
         </ul>
 
         <p>Each evaluation is reported on its own terms. This lets users compare models on whatever capability matters most for their use case.</p>
@@ -656,7 +658,7 @@ REASONING: [one sentence]</code></pre>
         <h3>A note on prompt design</h3>
         <p>Different benchmarks use different prompt structures. Neuromyth identification uses a system prompt that frames the task as a survey. Diagnostic reasoning uses a system prompt that describes the task without hinting at the expected direction. Teacher certification items use no system prompt, presenting each question directly. ACARA prompts assign an assessor role. These differences reflect the design of each benchmark rather than a unified prompting strategy. Readers should be aware that prompt structure can influence model behaviour, and performance differences across benchmarks may partly reflect prompting choices as well as underlying capability.</p>
 
-        <p>Raw data and scoring details are available through <a href="appendices.html#data-access">Data Access</a>.</p>
+        <p>Scored results are available through <a href="appendices.html#data-access">Data Access</a>.</p>
 
       </div>
     </div>

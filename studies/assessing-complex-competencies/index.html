@@ -54,7 +54,7 @@
     <div class="container">
       <div class="abstract">
         <h2>Abstract</h2>
-        <p>Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays against rubrics matched to each corpus: the ETS GRE rubric for 6 ETS sample essays, and the PERSUADE/ASAP rubric for 12 PERSUADE 2.0 essays. On ETS essays, Flash achieved 67% exact score agreement with expert raters (4 of 6); Pro achieved 33% (2 of 6). On PERSUADE essays, Pro matched human scores exactly on 3 of 12 essays (25%); Flash on 5 of 12 (42%). A contamination test reveals a score memorisation signal: when asked to recall scores without seeing the rubric, both models matched ETS scores at 67% (4 of 6) but PERSUADE scores at only 33% (Pro) and 42% (Flash). The models did not memorise the essay text itself, but they recalled the published scores. This suggests that assessment accuracy on well-known corpora may be inflated by score memorisation, and that contamination testing should be standard practice in AI assessment research.</p>
+        <p>Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays against rubrics matched to each corpus: the ETS GRE rubric for 6 ETS sample essays, and the PERSUADE/ASAP rubric for 12 PERSUADE 2.0 essays. On ETS essays, Flash achieved 67% exact score agreement with expert raters (4 of 6); Pro achieved 33% (2 of 6). On PERSUADE essays, Pro matched human scores exactly on 3 of 12 essays (25%); Flash on 4 of 12 (33%). A contamination test produced a pattern consistent with score memorisation: when asked to recall scores without seeing the rubric, both models matched ETS scores at 67% (4 of 6) but PERSUADE scores at only 33% (Pro) and 42% (Flash). The models could not reproduce the essay text itself. The gap is small enough to have arisen by chance, and because the models were shown each essay, a model that marks well could also have guessed its score. Accuracy on well-known corpora may still be inflated by score memorisation, and contamination testing should be standard practice in AI assessment research.</p>
       </div>
     </div>
 
@@ -76,7 +76,7 @@
             <div class="metric-label">ETS score recall (both models)</div>
           </div>
           <div class="metric-card">
-            <div class="metric-value">25–34pp</div>
+            <div class="metric-value">25–33pp</div>
             <div class="metric-label">Contamination gap (Flash / Pro)</div>
           </div>
         </div>
