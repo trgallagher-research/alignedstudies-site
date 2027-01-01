@@ -1,6 +1,6 @@
 """Builds the site from _src. Run: python3 _src/build.py [output folder]
 With an output folder it makes a preview copy with relative links."""
-import json,re,sys,shutil,html
+import hashlib,json,re,sys,shutil,html
 from pathlib import Path
 from bs4 import BeautifulSoup as B
 SRC=Path(__file__).parent;ROOT=SRC.parent;PREVIEW=len(sys.argv)>1;OUT=Path(sys.argv[1]) if PREVIEW else ROOT
@@ -17,14 +17,16 @@ def composite():
     r=lambda f:{x['model']:x for x in json.loads((ROOT/f'studies/benchmarking-ai-for-teaching/data/{f}_scores.json').read_text())['results']}
     n,s,p=r('neuromyths'),r('scenarios'),r('pedagogy');out=[]
     for m in set(n)&set(s)&set(p):
-        a,b,c=100*n[m]['correct']/n[m]['total_items'],100*s[m]['raw_score']/s[m]['max_score'],p[m]['pedagogy_total_pct'];out.append((round(.25*a+.25*b+.5*c,1),m,a,b,c))
+        a,b,c=100*n[m]['correct']/n[m]['total_items'],100*s[m]['raw_score']/s[m]['max_score'],p[m]['pedagogy_total_pct'];out.append((round(.25*a+.25*b+.5*c,1),m,a,b,c,n[m]['provider']))
     return sorted(out,key=lambda x:(-x[0],x[1]))
 CS=composite()
-RANKING='<ol class="rk">'+''.join(f'<li title="Brain myths {a:.0f}%, classroom scenarios {b:.0f}%, certification exams {c:.0f}%"><span>{1+sum(x[0]>t for x in CS)}</span><b>{m.replace("(Thinking)","(thinking)")}</b><u><i style="width:{t}%"></i></u><strong>{t}</strong></li>' for t,m,a,b,c in CS)+'</ol>'
+MK={'Anthropic':'a','OpenAI':'s','Google':'b'}
+RANKING='<p class="key">'+''.join(f'<span><i style="background:var(--c{n})"></i>{k}</span>' for n,k in((2,'OpenAI'),(1,'Anthropic'),(3,'Google')))+'</p><ol class="rk">'+''.join(f'<li title="Brain myths {a:.0f}%, classroom scenarios {b:.0f}%, certification exams {c:.0f}%"><span>{1+sum(x[0]>t for x in CS)}</span><div><p class="{MK[k]}" style="width:{t}%"><b>{m.replace("(Thinking)","(thinking)")}</b><strong>{t}</strong></p></div></li>' for t,m,a,b,c,k in CS)+'</ol>'
 BARS='<svg viewBox="0 0 290 140" aria-hidden="true" preserveAspectRatio="xMinYMid meet">'+''.join(f'<rect x="{10+j*11.8:.1f}" y="{135-t*1.25:.1f}" width="7" height="{t*1.25:.1f}" fill="#1f3fd6"/>' for j,(t,*_) in enumerate(CS))+'</svg>'
 b=P['science-of-learning-benchmark'];b['svg']=BARS;b['body']=b['body'].replace('<!-- ranking -->',RANKING)
 REPORTS={'benchmarking-ai-for-teaching':('science-of-learning-benchmark','February 2026'),'ai-education-usage':('how-people-use-claude-for-education','March 2026'),'assessing-complex-competencies':('ai-essay-scoring','March 2026'),'worked-example-fading':('worked-examples-written-by-ai','March 2026')}
 css=(SRC/'site.css').read_text();rcss=(SRC/'report.css').read_text()
+V='' if PREVIEW else '?v='+hashlib.md5((css+rcss).encode()).hexdigest()[:8]  # a new version makes browsers load new styles with a new page
 made=[]
 def write(path,text):
     """path is a folder path such as 'list/' or a file path such as '404.html'."""
@@ -49,7 +51,7 @@ def shell(path,title,desc,cur,main,img='home',extra='',body='',scripts=''):
     full='AlignED Studies' if title is None else f'{title} | AlignED Studies';url=f'{SITE}/{path}'
     meta=f'<link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="{E(title or "AlignED Studies")}"><meta property="og:description" content="{E(desc)}"><meta property="og:url" content="{url}"><meta property="og:image" content="{SITE}/assets/share/{img}.png"><meta name="twitter:card" content="summary_large_image">'
     font='<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..900&display=swap" rel="stylesheet">' if PREVIEW else '<link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin>'
-    write(path,f'<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{E(full)}</title>\n{'<meta name="claude:search" content="Private preview of a research website about AI, education and alignment. Illustrated covers open a short page for each study or idea, and some have a full report with a PDF.">' if PREVIEW else ''}<meta name="description" content="{E(desc)}">\n{"" if PREVIEW else meta}\n<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">{font}<link rel="stylesheet" href="/assets/site.css">{extra}\n</head>\n<body{body}>\n{top(cur)}\n<main>\n{main}\n</main>\n<footer class="w fine">Timothy Gallagher, AlignED Studies</footer>\n{scripts}</body>\n</html>\n')
+    write(path,f'<!DOCTYPE html>\n<html lang="en-GB">\n<head>\n<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>{E(full)}</title>\n{'<meta name="claude:search" content="Private preview of a research website about AI, education and alignment. Illustrated covers open a short page for each study or idea, and some have a full report with a PDF.">' if PREVIEW else ''}<meta name="description" content="{E(desc)}">\n{"" if PREVIEW else meta}\n<link rel="icon" href="/assets/icon.svg" type="image/svg+xml">{font}<link rel="stylesheet" href="/assets/site.css{V}">{extra}\n</head>\n<body{body}>\n{top(cur)}\n<main>\n{main}\n</main>\n<footer class="w fine">Timothy Gallagher, AlignED Studies</footer>\n{scripts}</body>\n</html>\n')
 H=lambda t:t.replace('self-efficacy','<span style="white-space:nowrap">self-efficacy</span>')
 meta=lambda i:f'{STATUS[i["status"]]}, {i["date"]}'
 var=lambda i:f'style="--b:{i["background"]};--f:{i["text"]}"'
@@ -76,7 +78,7 @@ def report(path,slug,title_line,date,parts,pdf,scripts='',data=False,note=''):
         out+=f'<section id="{pid}"><h2>{head}</h2>{inner.decode_contents() if hasattr(inner,"decode_contents") else inner}</section>'
     acts=f'<p class="acts"><a href="/{path}{pdf}">PDF version</a><a href="/{slug}/">Short version</a></p>'
     main=f'<article {var(i)}><div class="hd"><div class="w"><div><p class="tag">Full report, {date}</p><h1>{H(i["title"])}</h1><p class="sub">{title_line}</p>{acts}</div>{i["svg"]}</div></div><div class="w"><div class="rep"><ul class="toc" style="list-style:none;padding-left:0">{toc}</ul>{note}{out}</div></div></article>'
-    shell(path,f'{i["title"]}: full report',i['line'],'',main,slug,'<link rel="stylesheet" href="/assets/report.css">',' data-page="results"' if data else '',scripts)
+    shell(path,f'{i["title"]}: full report',i['line'],'',main,slug,f'<link rel="stylesheet" href="/assets/report.css{V}">',' data-page="results"' if data else '',scripts)
 TABS=['index','introduction','methods','results','discussion','appendices']
 NAMES={'index':'Abstract','introduction':'Introduction','methods':'Methods','results':'Results','discussion':'Discussion','appendices':'Appendices'};IDS=dict(NAMES,index='abstract')
 IDS={k:('abstract' if k=='index' else k) for k in TABS}
