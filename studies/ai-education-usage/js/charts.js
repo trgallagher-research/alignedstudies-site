@@ -9,31 +9,31 @@ document.addEventListener('DOMContentLoaded', function() {
 
   /* Colour palette for this report */
   const COLOURS = {
-    education: '#3B6B9A',      /* primary blue */
-    allTasks: '#B67D5C',       /* terracotta accent */
-    claudeAi: '#3B6B9A',      /* primary blue */
-    api: '#7096B8',            /* secondary blue */
-    coursework: '#3B6B9A',
-    work: '#B67D5C',
-    personal: '#7096B8',
+    education: '#1f3fd6',      /* primary blue */
+    allTasks: '#f0432b',       /* terracotta accent */
+    claudeAi: '#1f3fd6',      /* primary blue */
+    api: '#8fa6ef',            /* secondary blue */
+    coursework: '#1f3fd6',
+    work: '#f0432b',
+    personal: '#8fa6ef',
     /* Subsector colours */
     eduSupport: '#D97757',
-    k12: '#3B6B9A',
-    library: '#7096B8',
-    otherTeachers: '#B67D5C',
+    k12: '#1f3fd6',
+    library: '#8fa6ef',
+    otherTeachers: '#f0432b',
     postsecondary: '#10A37F',
     /* Pattern colours for subsector chart */
-    directive: '#3B6B9A',
+    directive: '#1f3fd6',
     feedbackLoop: '#D97757',
     taskIteration: '#10A37F',
-    validation: '#7096B8',
-    learning: '#B67D5C'
+    validation: '#8fa6ef',
+    learning: '#f0432b'
   };
 
   /* Shared chart defaults */
-  Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, sans-serif";
-  Chart.defaults.font.size = 12;
-  Chart.defaults.color = '#6B7280';
+  Chart.defaults.font.family = "Archivo, Arial, sans-serif";
+  Chart.defaults.font.size = 14;
+  Chart.defaults.color = '#151515';
 
   /**
    * Fetch all JSON data files in parallel.

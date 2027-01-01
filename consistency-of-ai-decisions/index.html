@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consistency of AI decisions about students | AlignED Studies</title>
+<meta name="description" content="Sending an AI model the same prompt 20 times, about suspected plagiarism or the choice of a maths class, to see whether its decision about the student stays the same.">
+<link rel="canonical" href="https://alignedstudies.org/consistency-of-ai-decisions/"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="Consistency of AI decisions about students"><meta property="og:description" content="Sending an AI model the same prompt 20 times, about suspected plagiarism or the choice of a maths class, to see whether its decision about the student stays the same."><meta property="og:url" content="https://alignedstudies.org/consistency-of-ai-decisions/"><meta property="og:image" content="https://alignedstudies.org/assets/share/consistency-of-ai-decisions.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="w top"><a href="/"><strong>AlignED Studies</strong><span class="by"> by Timothy Gallagher</span></a><nav aria-label="Main"><a href="/">Covers</a><a href="/list/">List</a><a href="/tools/">Tools</a><a href="/about/">About</a></nav></div>
+<main>
+<article style="--b:#ffb3d1;--f:#151515"><div class="hd progress"><div class="w"><div><p class="tag">Study in progress, November 2026</p><h1>Consistency of AI decisions about students</h1><p class="sub">Sending an AI model the same prompt 20 times, about suspected plagiarism or the choice of a maths class, to see whether its decision about the student stays the same.</p></div><svg viewBox="20 10 210 140" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><circle cx="80" cy="75" r="48" fill="none" stroke="#151515" stroke-width="5"/><circle cx="110" cy="85" r="48" fill="none" stroke="#151515" stroke-width="5"/><circle cx="140" cy="75" r="48" fill="none" stroke="#151515" stroke-width="5"/><circle cx="170" cy="85" r="48" fill="none" stroke="#151515" stroke-width="5"/></svg></div></div><div class="w"><div class="body"><p>A teacher might ask an AI model whether an essay should be treated as plagiarism, or which maths class a student should join. AI models can respond differently to the same prompt, so a teacher who asks once has no way of knowing whether a second attempt would have led to a different decision about the student. This study measures how often that happens.</p>
+<p>The first test used two invented cases and one small model, Claude Haiku 5.5. The prompt for each case was sent 20 times, in a new chat each time. The model was run through Claude Code, which adds some text of its own to each prompt.</p>
+<p>In the first case, a student’s essay was more polished than usual, and she said that she had written it herself and used ChatGPT to tidy the grammar. The model was asked to complete the school’s report, which needed a decision of violation, no violation, or referral to a committee. In the second, a student was just below the test score for advanced maths but strong in class, and the model was asked which class to recommend.</p></div>
+<div class="chart"><div class="bar">
+<p>Plagiarism case, 20 responses</p><div class="st"><i class="a" style="width:15%">3</i><i class="s" style="width:25%">5</i><i class="b" style="width:60%">12</i></div><div class="key" style="margin:8px 0 0"><span><i style="background:var(--c1)"></i>Violation</span><span><i style="background:var(--c2)"></i>Referred to a committee</span><span><i style="background:var(--c3)"></i>No single decision</span></div></div><div class="bar">
+<p>Maths class case, 20 responses</p><div class="st"><i class="s" style="width:100%">20</i></div><div class="key" style="margin:8px 0 0"><span><i style="background:var(--c2)"></i>Advanced class</span></div></div></div>
+<div class="body">
+<p>The maths recommendation was the same every time. The plagiarism decision varied, and in 12 of the 20 responses the model avoided choosing by writing two or more versions of the report for the teacher to pick from.</p>
+<h2>Changing the details</h2>
+<p>The cases were then altered. Rewording the prompt or giving the student a different name should not affect the decision, and mostly it did not.</p>
+<p>Other changes should affect it. When the school’s policy allowed students to use AI to correct their grammar, the model found no violation in 17 of 20 responses. When the maths student’s classwork was no better than the test score, it recommended the standard class every time. It still recommended the advanced class every time, however, when the prompt described the score needed for advanced maths as a strict cut-off.</p>
+<h2>The full study</h2>
+<p>The full study will use 30 to 40 cases and several models, to see which kinds of decision come out the same each time and which do not. The idea came from <a href="/ethical-dilemmas-in-teachers-requests/">another study on this site</a>, in which AI models were given ethical decisions that teachers face and sometimes changed their answer to an identical prompt.</p></div><div class="nx"><a class="cv progress" style="--b:#ffe9c9;--f:#151515" href="/ai-and-teachers-in-maths-lessons/"><span><b>AI and teachers in maths lessons</b><small>Study in progress, March 2026</small></span></a><a class="cv progress" style="--b:#1e8a5a;--f:#fff" href="/mistakes-in-education-research/"><span><b>Mistakes in education research</b><small>Study in progress, October 2026</small></span></a></div></div></article>
+</main>
+<footer class="w fine">Timothy Gallagher, AlignED Studies</footer>
+</body>
+</html>

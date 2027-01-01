@@ -27,7 +27,7 @@ const PROVIDER_COLORS = {
  * @returns {string} Hex color code
  */
 function getProviderColor(provider) {
-  return PROVIDER_COLORS[provider] || '#6B7280';
+  return PROVIDER_COLORS[provider] || '#151515';
 }
 
 /* ── Data loaders ── */
@@ -149,16 +149,16 @@ function renderAllModelsChart(canvasId, data, metric, label, options = {}) {
         y: {
           min: options.yMin != null ? options.yMin : 50,
           max: 100,
-          grid: { color: '#E8E4DF' },
+          grid: { color: '#dcdcdc' },
           ticks: {
             callback: function(v) { return v + '%'; },
-            font: { size: 11 }
+            font: { size: 12 }
           }
         },
         x: {
           grid: { display: false },
           ticks: {
-            font: { size: 9 },
+            font: { size: 12 },
             maxRotation: 45,
             minRotation: 45
           }
@@ -229,16 +229,16 @@ function renderAcaraChart(canvasId, data) {
         y: {
           min: 50,
           max: 100,
-          grid: { color: '#E8E4DF' },
+          grid: { color: '#dcdcdc' },
           ticks: {
             callback: function(v) { return v + '%'; },
-            font: { size: 11 }
+            font: { size: 12 }
           }
         },
         x: {
           grid: { display: false },
           ticks: {
-            font: { size: 9 },
+            font: { size: 12 },
             maxRotation: 45,
             minRotation: 45
           }
@@ -273,21 +273,21 @@ function renderAcaraSgChart(canvasId, data) {
         {
           label: 'Above Satisfactory',
           data: sorted.map(m => m.above_sat_accuracy),
-          backgroundColor: '#EF4444',
+          backgroundColor: '#f0432b',
           borderRadius: 4,
           barPercentage: 0.8
         },
         {
           label: 'Satisfactory',
           data: sorted.map(m => m.sat_accuracy),
-          backgroundColor: '#F59E0B',
+          backgroundColor: '#1f3fd6',
           borderRadius: 4,
           barPercentage: 0.8
         },
         {
           label: 'Below Satisfactory',
           data: sorted.map(m => m.below_sat_accuracy),
-          backgroundColor: '#10B981',
+          backgroundColor: '#ffc629',
           borderRadius: 4,
           barPercentage: 0.8
         }
@@ -300,7 +300,7 @@ function renderAcaraSgChart(canvasId, data) {
         legend: {
           display: true,
           position: 'top',
-          labels: { font: { size: 11 } }
+          labels: { font: { size: 12 } }
         },
         tooltip: {
           callbacks: {
@@ -314,16 +314,16 @@ function renderAcaraSgChart(canvasId, data) {
         y: {
           min: 0,
           max: 100,
-          grid: { color: '#E8E4DF' },
+          grid: { color: '#dcdcdc' },
           ticks: {
             callback: function(v) { return v + '%'; },
-            font: { size: 11 }
+            font: { size: 12 }
           }
         },
         x: {
           grid: { display: false },
           ticks: {
-            font: { size: 9 },
+            font: { size: 12 },
             maxRotation: 45,
             minRotation: 45
           }
@@ -416,16 +416,16 @@ function renderTimelineChart(canvasId, scoreData, scoreField, yLabel, metadataAr
             displayFormats: { quarter: 'MMM yyyy' }
           },
           title: { display: true, text: 'Release Date', font: { size: 12 } },
-          grid: { color: '#E8E4DF' }
+          grid: { color: '#dcdcdc' }
         },
         y: {
           min: 50,
           max: 95,
           title: { display: true, text: yLabel, font: { size: 12 } },
-          grid: { color: '#E8E4DF' },
+          grid: { color: '#dcdcdc' },
           ticks: {
             callback: function(v) { return v + '%'; },
-            font: { size: 11 }
+            font: { size: 12 }
           }
         }
       }
@@ -484,10 +484,10 @@ function renderTokenChart(canvasId, metadataArr) {
       },
       scales: {
         x: {
-          grid: { color: '#E8E4DF' },
+          grid: { color: '#dcdcdc' },
           ticks: {
             callback: function(v) { return (v / 1000).toFixed(0) + 'k'; },
-            font: { size: 11 }
+            font: { size: 12 }
           },
           title: { display: true, text: 'Total Tokens', font: { size: 12 } }
         },

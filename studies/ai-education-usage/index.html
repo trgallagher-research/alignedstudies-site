@@ -1,158 +1,567 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AI and Education: What 152,000 Conversations Reveal — AlignED</title>
-  <meta name="description" content="Descriptive analysis of 152,088 education-related Claude.ai conversations from the Anthropic Economic Index V4. Patterns from one platform, one week, November 2025.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="canonical" href="https://alignedstudies.org/studies/ai-education-usage/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How people use Claude for education: full report | AlignED Studies</title>
+<meta name="description" content="Looking at the education conversations in a week of Claude use, from data published by Anthropic.">
+<link rel="canonical" href="https://alignedstudies.org/studies/ai-education-usage/"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="How people use Claude for education: full report"><meta property="og:description" content="Looking at the education conversations in a week of Claude use, from data published by Anthropic."><meta property="og:url" content="https://alignedstudies.org/studies/ai-education-usage/"><meta property="og:image" content="https://alignedstudies.org/assets/share/how-people-use-claude-for-education.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/report.css">
 </head>
-<body data-page="abstract">
-<div style="background:#F4F1EB;border-bottom:1px solid #E8E4DF;font-family:Inter,-apple-system,sans-serif;font-size:13px;padding:7px 24px;color:#6B7280;"><a href="/" style="color:#6B7280;text-decoration:none;font-weight:600;">AlignED Studies</a> &nbsp;&middot;&nbsp; <a href="/studies/" style="color:#6B7280;">All studies</a></div>
-  <!-- Navigation -->
-  <header>
-    <div class="container">
-      <a href="index.html" class="logo">AlignED</a>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav>
-        <a href="index.html" class="active">Abstract</a>
-        <a href="introduction.html">1. Introduction</a>
-        <a href="methods.html">2. Methods</a>
-        <a href="results.html">3. Results</a>
-        <a href="discussion.html">4. Discussion</a>
-        <a href="appendices.html">Appendices</a>
-      </nav>
-    </div>
-  </header>
+<body data-page="results">
+<div class="w top"><a href="/"><strong>AlignED Studies</strong><span class="by"> by Timothy Gallagher</span></a><nav aria-label="Main"><a href="/">Covers</a><a href="/list/">List</a><a href="/tools/">Tools</a><a href="/about/">About</a></nav></div>
+<main>
+<article style="--b:#9ad0ff;--f:#151515"><div class="hd"><div class="w"><div><p class="tag">Full report, March 2026</p><h1>How people use Claude for education</h1><p class="sub">First published as “AI and Education: What 152,000 Conversations Reveal”.</p><p class="acts"><a href="/studies/ai-education-usage/ai-education-usage.pdf">PDF version</a><a href="/how-people-use-claude-for-education/">Short version</a></p></div><svg viewBox="0 0 450 152" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><rect y="20" width="267.8" height="46" fill="#1f3fd6"/><rect x="267.8" y="20" width="182.2" height="46" fill="#fff"/><rect y="92" width="85" height="46" fill="#1f3fd6"/><rect x="85" y="92" width="365" height="46" fill="#fff"/><text x="10" y="50" fill="#fff" font-size="18">59.5% of education use</text><text x="96" y="122" fill="#151515" font-size="18">18.9% of all use</text></svg></div></div><div class="w"><div class="rep"><ul class="toc" style="list-style:none;padding-left:0"><li><a href="#abstract"><b>Abstract</b></a><span><a href="#index-key-figures-at-a-glance">Key figures at a glance</a></span></li><li><a href="#introduction"><b>Introduction</b></a><span><a href="#introduction-the-data-gap">The data gap</a></span><span><a href="#introduction-the-anthropic-economic-index">The Anthropic Economic Index</a></span><span><a href="#introduction-what-this-report-does">What this report does</a></span><span><a href="#introduction-what-this-report-does-not-claim">What this report does not claim</a></span></li><li><a href="#methods"><b>Methods</b></a><span><a href="#methods-data-source">Data source</a></span><span><a href="#methods-how-clio-classifies-conversations">How Clio classifies conversations</a></span><span><a href="#methods-filtering-to-education">Filtering to education</a></span><span><a href="#methods-weighting-and-aggregation">Weighting and aggregation</a></span><span><a href="#methods-renormalisation">Renormalisation</a></span><span><a href="#methods-limitations">Limitations</a></span></li><li><a href="#results"><b>Results</b></a><span><a href="#results-use-case">Who uses Claude.ai for education?</a></span><span><a href="#results-collaboration">Interaction patterns</a></span><span><a href="#results-subsector">Patterns by education subsector</a></span><span><a href="#results-success">Task success rates</a></span><span><a href="#results-geographic">Geographic distribution</a></span><span><a href="#results-consumer-api">Consumer vs developer usage</a></span></li><li><a href="#discussion"><b>Discussion</b></a><span><a href="#discussion-what-the-data-tells-us">What the data tells us</a></span><span><a href="#discussion-what-the-data-does-not-tell-us">What the data does not tell us</a></span><span><a href="#discussion-the-interpretation-gap">The interpretation gap</a></span><span><a href="#discussion-implications-for-education">Implications for education</a></span><span><a href="#discussion-what-was-not-included-and-why">What was not included, and why</a></span></li><li><a href="#appendices"><b>Appendices</b></a><span><a href="#appendices-top-tasks">Top education tasks by volume</a></span><span><a href="#appendices-data-access">Data access</a></span><span><a href="#appendices-methodology">Methodology details</a></span><span><a href="#appendices-review">Verification summary</a></span><span><a href="#appendices-citation">Citation</a></span><span><a href="#appendices-contact">Contact</a></span></li></ul><section id="abstract"><h2>Abstract</h2>
 
-  <main>
-    <!-- Title Block -->
-    <div class="cover-title">
-      <h1>AI and Education: What 152,000 Conversations Reveal</h1>
-      <p class="authors">Timothy Gallagher</p>
-      <p class="date">March 2026</p>
-    </div>
-    <div class="container">
-      <div style="border:1px solid #E8E4DF;background:#FEFDFB;border-radius:8px;padding:14px 18px;margin:18px 0 6px;font-family:Inter,-apple-system,sans-serif;font-size:14px;color:#4A5568;line-height:1.7;">
-        <strong>Status:</strong> Complete (descriptive analysis)<br>
-        <strong>Models:</strong> n/a (secondary analysis of platform usage data)<br>
-        <strong>Data:</strong> Anthropic Economic Index V4: 152,088 education-related Claude.ai conversations, one week of November 2025<br>
-        <strong>Limitation:</strong> One platform, one week; describes usage patterns, not learning outcomes.
+<!-- Navigation -->
+
+
+<!-- Title Block -->
+
+
+<div class="facts">
+<strong>Status:</strong> Complete (descriptive analysis)<br/>
+<strong>Models:</strong> n/a (secondary analysis of platform usage data)<br/>
+<strong>Data:</strong> Anthropic Economic Index V4: 152,088 education-related Claude.ai conversations, one week of November 2025<br/>
+<strong>Limitation:</strong> One platform, one week; describes usage patterns, not learning outcomes.
       </div>
-    </div>
+
+<!-- Abstract -->
+
+<div class="abstract">
+
+<p>The Anthropic Economic Index V4 sampled one million Claude.ai conversations during a single week in November 2025 and classified each against standardised occupational tasks. This report examines the 152,088 conversations (15.2% of total conversation volume) that mapped to education occupations.</p>
+<p>Three patterns stand out. First, students are the primary users: 59.5% of education-related Claude.ai usage is classified as coursework, compared with 18.9% across all tasks. Second, interaction styles are dominated by directive requests (34.6%) and task iteration (33.0%), while feedback loops, in which a person automates a task and gives Claude feedback as needed, are rare (1.6% vs 13.8% for all tasks). Third, education subsectors show distinct patterns: K-12 teachers have the highest learning-classified interactions (36.9%), while postsecondary usage is concentrated in task iteration (34.0%).</p>
+<p>These findings describe how people used one AI platform during one week. They do not measure learning outcomes, generalise to other platforms, or establish whether interaction patterns reflect pedagogical intent. The data source, scope, and limitations are described in full.</p>
+<p>This is Report 3 in the AlignED series. For all reports, visit <a href="/list/">AlignED Reports</a>.</p>
+</div>
+
+<!-- Key Metrics -->
 
 
-    <!-- Abstract -->
-    <div class="container">
-      <div class="abstract">
-        <h2>Abstract</h2>
-        <p>The Anthropic Economic Index V4 sampled one million Claude.ai conversations during a single week in November 2025 and classified each against standardised occupational tasks. This report examines the 152,088 conversations (15.2% of total conversation volume) that mapped to education occupations.</p>
-        <p>Three patterns stand out. First, students are the primary users: 59.5% of education-related Claude.ai usage is classified as coursework, compared with 18.9% across all tasks. Second, interaction styles are dominated by directive requests (34.6%) and task iteration (33.0%), while feedback loops, in which a person automates a task and gives Claude feedback as needed, are rare (1.6% vs 13.8% for all tasks). Third, education subsectors show distinct patterns: K-12 teachers have the highest learning-classified interactions (36.9%), while postsecondary usage is concentrated in task iteration (34.0%).</p>
-        <p>These findings describe how people used one AI platform during one week. They do not measure learning outcomes, generalise to other platforms, or establish whether interaction patterns reflect pedagogical intent. The data source, scope, and limitations are described in full.</p>
-        <p>This is Report 3 in the AlignED series. For all reports, visit <a href="/studies/">AlignED Reports</a>.</p>
-      </div>
-    </div>
+<h3 class="cover-section-heading" id="index-key-figures-at-a-glance">Key figures at a glance</h3>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-value">152,088</div>
+<div class="metric-label">Education conversations</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">266</div>
+<div class="metric-label">Matched O*NET tasks</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">15.2%</div>
+<div class="metric-label">Share of conversation volume</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">59.5%</div>
+<div class="metric-label">Classified as coursework</div>
+</div>
+</div>
 
-    <!-- Key Metrics -->
-    <section>
-      <div class="container">
-        <h2 class="cover-section-heading">Key figures at a glance</h2>
-        <div class="metric-grid">
-          <div class="metric-card">
-            <div class="metric-value">152,088</div>
-            <div class="metric-label">Education conversations</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">266</div>
-            <div class="metric-label">Matched O*NET tasks</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">15.2%</div>
-            <div class="metric-label">Share of conversation volume</div>
-          </div>
-          <div class="metric-card">
-            <div class="metric-value">59.5%</div>
-            <div class="metric-label">Classified as coursework</div>
-          </div>
+
+<!-- Reading Guide -->
+
+
+
+<!-- Navigation Cards -->
+
+
+
+
+<!-- Footer -->
+
+
+</section><section id="introduction"><h2>Introduction</h2>
+
+<!-- Navigation -->
+
+<!-- Page Header -->
+
+
+
+
+<h3 id="introduction-the-data-gap">The data gap</h3>
+<p>AI use in education is growing rapidly. The OECD's 2024 Teaching and Learning International Survey found that 41% of lower secondary teachers across participating countries had used AI for professional tasks. Student usage is likely higher, though reliable figures remain scarce.</p>
+<p>Most discussions about AI in education rely on surveys, anecdotes, or small-scale studies. Large-scale data on what people actually do with AI tools in educational contexts is rare. We know AI is being used. We know far less about how.</p>
+<h3 id="introduction-the-anthropic-economic-index">The Anthropic Economic Index</h3>
+<p>In January 2026, Anthropic released the fourth version of its Economic Index, a dataset built from one million Claude.ai conversations sampled during a single week in November 2025 (13–20 November). A separate sample of one million first-party API transcripts was also released.</p>
+<p>Anthropic's classification tool, Clio, maps each conversation to standardised occupational tasks from the O*NET database. For each matched task, Clio classifies the collaboration pattern (how the human and AI interact), estimates AI autonomy, records whether the task was completed successfully, and identifies the use case (coursework, work, or personal).</p>
+<p>The full dataset is publicly available on <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">HuggingFace</a>.</p>
+<h3 id="introduction-what-this-report-does">What this report does</h3>
+<p>This report examines the subset of Claude.ai conversations classified under Standard Occupational Classification (SOC) Major Group 25: Educational Instruction and Library Occupations. That subset comprises 266 of the 3,170 total matched tasks, representing 15.2% of total conversation volume, and backed by 152,088 conversations.</p>
+<p>The analysis is descriptive. It reports what the data shows about usage patterns, who is using AI for education tasks, how they interact with it, and where those interactions occur geographically. Charts and statistics summarise the data. Observations note what stands out.</p>
+<h3 id="introduction-what-this-report-does-not-claim">What this report does not claim</h3>
+<p>This report does not claim to describe "AI in education" broadly. It describes Claude.ai education usage during one week in November 2025. Several boundaries apply:</p>
+<ul>
+<li><strong>One platform.</strong> Claude.ai is one of many AI tools used in education. ChatGPT, Gemini, Copilot, and others serve different user populations with different interfaces. Patterns observed here may not generalise.</li>
+<li><strong>One week.</strong> November is late semester in the Northern Hemisphere and exam season in parts of the Southern Hemisphere. Usage patterns likely vary across the academic year.</li>
+<li><strong>Classification, not observation.</strong> Clio's task mapping and collaboration pattern classification are automated. No published error rates exist for these classifiers. A conversation classified as "directive" may still serve learning goals.</li>
+<li><strong>No learning outcomes.</strong> The data shows interaction patterns. It does not measure whether anyone learned anything. A student asking "explain photosynthesis" is classified as a directive interaction, but the student may be learning.</li>
+</ul>
+<p>The Methods section describes these limitations in detail. The Discussion section addresses the interpretation gap between interaction patterns and educational intent.</p>
+
+
+
+<!-- Footer -->
+
+
+</section><section id="methods"><h2>Methods</h2>
+
+<!-- Navigation -->
+
+<!-- Page Header -->
+
+
+
+
+<h3 id="methods-data-source">Data source</h3>
+<p>The Anthropic Economic Index V4, released January 2026, contains two samples of one million conversations each: one from Claude.ai (consumer) and one from first-party API usage (developer). Both were drawn from the week of 13–20 November 2025.</p>
+<p>This analysis primarily uses the Claude.ai sample. The API sample is used only for comparison in Section 3.6 of the Results. The full dataset is publicly available on <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">HuggingFace</a>.</p>
+<h3 id="methods-how-clio-classifies-conversations">How Clio classifies conversations</h3>
+<p>Anthropic uses a privacy-preserving classification system called Clio, which prompts Claude itself to categorise anonymised conversations along several dimensions. The methodology is described in Anthropic's <a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report">Economic Index report</a> and accompanying <a href="https://assets.anthropic.com/m/2e23255f1e84ca97/original/Economic_Tasks_AI_Paper.pdf">research paper</a>. The key classifications are:</p>
+<ul>
+<li><strong>Task matching.</strong> Each conversation is mapped to one or more tasks from the O*NET database, a US government catalogue of standardised work activities. For example, "prepare course materials such as syllabi, homework assignments, and handouts" is one O*NET task. Each task is linked to a Standard Occupational Classification (SOC) code, which groups tasks by occupation.</li>
+<li><strong>Collaboration pattern.</strong> Clio classifies the interaction style into one of five patterns: <em>directive</em> (human gives instructions, AI executes), <em>task iteration</em> (back-and-forth refinement), <em>learning</em> (human seeks understanding), <em>validation</em> (human asks Claude for feedback on their own work), and <em>feedback loop</em> (human automates a task and gives Claude feedback as needed). Two additional categories, <em>not_classified</em> and <em>none</em>, are excluded from this analysis and the remaining five are renormalised to 100% (see Renormalisation below).</li>
+<li><strong>Other metrics.</strong> Clio also estimates AI autonomy (1–5 scale), task success (binary), required education level, and use case (coursework, work, or personal).</li>
+</ul>
+<p>Anthropic reports validating the classifier against human researchers on a sample of transcripts and against external benchmarks such as Bureau of Labor Statistics education data. However, no published error rates or inter-rater reliability figures are available for the specific classifications used in this analysis.</p>
+<h3 id="methods-filtering-to-education">Filtering to education</h3>
+<p>Education tasks were identified by filtering to SOC Major Group 25: Educational Instruction and Library Occupations. SOC (Standard Occupational Classification) is a US system that groups all jobs into numbered categories. Group 25 covers teachers, lecturers, librarians, and education support workers. This filter yielded 266 of 3,170 total matched tasks, representing 15.2% of total conversation volume.</p>
+<p>The 266 tasks were assigned to five subsectors based on their 4-digit SOC prefix:</p>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-value">97</div>
+<div class="metric-label">Postsecondary (25-1xxx)</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">54</div>
+<div class="metric-label">K-12 Teachers (25-2xxx)</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">26</div>
+<div class="metric-label">Other Teachers (25-3xxx)</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">36</div>
+<div class="metric-label">Library (25-4xxx)</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">53</div>
+<div class="metric-label">Edu Support (25-9xxx)</div>
+</div>
+</div>
+<p>Some O*NET tasks appear under more than one occupation. For example, "develop instructional materials" could belong to both a postsecondary lecturer and an education support worker. To avoid counting the same task twice, each task is assigned to a single subsector based on its primary SOC code. The totals above reflect these deduplicated assignments and sum to 266.</p>
+<h3 id="methods-weighting-and-aggregation">Weighting and aggregation</h3>
+<p>Not all 266 tasks generate the same amount of conversation. Some tasks, like "assist students with coursework outside class," account for a large share of total volume, while others are rarely seen. When we calculate averages and totals, each task's contribution is weighted by how much traffic it actually receives. This prevents a rarely-used task from having the same influence as one that drives thousands of conversations.</p>
+<p>This matters because the data is concentrated: the top 5 education tasks account for approximately 46% of all education conversation volume. Aggregate statistics are therefore shaped disproportionately by a small number of high-traffic tasks.</p>
+<h3 id="methods-renormalisation">Renormalisation</h3>
+<p>Clio sometimes cannot classify a conversation's interaction style, labelling it <em>not_classified</em> or <em>none</em>. We exclude these and recalculate the five named patterns (directive, task iteration, learning, validation, feedback loop) so they sum to 100%. This makes patterns comparable across tasks, but it means the reported percentages are higher than they would be if unclassified conversations were included. The exact formula is in <a href="#appendices-methodology">Appendix C</a>.</p>
+<h3 id="methods-limitations">Limitations</h3>
+<h4>Single platform</h4>
+<p>This data covers Claude.ai only. ChatGPT, Gemini, Copilot, and other tools serve different and likely larger education user populations. Claude.ai's market share, interface design, and model behaviour all shape the patterns observed here. Nothing in this report can be assumed to generalise to other platforms.</p>
+<h4>One-week temporal window</h4>
+<p>The sample covers 13–20 November 2025. In the Northern Hemisphere, this is late semester, when assignment loads peak. In parts of the Southern Hemisphere, this is exam season. Usage patterns almost certainly vary across the academic calendar. A January or June sample would likely look different.</p>
+<h4>Classifier accuracy unknown</h4>
+<p>Although Anthropic reports validating Clio against human researchers and external benchmarks, no published error rates or inter-rater reliability figures are available for the specific classifications used here. We report Clio's classifications as given.</p>
+<h4>Interaction patterns describe conversation structure</h4>
+<p>Clio's collaboration patterns (directive, task iteration, etc.) describe the structure of the conversation, not the user's intent or whether learning occurred. A student asking "explain the causes of World War I" is classified as <em>directive</em>, but the student's purpose may well be to learn. Similarly, <em>task iteration</em> (where a student drafts, gets feedback, and revises) is a core pedagogical process, even though the label sounds mechanical.</p>
+<p>There is also a visibility gap. If a student asks Claude for feedback on a paragraph, revises it in a separate document, and returns with an updated version, that revision work happens outside the conversation. Clio can only classify what appears in the transcript. The actual learning process may be richer than what the data captures.</p>
+<p>The Discussion section addresses this interpretation gap in detail.</p>
+<h4>Errors identified during verification</h4>
+<p>An automated data verification using Claude and Gemini (see <a href="#appendices-review">Appendix D</a>) identified that the global collaboration baseline numbers and subsector task counts in an earlier draft contained errors related to renormalisation methodology and deduplication approach. These have been corrected. The verification also flagged the V2-to-V4 trend comparison as methodologically unsound due to different classification models being used across versions. That comparison has been excluded from this report entirely.</p>
+<h4>Education tasks outside SOC 25</h4>
+<p>Filtering to SOC Major Group 25 captures teachers, lecturers, librarians, and education support workers. It does not capture education-adjacent roles classified elsewhere, such as school counsellors (SOC 21-1012), education administrators (SOC 11-9030), or training specialists in non-education sectors. The education share reported here is therefore a lower bound of education-related AI usage.</p>
+<h4>Volume concentration</h4>
+<p>The top 5 of 266 education tasks account for 46% of education conversation volume. Aggregate statistics are therefore driven disproportionately by a handful of high-traffic tasks. Subsector-level breakdowns partially address this, but the concentration remains a structural feature of the data.</p>
+<h4>Geographic small-denominator problem</h4>
+<p>Country-level education share percentages are computed from unknown base volumes. Countries with small Claude.ai user populations can show volatile percentages. A country where 37% of AI conversations are education-related may have a tiny absolute number of conversations. Geographic findings should be treated as indicative, not definitive.</p>
+
+
+
+<!-- Footer -->
+
+
+</section><section id="results"><h2>Results</h2>
+
+<!-- Navigation -->
+
+<!-- Page Header -->
+
+
+
+<!-- Jump Links -->
+
+<!-- 3.1 Use Case Split -->
+<div class="section-divider" id="results-use-case">
+<h3>Who uses Claude.ai for education?</h3>
+<p>Use case classification: coursework, work, or personal</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<p class="chart-title">Use case split: education vs all tasks</p>
+<p class="chart-subtitle">Percentage of conversations by classified use case</p>
+</div>
+<div class="chart-container">
+<canvas id="chart-use-case"></canvas>
+</div>
+<div class="observations">
+<strong>Observations</strong>
+<ul>
+<li>Students appear to be the primary users: 59.5% of education Claude.ai usage is classified as coursework, compared with 18.9% across all tasks.</li>
+<li>Professional work accounts for only 21.3% of education usage, versus 46.4% for all tasks.</li>
+<li>Personal use accounts for a smaller share of education conversations (19.2%) than of all tasks (34.7%).</li>
+</ul>
+</div>
+<div class="note">
+<strong>Caveat.</strong> The "coursework" classification may include teachers preparing coursework materials for their students, not only students completing assignments. The Clio classifier does not distinguish between these use cases.
         </div>
-      </div>
-    </section>
+</div>
+<!-- 3.2 Collaboration Patterns -->
+<div class="section-divider" id="results-collaboration">
+<h3>Interaction patterns</h3>
+<p>How people interact with AI on education tasks compared with all tasks</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<p class="chart-title">Collaboration patterns: education vs all tasks</p>
+<p class="chart-subtitle">Volume-weighted, renormalised (excluding not_classified and none)</p>
+</div>
+<div class="chart-container">
+<canvas id="chart-collaboration"></canvas>
+</div>
+<div class="observations">
+<strong>Observations</strong>
+<ul>
+<li>Directive (34.6%) and task iteration (33.0%) account for two-thirds of education interactions.</li>
+<li>Learning-classified interactions are modestly higher for education (23.7%) than the baseline (20.7%).</li>
+<li>Feedback loops, in which a person automates a task and gives Claude feedback as needed, are rare in education (1.6%) compared with all tasks (13.8%). This is the largest single difference.</li>
+<li>Validation, in which a person asks Claude for feedback on their own work, is more common in education (7.1%) than across all tasks (4.3%).</li>
+</ul>
+</div>
+<div class="caution">
+<strong>Interpretation caution.</strong> Interaction pattern does not equal pedagogical intent. A directive request ("explain photosynthesis") can serve learning goals. Task iteration (write, revise, improve) is a core learning process. These categories describe conversational structure, not educational outcomes. See <a href="#discussion">Discussion</a> for a full treatment of this interpretation gap.
+        </div>
+</div>
+<!-- 3.3 Subsector Patterns -->
+<div class="section-divider" id="results-subsector">
+<h3>Patterns by education subsector</h3>
+<p>Collaboration patterns across five education subsectors</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<p class="chart-title">Collaboration patterns by subsector</p>
+<p class="chart-subtitle">Volume-weighted, renormalised. Five subsectors based on SOC 4-digit prefix.</p>
+</div>
+<div class="chart-container tall">
+<canvas id="chart-subsector"></canvas>
+</div>
+<div class="observations">
+<strong>Observations</strong>
+<ul>
+<li>K-12 teachers show the highest learning-classified interactions (36.9%), roughly 65% higher than the postsecondary figure (22.4%).</li>
+<li>Postsecondary is dominated by task iteration (34.0%) and has the highest validation rate (9.8%).</li>
+<li>Education support has the highest task iteration rate (45.7%) and a high directive rate (42.1%), with very low learning (8.6%).</li>
+<li>Other Teachers show the second-highest learning rate (32.6%) and moderate validation (7.6%), suggesting a mix of teaching and assessment-related tasks.</li>
+<li>Library occupations are the most directive (44.7%), likely reflecting reference and information retrieval tasks.</li>
+</ul>
+</div>
+</div>
+<!-- 3.4 Success Rates -->
+<div class="section-divider" id="results-success">
+<h3>Task success rates</h3>
+<p>How often AI addressed the user's request, by subsector</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<p class="chart-title">Task success rates by subsector</p>
+<p class="chart-subtitle">Volume-weighted. Overall education: 76.0%, all tasks: 67.7%.</p>
+</div>
+<div class="chart-container">
+<canvas id="chart-success"></canvas>
+</div>
+<div class="observations">
+<strong>Observations</strong>
+<ul>
+<li>Education tasks succeed at a higher rate (76.0%) than all tasks (67.7%).</li>
+<li>K-12 tasks have the highest success rate (83.4%), possibly because they involve more structured, well-defined requests.</li>
+<li>Library tasks have the lowest success rate (55.8%), consistent with the difficulty of information retrieval and archival tasks, as well as known LLM limitations regarding citation accuracy and lack of live database access.</li>
+</ul>
+</div>
+<div class="note">
+<strong>What "success" means.</strong> Success indicates that the AI addressed the user's request. For coursework tasks, high success rates mean AI effectively completes assignments. Whether this represents educational benefit depends on how the output is used.
+        </div>
+</div>
+<!-- 3.5 Geographic -->
+<div class="section-divider" id="results-geographic">
+<h3>Geographic distribution</h3>
+<p>Education's share of Claude.ai usage by country (top 20)</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<p class="chart-title">Education as a share of all AI tasks, by country</p>
+<p class="chart-subtitle">Top 20 countries. The global average is 15.2%.</p>
+</div>
+<div class="chart-container tall">
+<canvas id="chart-geographic"></canvas>
+</div>
+<div class="observations">
+<strong>Observations</strong>
+<ul>
+<li>Indonesia (37.1%), Ecuador (28.6%), and Peru (27.5%) show the highest education shares.</li>
+<li>The United States (14.0%) is in the top 20. The United Kingdom (11.2%) and Australia (10.7%), outside the top 20, are below the 15.2% global average.</li>
+<li>Countries with the highest education shares are predominantly in Latin America, Southeast Asia, and Africa.</li>
+</ul>
+</div>
+<div class="caution">
+<strong>Interpretation caution.</strong> Absolute conversation counts are not available per country. These percentages are computed from unknown base volumes. Countries with small Claude.ai user populations can produce volatile percentages. A country showing 37% education share may have a tiny number of total conversations. Geographic patterns may also reflect Claude.ai's market position and accessibility rather than genuine differences in education AI adoption.
+        </div>
+</div>
+<!-- 3.6 Consumer vs API -->
+<div class="section-divider" id="results-consumer-api">
+<h3>Consumer vs developer usage</h3>
+<p>Claude.ai conversations vs API-based developer tools</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<p class="chart-title">Collaboration patterns: Claude.ai vs API</p>
+<p class="chart-subtitle">Consumer conversations vs developer-built education tools</p>
+</div>
+<div class="chart-container">
+<canvas id="chart-consumer-api"></canvas>
+</div>
+<div class="observations">
+<strong>Observations</strong>
+<ul>
+<li>API-based education tools are overwhelmingly directive (66.2%), compared with 34.6% for Claude.ai.</li>
+<li>Task iteration is rare in API usage (7.9%) but common in Claude.ai (33.0%).</li>
+<li>Two distinct ecosystems exist: student-driven conversations (varied interaction styles) and developer-built tools (structured, directive interactions).</li>
+</ul>
+</div>
+<div class="note">
+<strong>Context.</strong> API usage represents developer-built applications that call Claude programmatically. The high directive rate suggests these tools are designed for specific, structured tasks rather than open-ended conversation. This is a design choice by developers, not necessarily a reflection of what end users want.
+        </div>
+</div>
 
-    <!-- Reading Guide -->
-    <section>
-      <div class="container">
-        <div class="reading-guide">
-          <h3>About this data</h3>
-          <p>All findings in this report are drawn from one data source: the <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex" target="_blank">Anthropic Economic Index V4</a>, which sampled one million Claude.ai conversations from 13&ndash;20 November 2025. Conversations were classified by Anthropic's Clio tool against O*NET occupational tasks. This report analyses the subset classified under Standard Occupational Classification (SOC) Major Group 25: Educational Instruction and Library Occupations.</p>
-          <p>This is a descriptive analysis of usage patterns on one platform during one week. It is not a study of "AI in education" broadly.</p>
-        </div>
 
-        <!-- Navigation Cards -->
-        <div class="nav-cards">
-          <a href="introduction.html" class="nav-card">
-            <h3>1. Introduction</h3>
-            <p>Why this analysis matters and what it does and does not claim.</p>
-          </a>
-          <a href="methods.html" class="nav-card">
-            <h3>2. Methods</h3>
-            <p>Data source, classification approach, and limitations of the methodology.</p>
-          </a>
-          <a href="results.html" class="nav-card">
-            <h3>3. Results</h3>
-            <p>Six sets of descriptive findings with charts and observations.</p>
-          </a>
-          <a href="discussion.html" class="nav-card">
-            <h3>4. Discussion</h3>
-            <p>What the data tells us, what it does not, and implications for education.</p>
-          </a>
-          <a href="appendices.html" class="nav-card">
-            <h3>Appendices</h3>
-            <p>Data access, methodology details, verification summary, and citation.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+<!-- Footer -->
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <a href="index.html" class="logo">AlignED</a>
-          <p>Benchmarking AI models for educational practice.</p>
-        </div>
-        <div class="footer-links">
-          <h4>Sections</h4>
-          <ul>
-            <li><a href="introduction.html">Introduction</a></li>
-            <li><a href="methods.html">Methods</a></li>
-            <li><a href="results.html">Results</a></li>
-            <li><a href="discussion.html">Discussion</a></li>
-            <li><a href="appendices.html">Appendices</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>Resources</h4>
-          <ul>
-            <li><a href="appendices.html#data-access">Data Access</a></li>
-            <li><a href="appendices.html#citation">Citation</a></li>
-            <li><a href="https://github.com/trgallagher-research/AlignED-research-report-3" target="_blank">GitHub</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="copyright">&copy; 2026 AlignED. Data from Anthropic Economic Index. Last updated: March 2026.</p>
-    </div>
-  </footer>
 
-  <script src="js/main.js"></script>
+
+</section><section id="discussion"><h2>Discussion</h2>
+
+<!-- Navigation -->
+
+<!-- Page Header -->
+
+
+
+
+<h3 id="discussion-what-the-data-tells-us">What the data tells us</h3>
+<p><strong>Education is a substantial use case for Claude.ai.</strong> At 15.2% of all task volume, education occupations represent one of the largest single occupation groups in the dataset. This is not a niche use case. Approximately 152,000 conversations in a single week were classified against education tasks.</p>
+<p><strong>Students appear to be the primary users on this platform.</strong> Nearly 60% of education AI usage is classified as coursework. Professional work accounts for just 21%. The data from Claude.ai suggests students are likely the primary users of the platform for education tasks, though this assumes the "coursework" classification predominantly captures student activity rather than educator preparation.</p>
+<p><strong>Usage is concentrated in a small number of high-volume tasks.</strong> The top five tasks account for 46% of all education conversation volume. The single most common task ("assist students with coursework outside class") alone accounts for 2.73% of total volume across all occupations. Aggregate patterns are shaped disproportionately by these high-traffic tasks.</p>
+<p><strong>Multiple interaction styles exist, but directive and iterative dominate.</strong> Directive requests and task iteration together account for two-thirds of education interactions. Learning-classified interactions are present (23.7%) but are not the dominant mode.</p>
+<p><strong>AI succeeds more often on education tasks.</strong> The 76.0% education success rate exceeds the 67.7% baseline. K-12 tasks succeed at 83.4%. This suggests that many education tasks are well within current AI capabilities.</p>
+<h3 id="discussion-what-the-data-does-not-tell-us">What the data does not tell us</h3>
+<p><strong>Whether students are learning.</strong> This is the fundamental limitation. The data captures interaction patterns, not learning outcomes. A student who asks Claude to "write an essay about climate change" and a student who asks Claude to "explain the greenhouse effect so I can write my own essay" may produce very different learning outcomes, but both are classified as interactions with education tasks.</p>
+<p><strong>Whether these patterns generalise beyond Claude.ai.</strong> Claude.ai has a specific market position, interface, and user base. ChatGPT likely serves a larger and different education population. Gemini is integrated into Google Workspace, which many schools use. The patterns here are specific to this platform.</p>
+<p><strong>Whether patterns are stable across the academic year.</strong> November is assignment and exam season in many regions. A summer or mid-semester sample might show very different use case splits and interaction patterns.</p>
+<p><strong>How often students receive feedback from Claude.</strong> The feedback loop category covers people who automate a task and give Claude feedback as needed, so its low rate in education says nothing about feedback to students. Requests for feedback on one's own work are classified as validation, and some feedback probably also happens within task iteration.</p>
+<p><strong>Whether geographic variations reflect genuine adoption differences or sampling artefacts.</strong> Without absolute conversation counts by country, the geographic findings are uninterpretable as measures of adoption. They show the education share of Claude.ai usage, conditional on people in that country already using Claude.ai.</p>
+<h3 id="discussion-the-interpretation-gap">The interpretation gap</h3>
+<p>The most significant analytical challenge in this data is the gap between interaction pattern and educational intent.</p>
+<p>Consider the five collaboration patterns through an educational lens:</p>
+<ul>
+<li><strong>Directive.</strong> A student asking "explain X" is classified as directive. But explaining a concept to someone who asked for it is a foundational educational interaction. The category captures conversational structure (one-shot request and response), not whether the exchange serves a learning purpose.</li>
+<li><strong>Task iteration.</strong> A student who submits a draft, receives feedback, revises, and resubmits is engaging in a write-revise-improve cycle. This is a core pedagogical process, widely encouraged in writing instruction. The Clio classifier captures the iterative structure but cannot distinguish between "I want this polished for submission" and "I want to understand how to improve my writing." Additionally, some iteration happens off-platform: a student might get feedback from Claude, revise in a word processor, and return with an updated draft. That revision work is invisible to Clio.</li>
+<li><strong>Learning.</strong> This category comes closest to capturing educational intent, but its definition and accuracy are unknown. At 23.7% of education interactions, it is present but not dominant.</li>
+<li><strong>Validation.</strong> A student asking for comments on a draft, or a teacher asking for a review of a lesson plan, both fall here. This is the category closest to feedback in the educational sense. It is small (7.1%), but larger than across all tasks (4.3%).</li>
+<li><strong>Feedback loop.</strong> Here the person automates a task and gives Claude feedback as needed, for example by returning error messages. The feedback goes to the model and not to the learner. This pattern is common across all tasks (13.8%) and rare in education (1.6%), which suggests that little education use involves automating work in this way.</li>
+</ul>
+<p>The bottom line: it would be a mistake to read "34.6% directive" as "34.6% not learning." Some directive interactions serve learning goals. Some task iteration is genuine pedagogical practice. The data tells us about conversational structure, not educational outcomes.</p>
+<h3 id="discussion-implications-for-education">Implications for education</h3>
+<p>With these caveats firmly in place, several observations follow from the data.</p>
+<p><strong>The volume of student Claude.ai use is significant.</strong> Regardless of interpretation, approximately 90,000 coursework-classified conversations occurred on a single platform in a single week. Any assessment or curriculum framework that assumes students are not using AI is working with an outdated picture.</p>
+<p><strong>The categories do not show how often Claude is used as a tutor.</strong> None of the five patterns describes tutoring, so the data cannot settle the question. The closest categories are learning and validation, and both are more common in education (23.7% and 7.1%) than across all tasks (20.7% and 4.3%). Directive requests and task iteration are still the most common modes.</p>
+<p><strong>Assessment design matters more, not less.</strong> High AI success rates on education tasks (76%) mean that many traditional assessment formats can be completed effectively with AI assistance. Process-based assessment formats (reflective statements, viva voces, process journals, oral defences) become more important as a way to assess what students actually understand, rather than what they can produce.</p>
+<p><strong>K-12 and postsecondary show different patterns.</strong> K-12 shows more learning-oriented interactions; postsecondary shows more task iteration and validation. This suggests that one-size-fits-all AI policies for education may miss important structural differences in how AI is used at different levels.</p>
+<p><strong>Developer-built tools operate differently from student conversations.</strong> The stark difference between API (66% directive) and Claude.ai (35% directive) patterns suggests two distinct ecosystems for AI in education. Developer-built tools tend toward structured, directive interactions. Student conversations are more varied. Policy frameworks need to account for both.</p>
+<h3 id="discussion-what-was-not-included-and-why">What was not included, and why</h3>
+<p>Several analyses from the underlying data were excluded from this report:</p>
+<ul>
+<li><strong>V2-to-V4 trend comparison.</strong> The V2 and V4 datasets used different classification models, making temporal comparisons uninterpretable. The data verification confirmed this concern. The comparison has been dropped entirely.</li>
+<li><strong>Autonomy scores.</strong> AI autonomy scores show very small variance across education tasks (mean 3.34 vs 3.38 for all tasks). The difference is not interpretively meaningful.</li>
+<li><strong>Education years analysis.</strong> The finding that education tasks require education-level knowledge is circular and adds no interpretive value.</li>
+<li><strong>Task complexity (human-only time).</strong> The time analysis was excluded because the <code>human_with_ai_time</code> metric likely measures calendar span rather than active work time, making time ratios unreliable.</li>
+</ul>
+
+
+
+<!-- Footer -->
+
+
+</section><section id="appendices"><h2>Appendices</h2>
+
+<!-- Navigation -->
+
+<!-- Page Header -->
+
+
+
+
+<!-- Jump Links -->
+
+<!-- Appendix A: Top Tasks -->
+<h3 id="appendices-top-tasks">Top education tasks by volume</h3>
+<p>The 10 highest-volume education tasks, ranked by their share of total conversation volume (<code>onet_task_pct</code>). These 10 tasks account for approximately 58% of all education conversation volume.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Rank</th>
+<th>Task</th>
+<th>Subsector</th>
+<th>Volume share (%)</th>
+<th>Success %</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Assist students who need extra help with their coursework outside of class</td>
+<td>Postsecondary</td>
+<td>2.73</td>
+<td>74.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Review class material with students by discussing text, working solutions to problems, or reviewing worksheets or other assignments</td>
+<td>Other Teachers</td>
+<td>1.47</td>
+<td>81.3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Provide private instruction to individual or small groups of students to improve academic performance, improve occupational skills, or prepare for academic or occupational tests</td>
+<td>Other Teachers</td>
+<td>1.03</td>
+<td>82.8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Develop instructional materials to be used by educators and instructors</td>
+<td>Edu Support</td>
+<td>1.00</td>
+<td>65.5</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Develop instructional materials, such as lesson plans, handouts, or examinations</td>
+<td>Edu Support</td>
+<td>0.79</td>
+<td>68.3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Prepare and deliver lectures to undergraduate or graduate students on topics such as how to speak and write a foreign language</td>
+<td>Postsecondary</td>
+<td>0.55</td>
+<td>91.4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Instruct through lectures, discussions, and demonstrations in one or more subjects, such as English, mathematics, or social studies</td>
+<td>K-12 Teachers</td>
+<td>0.39</td>
+<td>87.9</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Conduct classes, workshops, and demonstrations to teach principles, techniques, or methods in subjects such as basic English language skills, life skills, and workforce entry skills</td>
+<td>Other Teachers</td>
+<td>0.36</td>
+<td>90.1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Develop teaching or training materials, such as handouts, study materials, or quizzes</td>
+<td>Other Teachers</td>
+<td>0.32</td>
+<td>66.5</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Evaluate and grade students' class work, assignments, and papers</td>
+<td>Postsecondary</td>
+<td>0.26</td>
+<td>78.4</td>
+</tr>
+</tbody>
+</table></div>
+<p>The full list of 266 education tasks with all metrics is available in the source data (see <a href="#appendices-data-access">Appendix B</a>).</p>
+<!-- Appendix B: Data Access -->
+<h3 id="appendices-data-access">Data access</h3>
+<p>The underlying data for this report comes from two sources:</p>
+<ul>
+<li><strong>Anthropic Economic Index V4.</strong> The full dataset is available on HuggingFace: <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Anthropic/anthropic-economic-index</a>. No API key is required. The dataset includes both the Claude.ai and API conversation samples.</li>
+<li><strong>This analysis.</strong> The derived CSV files, analysis notebook, and this report are available on GitHub: <a href="https://github.com/trgallagher-research/AlignED-research-report-3">trgallagher-research/AlignED-research-report-3</a>.</li>
+</ul>
+<!-- Appendix C: Methodology -->
+<h3 id="appendices-methodology">Methodology details</h3>
+<h4>SOC code filtering</h4>
+<p>Education tasks were identified by filtering the V4 dataset to rows where the SOC code begins with "25-" (Major Group 25: Educational Instruction and Library Occupations). This yielded 266 unique tasks after deduplication.</p>
+<h4>Renormalisation formula</h4>
+<p>For each task, the five substantive collaboration patterns (directive, task iteration, learning, validation, feedback loop) were renormalised:</p>
+<div class="citation">
+renormalised_pattern_i = pattern_i / (directive + task_iteration + learning + validation + feedback_loop) * 100
+        </div>
+<p>This excludes the <em>not_classified</em> and <em>none</em> categories, making patterns comparable across tasks. The trade-off is that reported percentages overstate the share of conversations where a substantive pattern was identified.</p>
+<h4>Volume weighting</h4>
+<p>Aggregate statistics use volume weighting:</p>
+<div class="citation">
+weighted_mean = sum(value_i * onet_task_pct_i) / sum(onet_task_pct_i)
+        </div>
+<p>where <code>onet_task_pct</code> is each task's share of total conversation volume. This ensures that high-traffic tasks contribute proportionally to aggregate figures.</p>
+<h4>Subsector assignment</h4>
+<p>Tasks were assigned to subsectors based on their 4-digit SOC prefix: 25-1xxx (Postsecondary), 25-2xxx (K-12 Teachers), 25-3xxx (Other Teachers), 25-4xxx (Library), 25-9xxx (Education Support). Tasks mapping to multiple SOC codes were assigned to the first match after alphabetical sorting of task names.</p>
+<!-- Appendix D: Review -->
+<h3 id="appendices-review">Verification summary</h3>
+<p>An automated data verification was conducted on an earlier draft of this analysis using Claude and Gemini to check numerical accuracy, methodological consistency, and interpretive claims. The verification identified three critical issues and five important issues. Key findings:</p>
+<h4>Critical issues (corrected)</h4>
+<ul>
+<li><strong>Baseline numbers incorrect.</strong> The global collaboration pattern baseline figures contained errors due to inconsistent handling of the <em>not_classified</em> category. Baselines have been recomputed with explicit renormalisation.</li>
+<li><strong>Sub-sector task counts inaccurate.</strong> Initial estimates of tasks per subsector were significantly off because 64 of 266 tasks map to multiple SOC codes. A consistent first-match deduplication has been applied and documented.</li>
+<li><strong>Request-level facets not acknowledged.</strong> The V4 dataset contains 11 request-level facets that were not used in this analysis. This report uses only the onet_task-level data and states this scope explicitly.</li>
+</ul>
+<h4>Important issues (addressed)</h4>
+<ul>
+<li><strong>V2-to-V4 comparison dropped.</strong> Different classification models across versions make temporal comparison uninterpretable. This analysis has been excluded entirely.</li>
+<li><strong>Weighting methodology clarified.</strong> The report now documents the volume-weighting approach and the renormalisation formula used.</li>
+<li><strong>SOC 25 scope acknowledged.</strong> Education-related tasks outside SOC Major Group 25 (e.g., school counsellors in SOC 21) are not captured. This is stated as a limitation.</li>
+</ul>
+<!-- Appendix E: Citation -->
+<h3 id="appendices-citation">Citation</h3>
+<div class="citation">
+Gallagher, T. (2026). AI and Education: What 152,000 Conversations
+Reveal. AlignED Report 3. https://alignedstudies.org/studies/ai-education-usage/
+        </div>
+<h4>Data citation</h4>
+<div class="citation">
+Anthropic. (2026). Anthropic Economic Index V4 [Dataset].
+HuggingFace. https://huggingface.co/datasets/Anthropic/EconomicIndex
+        </div>
+<!-- Appendix F: Contact -->
+<h3 id="appendices-contact">Contact</h3>
+<p>For questions about this report, contact Timothy Gallagher via <a href="https://github.com/trgallagher-research">GitHub</a>.</p>
+<p>This report is part of the <a href="/list/">AlignED Reports</a> series.</p>
+
+
+
+<!-- Footer -->
+
+
+</section></div></div></article>
+</main>
+<footer class="w fine">Timothy Gallagher, AlignED Studies</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script><script>Chart.defaults.layout.padding={left:30,right:14};Chart.defaults.animation=false</script><script src="js/charts.js"></script>
 </body>
 </html>

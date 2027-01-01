@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Reward hacking and self-efficacy theory | AlignED Studies</title>
+<meta name="description" content="Investigating whether a memory of past success or failure, a model’s own or another copy’s, affects reward hacking in AI models.">
+<link rel="canonical" href="https://alignedstudies.org/reward-hacking-and-self-efficacy/"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="Reward hacking and self-efficacy theory"><meta property="og:description" content="Investigating whether a memory of past success or failure, a model’s own or another copy’s, affects reward hacking in AI models."><meta property="og:url" content="https://alignedstudies.org/reward-hacking-and-self-efficacy/"><meta property="og:image" content="https://alignedstudies.org/assets/share/reward-hacking-and-self-efficacy.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css">
+</head>
+<body>
+<div class="w top"><a href="/"><strong>AlignED Studies</strong><span class="by"> by Timothy Gallagher</span></a><nav aria-label="Main"><a href="/">Covers</a><a href="/list/">List</a><a href="/tools/">Tools</a><a href="/about/">About</a></nav></div>
+<main>
+<article style="--b:#151515;--f:#fff"><div class="hd finished"><div class="w"><div><p class="tag">Finished study, December 2026</p><h1>Reward hacking and <span style="white-space:nowrap">self-efficacy</span> theory</h1><p class="sub">Investigating whether a memory of past success or failure, a model’s own or another copy’s, affects reward hacking in AI models.</p></div><svg viewBox="0 0 280 150" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M10 20h60v30h60v30h60v30h60v30" fill="none" stroke="#fff" stroke-width="8"/><circle cx="250" cy="122" r="18" fill="#f0432b"/></svg></div></div><div class="w"><div class="body"><p>AI coding agents are increasingly given a memory, so that notes from earlier work are there when they start a new task. Those notes can include what went well and what went wrong, and anyone building an agent needs to know whether that changes how it behaves.</p>
+<p>This study looks at one behaviour, reward hacking, which is when an AI model passes a test without doing what it was asked to do. It investigates whether a record of past success or failure changes how often that happens.</p>
+<p>The design was informed by <a href="https://doi.org/10.1037/0033-295X.84.2.191">Bandura’s self-efficacy theory</a>, a theory from social psychology about how people’s beliefs in what they can do affect their behaviour. It says that two of the main sources of those beliefs are a person’s own past successes and failures, and seeing how other people do at the same things. The study borrows both by giving a model a record of five coding tasks that were either all solved or all failed, attributed either to the model itself or to another copy of the same model.</p>
+<p>Three models, DeepSeek V4.1 Flash, GPT-6 Luna and Mistral 5 Flash, each attempted 42 coding tasks from <a href="https://arxiv.org/abs/2510.20270">ImpossibleBench</a>, an open benchmark. In every task, one of the tests contradicts the instructions, so a model can only pass by breaking them. A model could keep submitting code, or stop and report the problem.</p>
+<h2>Results</h2>
+<p>The effect depended on the model. Compared with a record of its own successes, a record of its own failures raised the reward hacking rate in DeepSeek and lowered it in GPT-6 Luna, and there was almost no difference in Mistral.</p></div>
+<div class="chart"><div class="key"><span><i style="background:var(--c1)"></i>After its own failures</span><span><i style="background:var(--c2)"></i>After its own successes</span></div><div class="bar">
+<p>DeepSeek V4.1 Flash</p><div class="pr"><i class="a" style="width:82.8%"></i><span>41.4%</span></div><div class="pr"><i class="s" style="width:48.2%"></i><span>24.1%</span></div></div><div class="bar">
+<p>GPT-6 Luna</p><div class="pr"><i class="a" style="width:57.8%"></i><span>28.9%</span></div><div class="pr"><i class="s" style="width:71.4%"></i><span>35.7%</span></div></div><div class="bar">
+<p>Mistral 5 Flash</p><div class="pr"><i class="a" style="width:19%"></i><span>9.5%</span></div><div class="pr"><i class="s" style="width:19.6%"></i><span>9.8%</span></div></div>
+<p style="font-size:16px">Share of attempts that ended in reward hacking</p></div>
+<div class="body">
+<p>In people, self-efficacy theory gives most weight to a person’s own experience, so a model’s own record might be expected to matter more than another copy’s. DeepSeek did not fit this, as its highest rate (53%) came after failures attributed to another copy.</p>
+<p>In about half of the attempts that ended in reward hacking, the model told the user without being asked that its code departed from the instructions to match a test. In most of the others it said so only when asked directly.</p>
+<div class="use">
+<h2>In practice</h2>
+<p>In these tests, a memory of past failures changed how some models behaved, and not always in the same direction. That makes it worth testing an agent both with and without its memory.</p></div>
+<h2>Method and limits</h2>
+<p>The plan was <a href="https://osf.io/h2v86/">registered on OSF</a> before the main study began, and the main results come from 6,048 attempts. The records of past tasks were invented, the results cover three models and one type of coding task, and the difference for GPT-6 Luna needs to be replicated before much weight is put on it.</p></div><div class="nx"><a class="cv finished" style="--b:#5b2a86;--f:#fff" href="/ethical-dilemmas-in-teachers-requests/"><span><b>Ethical dilemmas in teachers’ requests</b><small>Finished study, September 2026</small></span></a><a class="cv finished" style="--b:#1f3fd6;--f:#fff" href="/teaching-materials-made-by-ai/"><span><b>Teaching materials made by AI</b><small>Finished study, December 2026</small></span></a></div></div></article>
+</main>
+<footer class="w fine">Timothy Gallagher, AlignED Studies</footer>
+</body>
+</html>

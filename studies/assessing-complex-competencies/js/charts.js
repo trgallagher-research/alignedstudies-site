@@ -21,9 +21,9 @@ document.addEventListener('DOMContentLoaded', function () {
   };
 
   /* Shared font settings to match the site design */
-  Chart.defaults.font.family = "'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
-  Chart.defaults.font.size = 12;
-  Chart.defaults.color = '#6B7280';
+  Chart.defaults.font.family = "Archivo, Arial, sans-serif";
+  Chart.defaults.font.size = 14;
+  Chart.defaults.color = '#151515';
 
   /* Load data files and render charts */
   Promise.all([

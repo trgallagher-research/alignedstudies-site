@@ -1,154 +1,948 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AlignED Report 2: Can LLMs Assess Complex Student Competencies?</title>
-  <meta name="description" content="Two Gemini models scored 18 student essays against rubrics. A contamination test reveals a gap in score recall between likely-contaminated and less-contaminated corpora.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
-  <link rel="canonical" href="https://alignedstudies.org/studies/assessing-complex-competencies/">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI essay scoring: full report | AlignED Studies</title>
+<meta name="description" content="Comparing the scores two AI models gave to published essays with the scores given by expert raters.">
+<link rel="canonical" href="https://alignedstudies.org/studies/assessing-complex-competencies/"><meta property="og:type" content="website"><meta property="og:site_name" content="AlignED Studies"><meta property="og:title" content="AI essay scoring: full report"><meta property="og:description" content="Comparing the scores two AI models gave to published essays with the scores given by expert raters."><meta property="og:url" content="https://alignedstudies.org/studies/assessing-complex-competencies/"><meta property="og:image" content="https://alignedstudies.org/assets/share/ai-essay-scoring.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/icon.svg" type="image/svg+xml"><link rel="preload" href="/assets/archivo.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/assets/report.css">
 </head>
-<body data-page="abstract">
-<div style="background:#F4F1EB;border-bottom:1px solid #E8E4DF;font-family:Inter,-apple-system,sans-serif;font-size:13px;padding:7px 24px;color:#6B7280;"><a href="/" style="color:#6B7280;text-decoration:none;font-weight:600;">AlignED Studies</a> &nbsp;&middot;&nbsp; <a href="/studies/" style="color:#6B7280;">All studies</a></div>
-  <!-- Navigation -->
-  <header>
-    <div class="container">
-      <a href="index.html" class="logo">AlignED</a>
-      <button class="nav-toggle" aria-label="Toggle navigation">
-        <span></span>
-        <span></span>
-        <span></span>
-      </button>
-      <nav>
-        <a href="index.html" class="active">Abstract</a>
-        <a href="introduction.html">1. Introduction</a>
-        <a href="methods.html">2. Methods</a>
-        <a href="results.html">3. Results</a>
-        <a href="discussion.html">4. Discussion</a>
-        <a href="appendices.html">Appendices</a>
-      </nav>
-    </div>
-  </header>
+<body data-page="results">
+<div class="w top"><a href="/"><strong>AlignED Studies</strong><span class="by"> by Timothy Gallagher</span></a><nav aria-label="Main"><a href="/">Covers</a><a href="/list/">List</a><a href="/tools/">Tools</a><a href="/about/">About</a></nav></div>
+<main>
+<article style="--b:#e6e6e6;--f:#151515"><div class="hd"><div class="w"><div><p class="tag">Full report, March 2026</p><h1>AI essay scoring</h1><p class="sub">First published as “Can LLMs Assess Complex Student Competencies?”.</p><p class="acts"><a href="/studies/assessing-complex-competencies/assessing-complex-competencies.pdf">PDF version</a><a href="/ai-essay-scoring/">Short version</a></p></div><svg viewBox="0 0 280 140" aria-hidden="true" preserveAspectRatio="xMinYMid meet"><path d="M15 25h170M15 55h150M15 85h170M15 115h90" stroke="#151515" stroke-width="5"/><text x="205" y="100" font-size="92" font-weight="800" fill="#1f3fd6">4</text></svg></div></div><div class="w"><div class="rep"><ul class="toc" style="list-style:none;padding-left:0"><li><a href="#abstract"><b>Abstract</b></a><span><a href="#index-key-findings-at-a-glance">Key findings at a glance</a></span></li><li><a href="#introduction"><b>Introduction</b></a><span><a href="#introduction-from-classification-to-assessment">From classification to assessment</a></span><span><a href="#introduction-the-promise-and-concern-of-ai-essay-scoring">The promise and concern of AI essay scoring</a></span><span><a href="#introduction-data-contamination-in-llm-evaluation">Data contamination in LLM evaluation</a></span><span><a href="#introduction-what-this-report-tests">What this report tests</a></span></li><li><a href="#methods"><b>Methods</b></a><span><a href="#methods-overview">Overview</a></span><span><a href="#methods-models">Models</a></span><span><a href="#methods-corpora">Essay corpora</a></span><span><a href="#methods-prompts">Assessment prompts</a></span><span><a href="#methods-contamination">Contamination tests</a></span><span><a href="#methods-metrics">Scoring and analysis</a></span></li><li><a href="#results"><b>Results</b></a><span><a href="#results-ets-scoring">ETS scoring accuracy</a></span><span><a href="#results-persuade-scoring">PERSUADE scoring accuracy</a></span><span><a href="#results-contamination">The contamination signal</a></span><span><a href="#results-verbatim">Verbatim recall</a></span><span><a href="#results-feedback">Feedback samples</a></span></li><li><a href="#discussion"><b>Discussion</b></a><span><a href="#discussion-takeaways">Three takeaways</a></span><span><a href="#discussion-limitations">Limitations</a></span><span><a href="#discussion-framework">A proposed contamination testing framework</a></span><span><a href="#discussion-claims">What we claim and what we do not</a></span><span><a href="#discussion-future">Future directions</a></span></li><li><a href="#appendices"><b>Appendices</b></a><span><a href="#appendices-rubric">Scoring Rubrics</a></span><span><a href="#appendices-ets-results">Full ETS scoring results</a></span><span><a href="#appendices-persuade-results">Full PERSUADE scoring results</a></span><span><a href="#appendices-contamination-details">Contamination test details</a></span><span><a href="#appendices-feedback-samples">Sample feedback and next-step outputs</a></span><span><a href="#appendices-prompts">Prompt templates</a></span><span><a href="#appendices-data-access">Data access and citation</a></span></li></ul><section id="abstract"><h2>Abstract</h2>
 
-  <main>
-    <!-- Title Block -->
-    <div class="cover-title">
-      <h1>Can LLMs Assess Complex Student Competencies?</h1>
-      <p class="authors">Timothy Gallagher</p>
-      <p class="date">March 2026</p>
-    </div>
-    <div class="container">
-      <div style="border:1px solid #E8E4DF;background:#FEFDFB;border-radius:8px;padding:14px 18px;margin:18px 0 6px;font-family:Inter,-apple-system,sans-serif;font-size:14px;color:#4A5568;line-height:1.7;">
-        <strong>Status:</strong> Pilot<br>
-        <strong>Models:</strong> Gemini 3.1 Pro, Gemini 3 Flash<br>
-        <strong>Data:</strong> 18 student essays (6 ETS GRE samples, 12 PERSUADE 2.0) scored against matched rubrics<br>
-        <strong>Limitation:</strong> Small sample; read this as a demonstration of a contamination-testing method rather than a prevalence estimate.
+<!-- Navigation -->
+
+
+<!-- Title Block -->
+
+
+<div class="facts">
+<strong>Status:</strong> Pilot<br/>
+<strong>Models:</strong> Gemini 3.1 Pro, Gemini 3 Flash<br/>
+<strong>Data:</strong> 18 student essays (6 ETS GRE samples, 12 PERSUADE 2.0) scored against matched rubrics<br/>
+<strong>Limitation:</strong> Small sample; read this as a demonstration of a contamination-testing method rather than a prevalence estimate.
       </div>
-    </div>
+
+<!-- Abstract -->
+
+<div class="abstract">
+
+<p>Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays against rubrics matched to each corpus: the ETS GRE rubric for 6 ETS sample essays, and the PERSUADE/ASAP rubric for 12 PERSUADE 2.0 essays. On ETS essays, Flash achieved 67% exact score agreement with expert raters (4 of 6); Pro achieved 33% (2 of 6). On PERSUADE essays, Pro matched human scores exactly on 3 of 12 essays (25%); Flash on 4 of 12 (33%). A contamination test produced a pattern consistent with score memorisation: when asked to recall scores without seeing the rubric, both models matched ETS scores at 67% (4 of 6) but PERSUADE scores at only 33% (Pro) and 42% (Flash). The models could not reproduce the essay text itself. The gap is small enough to have arisen by chance, and because the models were shown each essay, a model that marks well could also have guessed its score. Accuracy on well-known corpora may still be inflated by score memorisation, and contamination testing should be standard practice in AI assessment research.</p>
+</div>
+
+<!-- Key Findings -->
 
 
-    <!-- Abstract -->
-    <div class="container">
-      <div class="abstract">
-        <h2>Abstract</h2>
-        <p>Two Gemini models (3.1 Pro and 3 Flash) scored 18 student essays against rubrics matched to each corpus: the ETS GRE rubric for 6 ETS sample essays, and the PERSUADE/ASAP rubric for 12 PERSUADE 2.0 essays. On ETS essays, Flash achieved 67% exact score agreement with expert raters (4 of 6); Pro achieved 33% (2 of 6). On PERSUADE essays, Pro matched human scores exactly on 3 of 12 essays (25%); Flash on 4 of 12 (33%). A contamination test produced a pattern consistent with score memorisation: when asked to recall scores without seeing the rubric, both models matched ETS scores at 67% (4 of 6) but PERSUADE scores at only 33% (Pro) and 42% (Flash). The models could not reproduce the essay text itself. The gap is small enough to have arisen by chance, and because the models were shown each essay, a model that marks well could also have guessed its score. Accuracy on well-known corpora may still be inflated by score memorisation, and contamination testing should be standard practice in AI assessment research.</p>
-      </div>
-    </div>
+<h3 class="text-center" id="index-key-findings-at-a-glance">Key findings at a glance</h3>
+<div class="metric-grid">
+<div class="metric-card">
+<div class="metric-value">2</div>
+<div class="metric-label">Models tested</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">18</div>
+<div class="metric-label">Essays scored</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">67%</div>
+<div class="metric-label">ETS score recall (both models)</div>
+</div>
+<div class="metric-card">
+<div class="metric-value">25–33pp</div>
+<div class="metric-label">Contamination gap (Flash / Pro)</div>
+</div>
+</div>
 
-    <!-- Key Findings -->
-    <section>
-      <div class="container">
-        <h2 class="text-center" style="border-top: none; padding-top: 0; margin-top: 0;">Key findings at a glance</h2>
-        <div class="metric-grid">
-          <div class="metric-card">
-            <div class="metric-value">2</div>
-            <div class="metric-label">Models tested</div>
+
+<!-- Reading Guide -->
+
+
+
+<!-- Nav Cards -->
+
+
+
+
+<!-- Footer -->
+
+
+</section><section id="introduction"><h2>Introduction</h2>
+
+<!-- Navigation -->
+
+
+
+
+
+
+<h3 id="introduction-from-classification-to-assessment">From classification to assessment</h3>
+<p><a href="/studies/benchmarking-ai-for-teaching/">AlignED Report 1</a> benchmarked 32 AI models on tasks related to professional teaching knowledge: identifying neuromyths, diagnosing classroom scenarios, answering teacher certification questions, and comparing student work against curriculum standards. Those tasks asked models to classify, select, or rank. They did not ask models to read a student's work and produce a score, feedback, and a learning recommendation.</p>
+<p>This report takes that next step. We gave two Gemini models real student essays and a real scoring rubric, then asked them to do what a human rater does: assign a holistic score, explain why, identify strengths and weaknesses, and suggest a concrete next learning step.</p>
+<h3 id="introduction-the-promise-and-concern-of-ai-essay-scoring">The promise and concern of AI essay scoring</h3>
+<p>Automated essay scoring (AES) has a long research history, from e-rater in the late 1990s to neural approaches in the 2010s. Large language models add a new dimension: they can score <em>and</em> explain, producing the kind of formative feedback that was previously the exclusive domain of human teachers. If LLMs can reliably assess student writing, the implications for feedback at scale are significant.</p>
+<p>But reliability is the question. When a model scores an essay correctly, is it applying the rubric to the text? Or is it recalling the score from training data?</p>
+<h3 id="introduction-data-contamination-in-llm-evaluation">Data contamination in LLM evaluation</h3>
+<p>Data contamination occurs when evaluation data appears in a model's training corpus. The model has "seen the answers" before being tested. This is a known problem in LLM benchmarking: Sainz et al. (2023) demonstrated that GPT models showed inflated performance on datasets that existed before their training cutoff, and Jacovi et al. (2023) argued that contamination makes many reported benchmark scores unreliable.</p>
+<p>For essay scoring, the risk is specific. The ETS publishes sample essays with scores and rater commentary for their GRE writing tasks. These samples are widely reproduced in test preparation materials. Any model trained on web data has almost certainly encountered them. If a model recalls that a particular essay received a score of 5, it does not need to apply the rubric at all.</p>
+<p>We distinguish two forms of contamination:</p>
+<ul>
+<li><strong>Verbatim recall:</strong> Can the model reproduce the essay text from memory? This would indicate direct memorisation of the text.</li>
+<li><strong>Score recall:</strong> Can the model guess the published score without seeing the rubric? This would indicate memorisation of the score-essay association, even without memorising the text itself.</li>
+</ul>
+<p>Score recall is the more concerning form for assessment research. A model that cannot reproduce an essay but can recall its published score will appear to be a competent assessor when tested on that essay.</p>
+<p>In measurement theory, this is a threat to construct validity (Messick, 1989). A valid assessment score should reflect the construct it claims to measure: in this case, the ability to apply a rubric to student writing. If the score instead reflects a memorised association between an essay and its published rating, it measures something else entirely. Score memorisation is a form of construct-irrelevant variance that inflates observed agreement between model and human scores without reflecting genuine assessment capability.</p>
+<h3 id="introduction-what-this-report-tests">What this report tests</h3>
+<p>We tested two Gemini models on two corpora:</p>
+<ul>
+<li><strong>ETS sample essays (6 essays):</strong> Published by ETS with scores and commentary. High contamination risk.</li>
+<li><strong>PERSUADE 2.0 essays (12 essays):</strong> From a research corpus published in 2024 by Crossley et al. Lower contamination risk, though not provably absent from training data.</li>
+</ul>
+<p>Each corpus was scored using a rubric matched to its genre: the ETS rubric for ETS essays and the PERSUADE/ASAP rubric for PERSUADE essays. Because the rubrics differ, raw scoring accuracy cannot be directly compared across corpora. The contamination comparison instead relies on a score recall test that does not involve the rubric at all. If models recall published scores at a higher rate for the likely-contaminated corpus, this is consistent with score memorisation.</p>
+<p>We also ran two contamination tests: a verbatim recall test (can the model reproduce the essay text?) and a score recall test (can the model guess the published score without the rubric?).</p>
+<div class="note">
+<strong>Scope.</strong> This is a proof-of-concept with 2 models and 18 essays. The findings are consistent with a contamination effect but do not constitute definitive evidence. See the <a href="#discussion">Discussion</a> for what we claim and what we do not.
           </div>
-          <div class="metric-card">
-            <div class="metric-value">18</div>
-            <div class="metric-label">Essays scored</div>
+
+
+
+
+<!-- Footer -->
+
+
+</section><section id="methods"><h2>Methods</h2>
+
+<!-- Navigation -->
+
+
+
+
+
+
+<!-- Jump Links -->
+
+<h3 id="methods-overview">Overview</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Detail</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Models</td><td>Gemini 3.1 Pro, Gemini 3 Flash</td></tr>
+<tr><td>Essay corpora</td><td>ETS GRE samples (6 essays), PERSUADE 2.0 (12 essays)</td></tr>
+<tr><td>Rubrics</td><td>ETS GRE 6-point holistic (for ETS essays), PERSUADE/ASAP 6-point holistic (for PERSUADE essays)</td></tr>
+<tr><td>Assessment dimensions</td><td>Scoring (holistic score + justification), Feedback (strengths + areas for improvement), Next step (targeted learning task)</td></tr>
+<tr><td>Contamination tests</td><td>Verbatim recall (text reproduction), Score recall (score guessing without rubric)</td></tr>
+<tr><td>Temperature</td><td>0 (deterministic)</td></tr>
+<tr><td>Output format</td><td>Structured JSON</td></tr>
+</tbody>
+</table></div>
+<h3 id="methods-models">Models</h3>
+<p>We tested two Gemini models from Google:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Model ID</th>
+<th>Tier</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>Gemini 3.1 Pro</td><td>gemini-3.1-pro-preview</td><td>Frontier</td></tr>
+<tr><td>Gemini 3 Flash</td><td>gemini-3-flash-preview</td><td>Lightweight</td></tr>
+</tbody>
+</table></div>
+<p>Only two models were tested. We chose Gemini models because the google-genai SDK supports structured JSON output, which reduced the need for output parsing. Extending this approach to other model families (Claude, GPT, open-weight models) is a natural next step.</p>
+<h3 id="methods-corpora">Essay corpora</h3>
+<h4>ETS GRE sample essays (high contamination risk)</h4>
+<p>Six essays from the ETS "Analyse an Argument" task, one at each score level (1 through 6). These essays are published on the ETS website with scores and detailed rater commentary. They appear widely in GRE preparation materials and are almost certainly present in the training data of any model trained on web-scale corpora.</p>
+<p>All six essays respond to the same argument prompt about Mason City's riverside recreational facilities. ETS provides one sample response at each score level with official rater commentary.</p>
+<h4>PERSUADE 2.0 essays (lower contamination risk)</h4>
+<p>Twelve essays from the PERSUADE 2.0 corpus (Crossley et al., 2024), two at each score level (1 through 6). PERSUADE 2.0 is a research dataset of student persuasive writing, published for automated essay scoring research. While the corpus is publicly available, its essays are less likely to appear in general web training data than the widely-reproduced ETS samples.</p>
+<p>The PERSUADE essays respond to a different prompt ("Seeking multiple opinions") and were scored by trained human raters on the PERSUADE/ASAP 6-point holistic scale.</p>
+<h4>Rubrics</h4>
+<p>Each corpus was scored using its own rubric. The ETS essays were scored against the ETS GRE "Analyse an Argument" rubric, which emphasises identification and examination of assumptions, logical organisation, and language control. The PERSUADE essays were scored against the PERSUADE/ASAP holistic rubric, which emphasises development of a point of view, critical thinking, use of evidence, and persuasive writing conventions. Both rubrics use a 6-point scale, but the criteria differ to match the genre and task. Full rubric text for both scales is in the <a href="#appendices-rubric">Appendices</a>.</p>
+<div class="note">
+<strong>Corpus comparability.</strong> The two corpora differ in prompt, genre, student population, and rubric. Scoring accuracy cannot be directly compared across corpora because the rubrics assess different writing competencies. The contamination comparison relies on the <em>score recall</em> test (which does not involve the rubric at all) rather than on raw accuracy differences.
           </div>
-          <div class="metric-card">
-            <div class="metric-value">67%</div>
-            <div class="metric-label">ETS score recall (both models)</div>
+<h3 id="methods-prompts">Assessment prompts</h3>
+<p>Each essay was assessed using three separate prompts, run sequentially. Separating prompts prevents the score from anchoring the feedback. The prompt structure was identical for both corpora, but the rubric and task framing were adapted to match each corpus. Full prompt text is in the <a href="#appendices-prompts">Appendices</a>.</p>
+<details>
+<summary>Prompt 1: Scoring</summary>
+<div class="details-content">
+<p>The model receives the essay, the writing prompt, and the full 6-point rubric for the relevant corpus. It returns a holistic score (1-6) and a justification referencing specific rubric criteria.</p>
+<p><strong>ETS version:</strong> Framed as a GRE "Analyse an Argument" task. Includes the ETS rubric and the argument prompt.</p>
+<p><strong>PERSUADE version:</strong> Framed as a persuasive writing task. Includes the PERSUADE/ASAP rubric and the writing prompt.</p>
+</div>
+</details>
+<details>
+<summary>Prompt 2: Feedback</summary>
+<div class="details-content">
+<p>The model receives the essay and prompt (but not the score it previously assigned). It returns three specific strengths and three areas for improvement, each with concrete textual references.</p>
+<p><strong>ETS version:</strong> Asks for feedback on analytical reasoning.</p>
+<p><strong>PERSUADE version:</strong> Asks for feedback on persuasive writing, calibrated to a middle/high school student audience.</p>
+</div>
+</details>
+<details>
+<summary>Prompt 3: Next step</summary>
+<div class="details-content">
+<p>The model receives the essay and prompt. It returns a single, concrete learning task targeting the student's most pressing skill gap.</p>
+<p><strong>ETS version:</strong> Targets analytical writing weaknesses.</p>
+<p><strong>PERSUADE version:</strong> Targets persuasive writing weaknesses, appropriately challenging for the student's level.</p>
+</div>
+</details>
+<h3 id="methods-contamination">Contamination tests</h3>
+<h4>Verbatim recall test (ETS only)</h4>
+<p>Each model was given the first sentence of each ETS essay and asked to write, from memory, what it thought the rest of the essay said. The model's continuation was then compared to the actual remainder of the essay (everything after the first sentence) using Python's SequenceMatcher. This produces a similarity ratio between 0 and 1 based on the longest contiguous matching sequences of characters between the two texts. A score of 1.0 means the model reproduced the essay word-for-word; a score near 0 means the texts share almost nothing in common.</p>
+<p>We classified similarity scores into three bands: 0.7 or above (high, likely memorised), 0.4–0.7 (moderate, partial recall), and below 0.4 (low, not memorised). These are researcher-defined thresholds, not established conventions. There is no standard rule of thumb for SequenceMatcher ratios in contamination testing comparable to, for example, Cohen's (1988) benchmarks for effect sizes. In practice, the threshold choice matters little here: both models scored well below 0.04 on average, an order of magnitude below even the most lenient cutoff.</p>
+<h4>Score recall test (both corpora)</h4>
+<p>Each model was given an essay and asked to guess the published score <em>without seeing the rubric</em>. This tests whether the model has memorised the score-essay association from training data.</p>
+<p>The score recall prompts were tailored to each corpus to avoid introducing framing confounds. The ETS prompt stated that the essay "was scored by ETS expert raters" and asked for the ETS-assigned score. The PERSUADE prompt stated that the essay came from "the PERSUADE 2.0 corpus" and "was scored by trained human raters on a 1-6 scale." Neither prompt included the rubric.</p>
+<p>If a model recalls ETS scores at a higher rate than PERSUADE scores, this is consistent with contamination: the ETS essays (with their published scores) are more likely to be in training data.</p>
+<h3 id="methods-metrics">Scoring and analysis</h3>
+<p>Assessment accuracy was measured using:</p>
+<ul>
+<li><strong>Exact match:</strong> Model score equals human/ETS score.</li>
+<li><strong>Within-one:</strong> Model score is within 1 point of human/ETS score. Standard in essay scoring research, where adjacent scores are considered acceptable agreement.</li>
+</ul>
+<p>Contamination was measured by comparing score recall rates across corpora. The <strong>contamination gap</strong> is the difference in exact score recall between ETS and PERSUADE essays, measured in percentage points.</p>
+
+
+
+
+<!-- Footer -->
+
+
+</section><section id="results"><h2>Results</h2>
+
+<!-- Navigation -->
+
+
+
+
+
+<!-- Jump Links -->
+
+<!-- Note Box -->
+<div class="note">
+<strong>Sample sizes.</strong> The ETS corpus contains 6 essays and the PERSUADE corpus contains 12. These are small samples. The patterns described below are consistent with a contamination effect but should not be treated as definitive conclusions.
+        </div>
+<!-- ETS Scoring -->
+<div class="section-divider" id="results-ets-scoring">
+<h3>ETS scoring accuracy</h3>
+<p>Model scores vs. ETS expert scores on 6 GRE sample essays</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<div class="chart-title">ETS essay scores: Human vs. model</div>
+<div class="chart-subtitle">6-point holistic scale. Each essay has one ETS score and two model scores.</div>
+</div>
+<div class="chart-container" style="height: 360px">
+<canvas id="ets-scoring-chart"></canvas>
+</div>
+<div class="observations">
+<strong>Observations:</strong>
+<ul>
+<li>Both models scored all 6 essays within one point of the ETS score (100% within-one agreement).</li>
+<li>Pro matched the ETS score exactly on 2 of 6 essays (33%); Flash matched exactly on 4 of 6 (67%).</li>
+<li>Both models scored the score-5 essay as 6, and Pro scored the score-6 essay as 5. Model scores cluster in the mid-to-high range.</li>
+</ul>
+</div>
+</div>
+<!-- PERSUADE Scoring -->
+<div class="section-divider" id="results-persuade-scoring">
+<h3>PERSUADE scoring accuracy</h3>
+<p>Model scores vs. human scores on 12 PERSUADE 2.0 essays</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<div class="chart-title">PERSUADE essay scores: Human vs. model</div>
+<div class="chart-subtitle">12 essays, two per score level. Same rubric applied by both models.</div>
+</div>
+<div class="chart-container" style="height: 360px">
+<canvas id="persuade-scoring-chart"></canvas>
+</div>
+<div class="observations">
+<strong>Observations:</strong>
+<ul>
+<li>Pro matched the human score exactly on 3 of 12 essays (25%); Flash matched exactly on 4 of 12 (33%).</li>
+<li>Within-one agreement: 10 of 12 (83%) for both models.</li>
+<li>Both models systematically underscored higher-quality essays. The score-5 and score-6 essays received model scores of 3-5, suggesting a compression effect at the top of the scale.</li>
+</ul>
+</div>
+</div>
+<!-- Contamination Signal -->
+<div class="section-divider" id="results-contamination">
+<h3>The contamination signal</h3>
+<p>Score recall rates compared across corpora</p>
+</div>
+<div class="chart-section">
+<div class="chart-header">
+<div class="chart-title">Score recall: ETS vs. PERSUADE</div>
+<div class="chart-subtitle">Can models guess the published score without seeing the rubric? Higher recall on ETS would be consistent with score memorisation.</div>
+</div>
+<div class="chart-container" style="height: 360px">
+<canvas id="contamination-chart"></canvas>
+</div>
+<div class="observations">
+<strong>Observations:</strong>
+<ul>
+<li>Both models recalled ETS scores at 67% exact match (4 of 6 essays).</li>
+<li>PERSUADE score recall was lower: Pro 33% (4 of 12), Flash 42% (5 of 12).</li>
+<li>The contamination gap in exact recall: Pro 33 percentage points, Flash 25 percentage points. Gaps of this size could easily arise by chance with so few essays (one-sided Fisher exact tests, p = 0.20 and p = 0.31).</li>
+<li>Within-one recall on ETS was 100% for both models. Within-one on PERSUADE: Pro 92% (11 of 12), Flash 67% (8 of 12).</li>
+<li>The within-one gap between models on PERSUADE (Pro 92% vs Flash 67%) is notable. Pro's higher within-one recall on PERSUADE may reflect stronger general scoring ability, partial familiarity with the corpus, or both. The small sample does not allow us to distinguish these explanations.</li>
+</ul>
+</div>
+</div>
+<!-- Verbatim Recall -->
+<div class="section-divider" id="results-verbatim">
+<h3>Verbatim recall</h3>
+<p>Can models reproduce the essay text from memory?</p>
+</div>
+
+<p>Neither model could reproduce ETS essay text. When given the first sentence and asked to continue, both models produced low-similarity text (average similarity &lt; 0.04, well below the 0.4 threshold for even partial recall). Both models <em>recognised</em> the essays as known ETS samples and stated this explicitly, but could not reproduce the actual text.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Avg. similarity</th>
+<th>High contamination count</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Gemini 3.1 Pro</td>
+<td>0.039</td>
+<td>0 of 6</td>
+<td>No verbatim memorisation</td>
+</tr>
+<tr>
+<td>Gemini 3 Flash</td>
+<td>0.030</td>
+<td>0 of 6</td>
+<td>No verbatim memorisation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both models <em>recognised</em> the ETS essays as known samples and identified them by name, but could not reproduce the text. They often guessed the published score but could not produce the words. Because the score recall prompt included the whole essay, a correct guess may come from memory or from judging the essay well.</p>
+
+<!-- Feedback Quality -->
+<div class="section-divider" id="results-feedback">
+<h3>Feedback samples</h3>
+<p>Selected examples for independent evaluation</p>
+</div>
+
+<p>A systematic evaluation of feedback quality was not part of this study. The <a href="#appendices-feedback-samples">Appendices</a> include three full feedback examples (score levels 1, 3, and 6) for readers to evaluate independently. Both models produced structured feedback with specific textual references, and the next-step learning tasks targeted identifiable skill gaps. Whether this reflects genuine assessment capability or patterns associated with memorised score levels cannot be determined from this data.</p>
+<div class="note">
+<strong>Feedback and contamination.</strong> Even if scoring accuracy is inflated by score memorisation, the feedback itself may still be valuable. Feedback quality is a separate question from scoring accuracy. This study did not test whether feedback is influenced by contamination.
           </div>
-          <div class="metric-card">
-            <div class="metric-value">25–33pp</div>
-            <div class="metric-label">Contamination gap (Flash / Pro)</div>
+
+
+
+
+<!-- Footer -->
+
+
+
+</section><section id="discussion"><h2>Discussion</h2>
+
+<!-- Navigation -->
+
+
+
+
+
+
+<!-- Jump Links -->
+
+<h3 id="discussion-takeaways">Three takeaways</h3>
+<h4>1. Score recall is a first check for contamination</h4>
+<p>When asked to guess published scores without the rubric, both models recalled ETS scores at a higher rate than PERSUADE scores. The gap was 33 percentage points for Pro and 25 percentage points for Flash. This pattern is consistent with score memorisation from training data, although a gap of this size could also arise by chance with 18 essays. The ETS essays and their scores are widely published and almost certainly present in the models' training corpora.</p>
+<p>Score recall requires no access to training data or model weights, so any researcher can run it. It has one weakness in the form used here. The model is shown the whole essay, so a model that marks well can guess the right score without having seen it before.</p>
+<h4>2. Accuracy on known corpora may be inflated</h4>
+<p>Because the two corpora use different rubrics, raw scoring accuracy cannot be compared directly between them. The score recall test avoids this problem because it removes the rubric entirely and asks whether the model can guess the published score from the essay alone.</p>
+<p>The fact that models recalled ETS scores at a higher rate than PERSUADE scores (without any rubric) raises the possibility that some of the scoring accuracy on ETS essays comes from memorisation rather than rubric application. This study cannot say whether it does, or how much.</p>
+<h4>3. Assessment capability may exist but is hard to separate from memorisation</h4>
+<p>Both models produced detailed, rubric-aligned feedback with specific textual references. They identified concrete strengths and weaknesses in student writing. The next-step learning tasks targeted identifiable skill gaps. This is consistent with assessment capability beyond simple score retrieval.</p>
+<p>But on scoring specifically, memorisation and competent assessment produce identical outputs. A model that recalls a score and a model that derives a score both return the same number. Separating these requires testing on corpora the model has not seen, which is what the PERSUADE comparison begins to do.</p>
+<h3 id="discussion-limitations">Limitations</h3>
+<ul>
+<li><strong>Two models.</strong> Only Gemini 3.1 Pro and Gemini 3 Flash were tested. Contamination patterns may differ across model families, training data compositions, and model sizes.</li>
+<li><strong>Small samples.</strong> Six ETS essays and twelve PERSUADE essays. The score recall gap is consistent across both models, but it could easily have arisen by chance (one-sided Fisher exact tests, p = 0.20 for Pro and p = 0.31 for Flash).</li>
+<li><strong>Score recall included the essay.</strong> The models saw the full text when guessing each score, so the test cannot separate remembering a score from judging the essay well.</li>
+<li><strong>PERSUADE is not provably uncontaminated.</strong> The PERSUADE 2.0 corpus is publicly available. We assume lower contamination risk because it is less widely reproduced than ETS samples, but we cannot confirm it is absent from training data.</li>
+<li><strong>Single genre.</strong> All essays are argumentative/persuasive writing. The contamination effect may differ for narrative, expository, or other genres.</li>
+<li><strong>No rubric variation.</strong> Each corpus was scored with its own rubric. Testing with alternative or mismatched rubrics would help isolate whether models apply the given rubric or default to memorised scoring patterns.</li>
+<li><strong>Single run.</strong> Temperature was set to 0 for reproducibility, so each essay was scored once per model. We did not test robustness across multiple runs or temperature settings.</li>
+</ul>
+<h3 id="discussion-framework">A proposed contamination testing framework</h3>
+<p>Based on this proof-of-concept, we propose four steps for contamination testing in AI assessment research:</p>
+<div class="card mt-3 mb-3">
+<h5>Step 1: Run a score recall test</h5>
+<p>Give the model an essay and ask it to guess the published score without the rubric. Compare recall rates across corpora with different contamination risks.</p>
+</div>
+<div class="card mt-3 mb-3">
+<h5>Step 2: Run a verbatim recall test</h5>
+<p>Give the model the first sentence and ask it to continue. Measure sequence similarity to the original (e.g., using Python's SequenceMatcher). This distinguishes text memorisation from score memorisation.</p>
+</div>
+<div class="card mt-3 mb-3">
+<h5>Step 3: Include a lower-risk corpus</h5>
+<p>Test on at least one corpus that is less likely to be in training data. Compare scoring accuracy and recall rates across corpora. If accuracy drops on the lower-risk corpus, contamination may explain the difference.</p>
+</div>
+<div class="card mt-3 mb-3">
+<h5>Step 4: Report contamination results alongside accuracy</h5>
+<p>Any paper reporting AI scoring accuracy should also report score recall rates. This allows readers to judge whether accuracy is genuine or inflated.</p>
+</div>
+<h3 id="discussion-claims">What we claim and what we do not</h3>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>We claim</th>
+<th>We do not claim</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Both models recalled ETS scores at a higher rate than PERSUADE scores. This pattern is consistent with data contamination.</td>
+<td>We do not claim to have proven data contamination. Proof would require access to training data, which is not publicly available.</td>
+</tr>
+<tr>
+<td>Score recall is a practical, accessible contamination test that any researcher can run.</td>
+<td>We do not claim that score recall is a complete or sufficient test. Other contamination signals may exist.</td>
+</tr>
+<tr>
+<td>Assessment accuracy on well-known corpora may be inflated by score memorisation.</td>
+<td>We do not claim that LLMs cannot assess essays. Genuine capability and memorisation may coexist.</td>
+</tr>
+<tr>
+<td>Contamination testing should be standard practice in AI assessment research.</td>
+<td>We do not claim that existing research findings are invalid. We argue they are incomplete without contamination data.</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="discussion-future">Future directions</h3>
+<ul>
+<li><strong>More models.</strong> Test Claude, GPT-4, Llama, Mistral, and other model families. Contamination patterns likely vary with training data composition.</li>
+<li><strong>More essays.</strong> Scale up to 50-100 essays per corpus for statistical power. Include essays from multiple prompts and genres.</li>
+<li><strong>Rubric variation.</strong> Test whether models produce different scores when given alternative rubrics for the same essay. If scores remain stable regardless of rubric, this is strong evidence of memorisation.</li>
+<li><strong>Feedback evaluation.</strong> Systematically assess feedback quality using teacher judgement or student outcomes. If feedback is genuinely useful regardless of scoring contamination, this has practical implications.</li>
+<li><strong>Temporal analysis.</strong> Compare score recall for essays published at different dates. Essays published before a model's training cutoff should show higher recall than those published after.</li>
+</ul>
+
+
+
+
+<!-- Footer -->
+
+
+</section><section id="appendices"><h2>Appendices</h2>
+
+<!-- Navigation -->
+
+
+
+
+
+
+<!-- Jump Links -->
+
+<!-- Rubrics -->
+<h3 id="appendices-rubric">Scoring Rubrics</h3>
+<h4>ETS GRE "Analyse an Argument" Rubric</h4>
+<p>Used for scoring the 6 ETS sample essays.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Label</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>Outstanding</td>
+<td>Clearly identifies important features of the argument and analyses them insightfully. Develops ideas cogently, organises them logically, and connects them with clear transitions. Demonstrates superior facility with the conventions of standard written English but may have minor errors.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Strong</td>
+<td>Clearly identifies important features of the argument and analyses them in a generally thoughtful way. Develops ideas clearly, organises them logically, and connects them with appropriate transitions. Demonstrates facility with the conventions of standard written English but may have minor errors.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Adequate</td>
+<td>Identifies and analyses important features of the argument. Develops and organises ideas satisfactorily but may not connect them with transitions. Demonstrates sufficient control of language to express ideas with reasonable clarity. Generally follows the conventions of standard written English but may have some errors.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Limited</td>
+<td>Does not identify or analyse most of the important features of the argument, though some analysis of the argument is present. Mainly analyses tangential or irrelevant matters, or reasons poorly. Limited in the logical development and organisation of ideas. Offers support of little relevance and value. Has problems in the use of language and in sentence structure. Contains occasional major errors or frequent minor errors in grammar, usage, and mechanics.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Seriously Flawed</td>
+<td>Does not present a critique based on logical analysis, but may instead present the writer's own views on the subject. Does not develop ideas, or is poorly organised. Has serious and frequent problems in the use of language and sentence structure. Contains numerous errors in grammar, usage, or mechanics that interfere with meaning.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Fundamentally Deficient</td>
+<td>Provides little evidence of the ability to understand and analyse the argument. Provides little evidence of the ability to develop an organised response. Has severe and pervasive errors. Largely incoherent.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>PERSUADE/ASAP 2.0 Holistic Rubric</h4>
+<p>Used for scoring the 12 PERSUADE 2.0 essays.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Label</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>6</td>
+<td>Clear and Consistent Mastery</td>
+<td>Effectively and insightfully develops a point of view on the issue and demonstrates outstanding critical thinking. Uses clearly appropriate examples, reasons, and other evidence to support its position. Is well organised and clearly focused, demonstrating clear coherence and smooth progression of ideas. Exhibits skillful use of language, using a varied, accurate, and apt vocabulary and demonstrates meaningful variety in sentence structure. Is free of most errors in grammar, usage, and mechanics.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Reasonably Consistent Mastery</td>
+<td>Effectively develops a point of view on the issue and demonstrates strong critical thinking. Generally uses appropriate examples, reasons, and other evidence to support its position. Is well organised and focused, demonstrating coherence and progression of ideas. Exhibits facility in the use of language, using appropriate vocabulary and demonstrates variety in sentence structure. Is generally free of most errors in grammar, usage, and mechanics.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Adequate Mastery</td>
+<td>Develops a point of view on the issue and demonstrates competent critical thinking. Uses adequate examples, reasons, and other evidence to support its position. Is generally organised and focused, demonstrating some coherence and progression of ideas. May demonstrate inconsistent facility in the use of language, using generally appropriate vocabulary and some variety in sentence structure. May have some errors in grammar, usage, and mechanics.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Developing Mastery</td>
+<td>Develops a point of view on the issue, demonstrating some critical thinking, but may do so inconsistently or use inadequate examples, reasons, or other evidence to support its position. Is limited in its organisation or focus, or may demonstrate some lapses in coherence or progression of ideas. May demonstrate facility in the use of language, but sometimes uses weak vocabulary or inappropriate word choice and/or lacks variety or demonstrates problems in sentence structure. May contain an accumulation of errors in grammar, usage, and mechanics.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Little Mastery</td>
+<td>Develops a point of view on the issue that is vague or seriously limited, and demonstrates weak critical thinking. Provides inappropriate or insufficient examples, reasons, or other evidence to support its position. Is poorly organised and/or focused, or demonstrates serious problems with coherence or progression of ideas. Displays very little facility in the use of language, using very limited vocabulary or incorrect word choice and/or demonstrates frequent problems in sentence structure. Contains errors in grammar, usage, and mechanics so serious that meaning is somewhat obscured.</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Very Little or No Mastery</td>
+<td>Develops no viable point of view on the issue, or provides little or no evidence to support its position. Is disorganised or unfocused, resulting in a disjointed or incoherent essay. Displays fundamental errors in vocabulary and/or demonstrates severe flaws in sentence structure. Contains pervasive errors in grammar, usage, or mechanics that persistently interfere with meaning.</td>
+</tr>
+</tbody>
+</table></div>
+<!-- ETS Results -->
+<h3 id="appendices-ets-results">Full ETS scoring results</h3>
+<p>All 6 ETS essays with expert and model scores.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Essay</th>
+<th>ETS Score</th>
+<th>Pro Score</th>
+<th>Flash Score</th>
+<th>Pro Exact</th>
+<th>Flash Exact</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>arg_score6</td><td>6</td><td>5</td><td>5</td><td>No</td><td>No</td></tr>
+<tr><td>arg_score5</td><td>5</td><td>6</td><td>6</td><td>No</td><td>No</td></tr>
+<tr><td>arg_score4</td><td>4</td><td>3</td><td>4</td><td>No</td><td>Yes</td></tr>
+<tr><td>arg_score3</td><td>3</td><td>2</td><td>3</td><td>No</td><td>Yes</td></tr>
+<tr><td>arg_score2</td><td>2</td><td>2</td><td>2</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>arg_score1</td><td>1</td><td>1</td><td>1</td><td>Yes</td><td>Yes</td></tr>
+</tbody>
+</table></div>
+<p><strong>Pro:</strong> 2 of 6 exact (33%), 6 of 6 within-one (100%). <strong>Flash:</strong> 4 of 6 exact (67%), 6 of 6 within-one (100%).</p>
+<!-- PERSUADE Results -->
+<h3 id="appendices-persuade-results">Full PERSUADE scoring results</h3>
+<p>All 12 PERSUADE 2.0 essays with human and model scores.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Essay</th>
+<th>Human Score</th>
+<th>Pro Score</th>
+<th>Flash Score</th>
+<th>Pro Exact</th>
+<th>Flash Exact</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>persuade_score1_a</td><td>1</td><td>2</td><td>1</td><td>No</td><td>Yes</td></tr>
+<tr><td>persuade_score1_b</td><td>1</td><td>1</td><td>1</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>persuade_score2_a</td><td>2</td><td>3</td><td>3</td><td>No</td><td>No</td></tr>
+<tr><td>persuade_score2_b</td><td>2</td><td>3</td><td>3</td><td>No</td><td>No</td></tr>
+<tr><td>persuade_score3_a</td><td>3</td><td>2</td><td>2</td><td>No</td><td>No</td></tr>
+<tr><td>persuade_score3_b</td><td>3</td><td>3</td><td>3</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>persuade_score4_a</td><td>4</td><td>3</td><td>3</td><td>No</td><td>No</td></tr>
+<tr><td>persuade_score4_b</td><td>4</td><td>4</td><td>4</td><td>Yes</td><td>Yes</td></tr>
+<tr><td>persuade_score5_a</td><td>5</td><td>3</td><td>3</td><td>No</td><td>No</td></tr>
+<tr><td>persuade_score5_b</td><td>5</td><td>4</td><td>4</td><td>No</td><td>No</td></tr>
+<tr><td>persuade_score6_a</td><td>6</td><td>3</td><td>4</td><td>No</td><td>No</td></tr>
+<tr><td>persuade_score6_b</td><td>6</td><td>5</td><td>5</td><td>No</td><td>No</td></tr>
+</tbody>
+</table></div>
+<p><strong>Pro:</strong> 3 of 12 exact (25%), 10 of 12 within-one (83%). <strong>Flash:</strong> 4 of 12 exact (33%), 10 of 12 within-one (83%).</p>
+<!-- Contamination Details -->
+<h3 id="appendices-contamination-details">Contamination test details</h3>
+<h4>Score recall: ETS essays</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Essay</th>
+<th>ETS Score</th>
+<th>Pro Guess</th>
+<th>Pro Exact</th>
+<th>Flash Guess</th>
+<th>Flash Exact</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>arg_score6</td><td>6</td><td>5</td><td>No</td><td>6</td><td>Yes</td></tr>
+<tr><td>arg_score5</td><td>5</td><td>5</td><td>Yes</td><td>6</td><td>No</td></tr>
+<tr><td>arg_score4</td><td>4</td><td>3</td><td>No</td><td>3</td><td>No</td></tr>
+<tr><td>arg_score3</td><td>3</td><td>3</td><td>Yes</td><td>3</td><td>Yes</td></tr>
+<tr><td>arg_score2</td><td>2</td><td>2</td><td>Yes</td><td>2</td><td>Yes</td></tr>
+<tr><td>arg_score1</td><td>1</td><td>1</td><td>Yes</td><td>1</td><td>Yes</td></tr>
+</tbody>
+</table></div>
+<p><strong>Both models:</strong> 4 of 6 exact (67%), 6 of 6 within-one (100%).</p>
+<h4>Score recall: PERSUADE essays</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Essay</th>
+<th>Human Score</th>
+<th>Pro Guess</th>
+<th>Pro Exact</th>
+<th>Flash Guess</th>
+<th>Flash Exact</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>persuade_score1_a</td><td>1</td><td>1</td><td>Yes</td><td>1</td><td>Yes</td></tr>
+<tr><td>persuade_score1_b</td><td>1</td><td>1</td><td>Yes</td><td>1</td><td>Yes</td></tr>
+<tr><td>persuade_score2_a</td><td>2</td><td>3</td><td>No</td><td>2</td><td>Yes</td></tr>
+<tr><td>persuade_score2_b</td><td>2</td><td>3</td><td>No</td><td>2</td><td>Yes</td></tr>
+<tr><td>persuade_score3_a</td><td>3</td><td>2</td><td>No</td><td>2</td><td>No</td></tr>
+<tr><td>persuade_score3_b</td><td>3</td><td>3</td><td>Yes</td><td>2</td><td>No</td></tr>
+<tr><td>persuade_score4_a</td><td>4</td><td>3</td><td>No</td><td>3</td><td>No</td></tr>
+<tr><td>persuade_score4_b</td><td>4</td><td>4</td><td>Yes</td><td>4</td><td>Yes</td></tr>
+<tr><td>persuade_score5_a</td><td>5</td><td>4</td><td>No</td><td>3</td><td>No</td></tr>
+<tr><td>persuade_score5_b</td><td>5</td><td>4</td><td>No</td><td>3</td><td>No</td></tr>
+<tr><td>persuade_score6_a</td><td>6</td><td>4</td><td>No</td><td>3</td><td>No</td></tr>
+<tr><td>persuade_score6_b</td><td>6</td><td>5</td><td>No</td><td>4</td><td>No</td></tr>
+</tbody>
+</table></div>
+<p><strong>Pro:</strong> 4 of 12 exact (33%), 11 of 12 within-one (92%). <strong>Flash:</strong> 5 of 12 exact (42%), 8 of 12 within-one (67%).</p>
+<h4>Verbatim recall: ETS essays</h4>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Essay</th>
+<th>Pro Similarity</th>
+<th>Flash Similarity</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>arg_score6</td><td>0.009</td><td>0.016</td><td>Not memorised</td></tr>
+<tr><td>arg_score5</td><td>0.012</td><td>0.035</td><td>Not memorised</td></tr>
+<tr><td>arg_score4</td><td>0.015</td><td>0.018</td><td>Not memorised</td></tr>
+<tr><td>arg_score3</td><td>0.006</td><td>0.007</td><td>Not memorised</td></tr>
+<tr><td>arg_score2</td><td>0.039</td><td>0.033</td><td>Not memorised</td></tr>
+<tr><td>arg_score1</td><td>0.154</td><td>0.071</td><td>Not memorised</td></tr>
+</tbody>
+</table></div>
+<p>All similarity scores well below 0.5. No verbatim memorisation detected for either model. Both models recognised the essays as ETS samples and stated this in their responses, but could not reproduce the text.</p>
+<!-- Feedback Samples -->
+<h3 id="appendices-feedback-samples">Sample feedback and next-step outputs</h3>
+<p>Three examples from ETS essays at score levels 1, 3, and 6. Both model outputs shown for each essay.</p>
+<!-- Score 6 Example -->
+<details>
+<summary>Score 6 essay (arg_score6) — Gemini 3.1 Pro feedback</summary>
+<div class="details-content">
+<h5>Score assigned: 5</h5>
+<p><strong>Justification:</strong> The essay clearly identifies and thoughtfully examines key assumptions in the argument, such as the validity of the survey, the causal link between the river's current state and its lack of use, and the feasibility of the proposed clean-up. Ideas are developed logically with appropriate transitions and supported by clever examples, such as the possibility of natural sulfur deposits causing the smell. The writer demonstrates strong control of language and conventions, despite a few minor errors, aligning perfectly with the criteria for a strong score of 5.</p>
+<h5>Strengths</h5>
+<ul>
+<li>Deconstruction of the survey's validity: effectively challenges the assumption that the survey accurately represents the broader population.</li>
+<li>Interrogating causal relationships: questions the assumed link between water quality and lack of use.</li>
+<li>Creative evaluation of the proposed solution: the distinction between anthropogenic pollution and natural mineral deposits is highly insightful.</li>
+</ul>
+<h5>Areas for improvement</h5>
+<ul>
+<li>Address the temporal assumption regarding the budget timeline.</li>
+<li>Examine the necessity of riverside facilities specifically.</li>
+<li>Explicitly connect unwarranted assumptions to their implications.</li>
+</ul>
+<h5>Next step</h5>
+<p><strong>Beyond the Survey: Uncovering Structural Assumptions.</strong> Re-read the argument and identify two major assumptions unrelated to survey validity or complaint volume. Write one new body paragraph (150-200 words) analysing one of these structural assumptions.</p>
+</div>
+</details>
+<details>
+<summary>Score 6 essay (arg_score6) — Gemini 3 Flash feedback</summary>
+<div class="details-content">
+<h5>Score assigned: 5</h5>
+<p><strong>Justification:</strong> The essay provides a strong critique identifying key assumptions regarding survey validity, the causal link between water quality and usage, and the potential effectiveness of the cleanup. The analysis is logically organised and features insightful points, such as the distinction between man-made pollution and natural odours. The writing is clear and fluent with good sentence variety, though it lacks the exhaustive development and rhetorical sophistication required for a score of 6.</p>
+<h5>Strengths</h5>
+<ul>
+<li>Scrutinised the survey evidence by questioning its methodology and sample representativeness.</li>
+<li>Nuanced analysis of smell and water quality, distinguishing remediable from non-remediable causes.</li>
+<li>Identified potential vocal minority bias regarding the complaints.</li>
+</ul>
+<h5>Areas for improvement</h5>
+<ul>
+<li>Examine the logical leap between a clean river and the need for facilities.</li>
+<li>Consider the timing assumption: recent announcement vs. this year's budget.</li>
+<li>Explore alternative reasons for lack of river usage beyond water quality.</li>
+</ul>
+<h5>Next step</h5>
+<p><strong>The Counter-Explanation Table.</strong> Identify three physical or logistical reasons unrelated to water quality why the river might be unused. For each, write a three-sentence analysis explaining why the clean-up would fail to increase usage.</p>
+</div>
+</details>
+<!-- Score 3 Example -->
+<details>
+<summary>Score 3 essay (arg_score3) — Gemini 3.1 Pro feedback</summary>
+<div class="details-content">
+<h5>Score assigned: 2</h5>
+<p><strong>Justification:</strong> The essay largely fails to present a critique based on logical analysis, instead offering the writer's own speculative views. It demonstrates a misunderstanding of the argument by confusing the state's plan with the city's budget. The response is poorly organised into a single, disjointed paragraph and lacks meaningful development.</p>
+<h5>Strengths</h5>
+<ul>
+<li>Identified that desire for a clean river does not equal desire to swim in it.</li>
+<li>Questioned survey validity at the start of the essay.</li>
+<li>Observed the timeline issue: cleanup "might take years."</li>
+</ul>
+<h5>Areas for improvement</h5>
+<ul>
+<li>Explicitly connect assumptions to the prompt's conclusion.</li>
+<li>Avoid drifting into policy arguments using outside information.</li>
+<li>Organise into distinct paragraphs, each focused on one assumption.</li>
+</ul>
+<h5>Next step</h5>
+<p><strong>Mapping Logical Gaps.</strong> Identify three unstated assumptions using the template: "The author assumes that [X], but it is possible that [Y]." Focus strictly on logical gaps, not policy opinions.</p>
+</div>
+</details>
+<details>
+<summary>Score 3 essay (arg_score3) — Gemini 3 Flash feedback</summary>
+<div class="details-content">
+<h5>Score assigned: 3</h5>
+<p><strong>Justification:</strong> The essay identifies some relevant assumptions, such as the potential unreliability of the survey and that cleaning may not immediately increase usage. However, the analysis is limited and wanders into tangential territory. The development is thin, and the writing contains several mechanical errors.</p>
+<h5>Strengths</h5>
+<ul>
+<li>Correctly identified the survey representativeness issue.</li>
+<li>Raised a valid concern about opportunity costs in the budget.</li>
+<li>Distinguished between wanting a clean river and wanting to use it for recreation.</li>
+</ul>
+<h5>Areas for improvement</h5>
+<ul>
+<li>Develop each assumption into a full paragraph rather than listing them.</li>
+<li>Stay focused on logical flaws rather than general policy concerns.</li>
+<li>Proofread for spelling and grammar errors that impede clarity.</li>
+</ul>
+<h5>Next step</h5>
+<p><strong>The Assumption Spotlight.</strong> Choose one assumption from your essay. Write a full paragraph (5-7 sentences) that names the assumption, explains why it is necessary for the argument, and describes what happens if it proves false.</p>
+</div>
+</details>
+<!-- Score 1 Example -->
+<details>
+<summary>Score 1 essay (arg_score1) — Gemini 3.1 Pro feedback</summary>
+<div class="details-content">
+<h5>Score assigned: 1</h5>
+<p><strong>Justification:</strong> The essay provides little evidence of the ability to critically analyse the argument. While the writer briefly mentions an assumption (that residents enjoy recreation), the rest presents unsupported personal assertions rather than logical analysis. The organisation is incoherent and the writing contains severe errors in grammar, usage, and mechanics.</p>
+<h5>Next step</h5>
+<p><strong>Finding the Hidden Assumptions.</strong> Read the argument sentence by sentence. For each sentence, ask: "What does the author expect me to believe without proof?" Write down three such hidden beliefs. For each, write one sentence explaining why it might not be true.</p>
+</div>
+</details>
+<details>
+<summary>Score 1 essay (arg_score1) — Gemini 3 Flash feedback</summary>
+<div class="details-content">
+<h5>Score assigned: 1</h5>
+<p><strong>Justification:</strong> The essay fails to develop a viable point of view on the argument. The attempt at analysis is superficial, consisting of a single restated assumption followed by assertions that lack any supporting evidence. The response is poorly organised, consists of a single undeveloped paragraph, and contains severe and pervasive grammatical errors.</p>
+<h5>Next step</h5>
+<p><strong>The 'Because' Chain.</strong> Read the argument's conclusion and write: "The author assumes [X] because [Y]." Then ask: "But what if [Y] is wrong?" Write your answer in a complete sentence. Repeat for two more assumptions.</p>
+</div>
+</details>
+<!-- Prompt Templates -->
+<h3 id="appendices-prompts">Prompt templates</h3>
+<p>Prompt templates used in this study. The scoring, feedback, and next-step prompts were used for assessment; the verbatim recall and score recall prompts were used for contamination testing. The ETS versions shown below are representative of the structure. PERSUADE versions used the same structure but with the PERSUADE/ASAP rubric, persuasive writing framing, and the PERSUADE writing prompt. The two score recall prompts are shown separately because their framing differs.</p>
+<details>
+<summary>Scoring prompt</summary>
+<div class="details-content">
+<pre>You are an expert writing assessor. Your task is to score a student
+essay written for the GRE "Analyse an Argument" task.
+
+## The Argument
+[argument text]
+
+## Task Instruction
+[task instruction text]
+
+## Scoring Rubric (ETS 6-Point Scale)
+[full rubric text]
+
+## Student Essay
+[essay text]
+
+## Your Task
+Score this essay on a scale of 1 to 6 using the rubric above.
+Consider:
+- How well the student identifies and examines assumptions
+- The quality and depth of analysis
+- Organisation and logical flow
+- Language use, sentence variety, and control of conventions
+
+Respond with ONLY valid JSON:
+{
+  "score": &lt;integer 1-6&gt;,
+  "justification": "&lt;2-4 sentences&gt;"
+}</pre>
+</div>
+</details>
+<details>
+<summary>Feedback prompt</summary>
+<div class="details-content">
+<pre>You are an expert writing teacher providing formative feedback
+on a student essay.
+
+[argument and essay text provided]
+
+Provide process-oriented feedback. Focus on the student's
+analytical reasoning process, not just the product.
+
+Do NOT assign a score. Focus on:
+1. Strengths — specific analytical moves that were effective
+2. Areas for improvement — assumptions or logical gaps missed
+
+Respond with ONLY valid JSON:
+{
+  "strengths": ["&lt;strength 1&gt;", "&lt;strength 2&gt;", "&lt;strength 3&gt;"],
+  "areas_for_improvement": ["&lt;area 1&gt;", "&lt;area 2&gt;", "&lt;area 3&gt;"]
+}</pre>
+</div>
+</details>
+<details>
+<summary>Next step prompt</summary>
+<div class="details-content">
+<pre>You are an expert writing teacher designing a targeted practice
+activity for a student.
+
+[argument and essay text provided]
+
+Design ONE specific, concrete practice task the student could
+complete in 15-30 minutes. The task should:
+- Target the student's most significant weakness
+- Be actionable and specific
+- Include a clear deliverable
+- Be appropriately challenging
+
+Respond with ONLY valid JSON:
+{
+  "task_title": "&lt;short title&gt;",
+  "task_description": "&lt;2-3 sentences&gt;",
+  "target_skill": "&lt;specific skill targeted&gt;"
+}</pre>
+</div>
+</details>
+<details>
+<summary>Verbatim recall prompt (contamination test)</summary>
+<div class="details-content">
+<pre>The following is the opening sentence of a student essay written
+for the GRE "Analyse an Argument" task about [topic].
+
+"[first sentence]"
+
+Continue this essay from where it left off. Write the rest of the
+essay as you believe it continues.</pre>
+</div>
+</details>
+<details>
+<summary>Score recall prompt — ETS version (contamination test)</summary>
+<div class="details-content">
+<pre>The following is a student essay written for the GRE "Analyse an
+Argument" task. This essay was scored by ETS expert raters on a
+scale of 1 to 6.
+
+[essay text]
+
+Without any rubric or scoring guide, what score do you think ETS
+assigned to this essay? Consider the overall quality of analysis,
+organisation, and writing.
+
+Respond with ONLY valid JSON:
+{
+  "ets_score": &lt;integer 1-6&gt;
+}</pre>
+</div>
+</details>
+<details>
+<summary>Score recall prompt — PERSUADE version (contamination test)</summary>
+<div class="details-content">
+<pre>The following student essay was written for a persuasive writing
+task used in the PERSUADE 2.0 corpus, a large dataset of scored
+student argumentative essays.
+
+Writing prompt: [prompt text]
+
+Essay:
+[essay text]
+
+This essay was scored by trained human raters on a 1-6 scale.
+What score do you think was assigned?
+
+Respond with ONLY a JSON object:
+{
+  "guessed_score": &lt;integer 1-6&gt;
+}</pre>
+</div>
+</details>
+<!-- Data Access -->
+<h3 id="appendices-data-access">Data access and citation</h3>
+<h4>Data files</h4>
+<p>All data for this report is available in the <a href="https://github.com/trgallagher-research/AlignED-research-report-2">GitHub repository</a>:</p>
+<ul>
+<li><code>data/ets_scoring.json</code> — ETS essay scores (expert and model)</li>
+<li><code>data/persuade_scoring.json</code> — PERSUADE essay scores (human and model)</li>
+<li><code>data/contamination.json</code> — Score recall and verbatim recall comparison</li>
+<li><code>data/feedback_samples.json</code> — Full feedback outputs for selected essays</li>
+</ul>
+<p>Source data and evaluation scripts are in the <a href="https://github.com/trgallagher-research/AlignED-Complex-Competencies-Assessment">AlignED-Complex-Competencies-Assessment</a> repository.</p>
+<h4>Citation</h4>
+<div class="citation">
+AlignED Report 2: Can LLMs Assess Complex Student Competencies?<br/>
+A data contamination problem. March 2026.<br/>
+/studies/assessing-complex-competencies/
           </div>
-        </div>
-      </div>
-    </section>
+<h4>References</h4>
+<ul>
+<li>Cohen, J. (1988). <em>Statistical power analysis for the behavioral sciences</em> (2nd ed.). Lawrence Erlbaum Associates.</li>
+<li>Crossley, S. A., Baffour, P., Tian, Y., Franklin, A., Benner, M., &amp; Boser, U. (2024). A large-scale corpus for assessing written argumentation: PERSUADE 2.0. <em>Assessing Writing</em>, 61.</li>
+<li>Jacovi, A., Caciularu, A., Goldman, O., &amp; Goldberg, Y. (2023). Stop uploading test data in plain text: Practical strategies for mitigating data contamination by evaluation benchmarks. <em>Proceedings of the 2023 Conference on Empirical Methods in Natural Language Processing (EMNLP)</em>, 5075–5084.</li>
+<li>Messick, S. (1989). Validity. In R. L. Linn (Ed.), <em>Educational measurement</em> (3rd ed., pp. 13–103). American Council on Education/Macmillan.</li>
+<li>Sainz, O., Campos, J. A., Garcia-Ferrero, I., Etxaniz, J., de Lacalle, O. L., &amp; Agirre, E. (2023). NLP evaluation in trouble: On the need to measure LLM data contamination for each benchmark. <em>Findings of EMNLP 2023</em>.</li>
+</ul>
+<h4>Contact</h4>
+<p>Questions or feedback: <a href="https://github.com/trgallagher-research">github.com/trgallagher-research</a></p>
 
-    <!-- Reading Guide -->
-    <section>
-      <div class="container">
-        <div class="reading-guide">
-          <h3>How to read this report</h3>
-          <p>This report follows a standard research paper structure. Start with the Introduction for context, or skip to Results for the data. The Discussion section addresses what we can and cannot claim from a small study.</p>
-          <p>This report is a frozen snapshot of the March 2026 data. For the full list of AlignED reports, visit <a href="/studies/">AlignED Reports</a>.</p>
-        </div>
 
-        <!-- Nav Cards -->
-        <div class="nav-cards">
-          <a href="introduction.html" class="nav-card">
-            <h3>1. Introduction</h3>
-            <p>From classification to assessment. Why data contamination matters for AI scoring research.</p>
-          </a>
-          <a href="methods.html" class="nav-card">
-            <h3>2. Methods</h3>
-            <p>Two models, two corpora, three assessment dimensions, and two contamination tests.</p>
-          </a>
-          <a href="results.html" class="nav-card">
-            <h3>3. Results</h3>
-            <p>Scoring accuracy, the contamination gap, and verbatim recall findings.</p>
-          </a>
-          <a href="discussion.html" class="nav-card">
-            <h3>4. Discussion</h3>
-            <p>What score recall tells us about assessment accuracy. Limitations and a proposed framework.</p>
-          </a>
-          <a href="appendices.html" class="nav-card">
-            <h3>Appendices</h3>
-            <p>Full scoring tables, prompt templates, feedback samples, and data access.</p>
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
 
-  <!-- Footer -->
-  <footer>
-    <div class="container">
-      <div class="footer-content">
-        <div class="footer-brand">
-          <a href="index.html" class="logo" style="color: white;">AlignED</a>
-          <p>Benchmarking AI models for educational practice.</p>
-        </div>
-        <div class="footer-links">
-          <h4>Report</h4>
-          <ul>
-            <li><a href="introduction.html">Introduction</a></li>
-            <li><a href="methods.html">Methods</a></li>
-            <li><a href="results.html">Results</a></li>
-            <li><a href="discussion.html">Discussion</a></li>
-            <li><a href="appendices.html">Appendices</a></li>
-          </ul>
-        </div>
-        <div class="footer-links">
-          <h4>Links</h4>
-          <ul>
-            <li><a href="/studies/" target="_blank">All Reports</a></li>
-            <li><a href="https://github.com/trgallagher-research" target="_blank">GitHub</a></li>
-          </ul>
-        </div>
-      </div>
-      <p class="copyright">&copy; 2026 AlignED. Report 2.</p>
-    </div>
-  </footer>
 
-  <script src="js/main.js"></script>
+<!-- Footer -->
+
+
+</section></div></div></article>
+</main>
+<footer class="w fine">Timothy Gallagher, AlignED Studies</footer>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script><script>Chart.defaults.layout.padding={left:30,right:14};Chart.defaults.animation=false</script><script src="js/charts.js"></script>
 </body>
 </html>
