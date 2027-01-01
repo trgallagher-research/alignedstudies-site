@@ -1,0 +1,23 @@
+<!--
+title: A science of learning benchmark for AI
+line: Testing 31 AI models on brain myths, classroom scenarios and teacher certification exams.
+status: finished
+date: February 2026
+background: #ffc629
+text: #151515
+-->
+<!-- body -->
+<p>Most AI benchmarks test what students should know, which says little about how well a model handles what teachers need to know. This benchmark is about educational alignment, which is how closely an AI model’s responses match what research has found about teaching and learning.</p>
+<p>It has three tests. In the first, models are given 32 statements about the brain and learning and have to say whether each one is correct. Fifteen of them are <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3475349">myths that many teachers believe</a>, such as the claim that people only use 10% of their brain. In the second, models read 12 classroom scenarios in which a teaching strategy is not working, such as a teacher quizzing students on material they have not been taught yet, and have to explain what has gone wrong. The third is 1,143 multiple-choice questions from <a href="https://huggingface.co/datasets/AI-for-Education/pedagogy-benchmark">teacher certification exams</a> in Chile.</p>
+<p>By February 2026, 31 models had taken at least one of the tests and 23 had taken all three. The ranking combines the three results for those 23 models into one composite score out of 100.</p></div>
+<div class="chart">
+<p class="ct">Models ranked by composite score</p>
+<!-- ranking -->
+<p class="cn">“Thinking” means that the model was set to reason before it answered.</p></div>
+<div class="body">
+<p>GPT-5 has the highest composite score, followed by Claude 4.5 Opus with thinking turned on. One more correct answer about a brain myth would add almost a point to a model’s composite score, so models within a point or two of each other did about equally well.</p>
+<p>Models that did well on one test tended to do well on the others, with some exceptions. Gemini 2.5 Pro had the highest score on the certification exams, at 88.5%, but it is twelfth in the ranking because all eleven models above it did better on the other two tests.</p>
+<h2>Method and limits</h2>
+<p>The certification exams count for half of the composite score, and the brain myths and classroom scenarios count for a quarter each. Counting all three equally would leave the same two models at the top. The eight models that did not take the exams have no composite score. One of these, Gemini 3 Flash, had the highest score on the brain myths, at 94%.</p>
+<p>Most models were scored on 28 of the 32 brain myth statements. The classroom scenarios were scored by Claude 4.5 Sonnet, which is also in the ranking, and it gave full marks to its own responses and to those of GPT-5 and GPT-5.2. The exam questions and the brain myths are public, so some models may have seen them in training.</p>
+<p><a href="/studies/benchmarking-ai-for-teaching/">Read the full report</a></p>
