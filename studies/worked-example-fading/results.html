@@ -530,7 +530,7 @@
 
       <p>* GPT-OSS-120B returned no reasoning trace for Condition C. This appears to be an API limitation (OpenRouter did not surface the trace for this call) rather than an absence of reasoning. The trace score is recorded as 0 but should be interpreted with this caveat.</p>
 
-      <p>The highlighted rows are the central finding. In Condition B, all six models show a gap between what they reason about and what they produce. The closed-source models retrieve formal CLT terminology (trace = 2) but still do not implement fading. The open-weight models show weaker CLT retrieval (trace = 1) and likewise produce no fading.</p>
+      <p>The highlighted rows are the central finding. In Condition B, five of the six models show a gap between what they reason about and what they produce. The closed-source models retrieve formal CLT terminology (trace = 2) but still do not fully implement fading. DeepSeek R1 and Qwen3-235B show weaker CLT retrieval (trace = 1) and produce no fading. GPT-OSS-120B is partial on both.</p>
 
       <!-- Condition B Finding -->
       <div class="section-divider" id="condition-b">
@@ -539,7 +539,7 @@
       </div>
 
       <div class="note">
-        <strong>The headline finding:</strong> When told to "apply cognitive load theory," all six models retrieved CLT-related knowledge in their reasoning traces but none implemented fading in their outputs. The models have access to fading as a concept. None select it for application when the prompt does not name it specifically.
+        <strong>The headline finding:</strong> When told to "apply cognitive load theory," all six models retrieved CLT-related knowledge in their reasoning traces but none fully implemented fading in their outputs. Only the three closed-source models mentioned fading. The prompt also asked for a "full worked solution" to each problem, so the models may have been following that instruction.
       </div>
 
       <p>The Condition B results divide cleanly by model type:</p>

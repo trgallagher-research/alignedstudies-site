@@ -103,8 +103,8 @@
           <div class="observations">
             <strong>Observations:</strong>
             <ul>
-              <li>Pro matched the human score exactly on 3 of 12 essays (25%); Flash matched exactly on 5 of 12 (42%).</li>
-              <li>Within-one agreement: Pro 7 of 12 (58%), Flash 8 of 12 (67%).</li>
+              <li>Pro matched the human score exactly on 3 of 12 essays (25%); Flash matched exactly on 4 of 12 (33%).</li>
+              <li>Within-one agreement: 10 of 12 (83%) for both models.</li>
               <li>Both models systematically underscored higher-quality essays. The score-5 and score-6 essays received model scores of 3-5, suggesting a compression effect at the top of the scale.</li>
             </ul>
           </div>
@@ -119,7 +119,7 @@
         <div class="chart-section">
           <div class="chart-header">
             <div class="chart-title">Score recall: ETS vs. PERSUADE</div>
-            <div class="chart-subtitle">Can models guess the published score without seeing the rubric? Higher recall on ETS suggests score memorisation.</div>
+            <div class="chart-subtitle">Can models guess the published score without seeing the rubric? Higher recall on ETS would be consistent with score memorisation.</div>
           </div>
           <div class="chart-container" style="height: 360px;">
             <canvas id="contamination-chart"></canvas>
@@ -129,7 +129,7 @@
             <ul>
               <li>Both models recalled ETS scores at 67% exact match (4 of 6 essays).</li>
               <li>PERSUADE score recall was lower: Pro 33% (4 of 12), Flash 42% (5 of 12).</li>
-              <li>The contamination gap in exact recall: Pro 34 percentage points, Flash 25 percentage points.</li>
+              <li>The contamination gap in exact recall: Pro 33 percentage points, Flash 25 percentage points. Gaps of this size could easily arise by chance with so few essays (one-sided Fisher exact tests, p = 0.20 and p = 0.31).</li>
               <li>Within-one recall on ETS was 100% for both models. Within-one on PERSUADE: Pro 92% (11 of 12), Flash 67% (8 of 12).</li>
               <li>The within-one gap between models on PERSUADE (Pro 92% vs Flash 67%) is notable. Pro's higher within-one recall on PERSUADE may reflect stronger general scoring ability, partial familiarity with the corpus, or both. The small sample does not allow us to distinguish these explanations.</li>
             </ul>
@@ -170,7 +170,7 @@
             </tbody>
           </table>
 
-          <p>Both models <em>recognised</em> the ETS essays as known samples and identified them by name, but could not reproduce the text. They recalled the published scores but not the words. Score memorisation and text memorisation appear to be separate phenomena.</p>
+          <p>Both models <em>recognised</em> the ETS essays as known samples and identified them by name, but could not reproduce the text. They often guessed the published score but could not produce the words. Because the score recall prompt included the whole essay, a correct guess may come from memory or from judging the essay well.</p>
         </div>
 
         <!-- Feedback Quality -->

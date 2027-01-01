@@ -43,9 +43,9 @@
 
         <h2>The knowledge-application gap</h2>
 
-        <p>The central finding of this pilot is a gap between what models know and what they do. All six models retrieved CLT-related knowledge in their Condition B reasoning traces. The closed-source models (Claude, both Geminis) explicitly named fading or the worked example effect but did not implement it. The open-weight models (DeepSeek R1, Qwen3-235B) engaged with CLT load types without reaching the specific principle of fading. None of the six applied fading in their output.</p>
+        <p>The central finding of this pilot is a gap between what models say in their reasoning and what they produce. All six models retrieved CLT-related knowledge in their Condition B reasoning traces. The closed-source models (Claude, both Geminis) explicitly named fading or the worked example effect but did not implement it. The open-weight models (DeepSeek R1, Qwen3-235B) engaged with CLT load types without reaching the specific principle of fading. GPT-OSS-120B returned very short traces and varied its examples slightly. None of the six fully applied fading in their output.</p>
 
-        <p>This is not an absence of knowledge. It is a failure to select and correctly apply the right principle from a set of known principles. When the prompt said "apply cognitive load theory," all models activated CLT-related knowledge, but defaulted to:</p>
+        <p>There are two ways to read this. The models may have failed to choose the right principle from several they knew, or they may have followed the prompt, which asked for a "full worked solution" to each problem. Only Condition C dropped that phrase, so this design cannot separate the two. When the prompt said "apply cognitive load theory," the models drew on CLT-related knowledge but defaulted to:</p>
 
         <ul>
           <li>Clear formatting (extraneous load reduction)</li>
@@ -54,7 +54,7 @@
           <li>Difficulty progression (element interactivity)</li>
         </ul>
 
-        <p>Fading did not make the cut. This pattern suggests that in training data, CLT is most frequently associated with presentation clarity and complete worked examples, not with scaffolding removal.</p>
+        <p>Fading did not make the cut. One possible reason is that CLT is most often associated with presentation clarity and complete worked examples in the training data. Another is the request for full solutions.</p>
 
         <h2>What "apply CLT" activates</h2>
 
@@ -85,7 +85,8 @@
         <p>These limitations constrain what can be claimed from this pilot. They are not caveats to be skimmed. They define the boundaries of the findings.</p>
 
         <ul>
-          <li><strong>Six models, one task, one principle.</strong> The knowledge-application gap was observed across all six models, which strengthens the finding relative to the original two-model pilot. However, all six were tested on the same task (two-step linear equations) and the same CLT principle (fading). The pattern may not generalise to other educational tasks or other CLT principles.</li>
+          <li><strong>Six models, one task, one principle.</strong> None of the six models fully applied fading without being told to, which strengthens the finding relative to the original two-model pilot. However, all six were tested on the same task (two-step linear equations) and the same CLT principle (fading). The pattern may not generalise to other educational tasks or other CLT principles.</li>
+          <li><strong>The prompts asked for full solutions.</strong> Conditions A and B requested a "full worked solution" for each problem, and Condition C did not. Some or all of the difference between conditions may come from that wording.</li>
           <li><strong>One run per condition.</strong> Claude's thinking mode blocks temperature control; Gemini models were run at default temperature. Without multiple runs, we cannot distinguish a stable model behaviour from a single-sample artefact.</li>
           <li><strong>One CLT principle.</strong> Fading is one of many CLT principles. The knowledge-application gap observed here may or may not generalise to other principles (e.g., the expertise reversal effect, the redundancy principle).</li>
           <li><strong>No human baseline.</strong> We do not know what percentage of human teachers would apply fading when asked to create worked examples. Without this comparison, we cannot say whether the models are better or worse than typical human practice.</li>

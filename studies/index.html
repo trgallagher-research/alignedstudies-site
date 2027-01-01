@@ -77,9 +77,10 @@
         <p class="muted">
           Five evaluations across 32 models from five providers. On judgement of
           student work, models compared paired work accurately, but on
-          standards-based grading the best chance-adjusted agreement with experts
+          standards-based grading the average chance-adjusted agreement with experts
           was &kappa; = 0.25. No single model ranks first on every task, and
-          performance on one evaluation does not predict performance on another.
+          rankings on the knowledge tests did not carry over to comparing student
+          work.
         </p>
         <a class="btn secondary" href="/studies/benchmarking-ai-for-teaching/">Read the study &rarr;</a>
       </div>
@@ -89,11 +90,10 @@
         <h2><a href="/studies/assessing-complex-competencies/">Can LLMs Assess Complex Student Competencies?</a></h2>
         <p class="muted">
           Two Gemini models scored 18 student essays against rubrics matched to each
-          corpus, with expert scores as the reference. A contamination test found both
-          models could recall published scores for the well-known ETS corpus without
-          seeing the rubric. Assessment accuracy on public corpora may be inflated by
-          score memorisation, which argues for contamination testing as standard
-          practice.
+          corpus, with expert scores as the reference. When asked to guess
+          the published scores without the rubric, both models did better on the
+          well-known ETS essays, which is consistent with having seen them in
+          training, although the samples are too small to be sure.
         </p>
         <a class="btn secondary" href="/studies/assessing-complex-competencies/">Read the study &rarr;</a>
       </div>
@@ -150,9 +150,8 @@
         <h2><a href="/studies/worked-example-fading/">Do LLMs Fade Worked Examples?</a></h2>
         <p class="muted">
           Six models generated worked-example sequences under three prompting
-          conditions. All six reference fading in their reasoning traces when told to
-          apply cognitive load theory, yet none applies it in the actual output unless
-          the prompt spells out what fading is. Extends an earlier two-model pilot to
+          conditions. None fully applied fading unless the prompt spelled out what it is,
+          although the other two prompts also asked for full worked solutions. Extends an earlier two-model pilot to
           six models, including three open-weight models.
         </p>
         <a class="btn secondary" href="/studies/worked-example-fading/">Read the study &rarr;</a>
@@ -185,8 +184,8 @@
           A descriptive analysis of the 152,088 education-related conversations in the
           Anthropic Economic Index V4. Students are the primary users, with 59.5% of
           education usage classified as coursework. Directive requests and task
-          iteration dominate, while feedback loops are nearly absent at 1.6% of
-          interactions.
+          iteration dominate, and requests for feedback on one&rsquo;s own work are
+          more common than across all Claude use (7.1% against 4.3%).
         </p>
         <a class="btn secondary" href="/studies/ai-education-usage/">Read the study &rarr;</a>
       </div>
@@ -219,12 +218,11 @@
       </div>
 
       <div class="card">
-        <p class="meta">Last updated July 2026 &middot; <span class="chip">Correction issued</span></p>
+        <p class="meta">Last updated July 2026 &middot; <span class="chip">Preprint</span></p>
         <h2>Analytical thinking continuum</h2>
         <p>An empirically derived progression of analytical thinking, and a Socratic
-          interview built on it. In July the held-out validation was re-run on a
-          properly independent sample and the methods paper revised; the correction
-          is documented with the replication materials.</p>
+          interview built on it. The methods paper was revised in July, with the
+          held-out validation re-run on an independent sample.</p>
       </div>
 
       <div class="card">

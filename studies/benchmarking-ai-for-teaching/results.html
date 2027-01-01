@@ -48,7 +48,7 @@
       <div class="container-wide">
 
         <!-- Overview -->
-        <p>Five evaluations, each with its own model pool and scoring method. Results are reported separately because performance on one evaluation does not predict performance on another. Current data: February 2026.</p>
+        <p>Five evaluations, each with its own model pool and scoring method. Results are reported separately because each evaluation tests a different task on a different scale. Current data: February 2026.</p>
 
         <!-- Jump Links -->
         <div class="jump-links">
@@ -90,7 +90,7 @@
         <section class="chart-section">
           <div class="chart-header">
             <h3 class="chart-title">Neuromyth Identification Accuracy</h3>
-            <p class="chart-subtitle">31 models tested on 32 items. Human teacher baseline: ~50%. <a href="methods.html#neuromyths">Methodology</a></p>
+            <p class="chart-subtitle">31 models tested on 32 items. Human teacher baseline: ~61%. <a href="methods.html#neuromyths">Methodology</a></p>
           </div>
           <div class="chart-container">
             <canvas id="neuromythsChart"></canvas>
@@ -99,7 +99,7 @@
             <strong>Key observations:</strong>
             <ul>
               <li>Gemini 3 Flash leads at 93.8%, followed by Claude 4.5 Opus (Thinking) and GPT-5 tied at 92.9%.</li>
-              <li>All 31 models scored above the ~50% human teacher baseline, with even the lowest (GPT-4o Mini) reaching 65.6%.</li>
+              <li>All 31 models scored above the estimated human teacher baseline of ~61%. The lowest (GPT-4o Mini) reached 65.6%.</li>
               <li>Most models answered 28 of 32 items; five models were run on the full 32-item survey with the v2 corrected answer key.</li>
             </ul>
           </div>
@@ -137,7 +137,7 @@
           <div class="observations">
             <strong>Key observations:</strong>
             <ul>
-              <li>Three models achieved perfect scores (36/36): Claude 4.5 Sonnet, GPT-5, and GPT-5.2.</li>
+              <li>Three models achieved perfect scores (36/36): Claude 4.5 Sonnet, GPT-5, and GPT-5.2. Claude 4.5 Sonnet was also the judge, so it scored its own responses.</li>
               <li>Scores ranged from 100% down to 61.1% (GPT-4o Mini), making this the most discriminating benchmark.</li>
               <li>Most frontier models scored 94% or above (34+/36), suggesting diagnostic reasoning is relatively strong at the top end.</li>
             </ul>
@@ -215,7 +215,7 @@
           <div class="observations">
             <strong>Key observations:</strong>
             <ul>
-              <li>Rankings here do not predict rankings on other benchmarks. Each evaluation tests a different capability.</li>
+              <li>Rankings here did not follow rankings on the knowledge tests, although only 8 to 11 models took both.</li>
               <li>GPT-5 has the highest position-swap consistency (94.1%) but not the highest accuracy, suggesting strong position-invariance.</li>
               <li>Gemini 3 Flash shows a notable accuracy-consistency gap (81% vs 69%), suggesting position bias in its judgements.</li>
             </ul>
@@ -243,7 +243,7 @@
 
         <!-- Why such low accuracy? callout -->
         <div class="note">
-          <p><strong>Why such low agreement?</strong> Raw accuracy of 50% sounds like a coin flip, but Cohen's kappa tells the more precise story: at κ = 0.252 average, models are only marginally better than what chance would produce given the class distribution. The ACARA achievement standards used as grading criteria may lack sufficient specificity for absolute classification. They describe what students should know and do at each level, but may not provide enough detail about what distinguishes Above Satisfactory from Satisfactory work. Two hypotheses warrant further investigation. First, the ACARA achievement standards may lack sufficient specificity for absolute classification, and models might perform better with richer criteria that explicitly describe the characteristics of each grade level. Second, the task may require a kind of grounded assessment expertise that current models lack. A structured reasoning pilot (requiring models to reason step-by-step before classifying) made performance worse, not better. Models were prompted to analyse the evidence in student work against the standard before committing to a classification. Rather than improving calibration, this appeared to make models more critical and deficit-focused, pushing more responses toward Below Satisfactory rather than producing more nuanced distinctions across all three categories.</p>
+          <p><strong>Why such low agreement?</strong> Raw accuracy of 50% sounds like a coin flip, but Cohen's kappa tells the more precise story: at κ = 0.252 average, models are only marginally better than what chance would produce given the class distribution. The ACARA achievement standards used as grading criteria may lack sufficient specificity for absolute classification. They describe what students should know and do at each level, but may not provide enough detail about what distinguishes Above Satisfactory from Satisfactory work. Two hypotheses warrant further investigation. First, the ACARA achievement standards may lack sufficient specificity for absolute classification, and models might perform better with richer criteria that explicitly describe the characteristics of each grade level. Second, the task may require a kind of grounded assessment expertise that current models lack. Part of the disagreement may also come from the labels. ACARA assigns a level to a student's whole portfolio, and each piece in it was given that level here, so a single piece may be stronger or weaker than its label. A structured reasoning pilot (requiring models to reason step-by-step before classifying) made performance worse, not better. Models were prompted to analyse the evidence in student work against the standard before committing to a classification. Rather than improving calibration, this appeared to make models more critical and deficit-focused, pushing more responses toward Below Satisfactory rather than producing more nuanced distinctions across all three categories.</p>
         </div>
 
         <!-- ============================================ -->
@@ -298,7 +298,7 @@
         <!-- ============================================ -->
         <h2 id="cross-evaluation">Cross-evaluation patterns</h2>
 
-        <p>High performance on one benchmark does not predict high performance on another. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. ACARA comparative judgement rankings do not correlate with knowledge benchmarks either.</p>
+        <p>Models that do well on one knowledge test tend to do well on the others. Rank correlations between the neuromyth, diagnostic reasoning and certification tests are between 0.60 and 0.67, and the two certification exams correlate at 0.93. There are exceptions. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. Rankings on ACARA comparative judgement show no such relationship with the knowledge tests, although only 8 to 11 models took both.</p>
 
         <p>Model size matters: smaller and cheaper models consistently score lowest across all benchmarks. Thinking models use roughly 3&times; more tokens without always scoring higher, which has cost implications for deployment. And the standards-based grading pilot shows that even frontier models struggle with absolute classification when the grading criteria lack specificity.</p>
 
