@@ -215,9 +215,9 @@
           <div class="observations">
             <strong>Key observations:</strong>
             <ul>
-              <li>Rankings here did not follow rankings on the knowledge tests, although only 8 to 11 models took both.</li>
-              <li>GPT-5 has the highest position-swap consistency (94.1%) but not the highest accuracy, suggesting strong position-invariance.</li>
-              <li>Gemini 3 Flash shows a notable accuracy-consistency gap (81% vs 69%), suggesting position bias in its judgements.</li>
+              <li>Rankings here were close to those on the certification test (rank correlation 0.81), but not to those on neuromyths (0.39) or diagnostic reasoning (&minus;0.05). Only 8 to 11 models took both tests in each comparison.</li>
+              <li>GPT-5 has the highest accuracy (85.0%) and the highest position-swap consistency (94.1%).</li>
+              <li>Claude 4.5 Sonnet was the most affected by order. It chose the stronger sample 94% of the time when it was shown second and 66% when it was shown first.</li>
             </ul>
           </div>
         </section>
@@ -298,7 +298,7 @@
         <!-- ============================================ -->
         <h2 id="cross-evaluation">Cross-evaluation patterns</h2>
 
-        <p>Models that do well on one knowledge test tend to do well on the others. Rank correlations between the neuromyth, diagnostic reasoning and certification tests are between 0.60 and 0.67, and the two certification exams correlate at 0.93. There are exceptions. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. Rankings on ACARA comparative judgement show no such relationship with the knowledge tests, although only 8 to 11 models took both.</p>
+        <p>Models that do well on one knowledge test tend to do well on the others. Rank correlations between the neuromyth, diagnostic reasoning and certification tests are between 0.60 and 0.67, and the two certification exams correlate at 0.93. There are exceptions. Gemini 2.5 Pro leads on pedagogical knowledge but scores below several smaller models on neuromyth identification. Rankings on ACARA comparative judgement were close to the certification test (0.81 across 8 models), but not to neuromyths (0.39 across 11) or diagnostic reasoning (&minus;0.05 across 10).</p>
 
         <p>Model size matters: smaller and cheaper models consistently score lowest across all benchmarks. Thinking models use roughly 3&times; more tokens without always scoring higher, which has cost implications for deployment. And the standards-based grading pilot shows that even frontier models struggle with absolute classification when the grading criteria lack specificity.</p>
 

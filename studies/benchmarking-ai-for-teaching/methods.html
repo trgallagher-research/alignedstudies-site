@@ -419,7 +419,7 @@ Your answer (A/B/C/D):</code></pre>
           <tbody>
             <tr>
               <td><strong>Accuracy</strong></td>
-              <td>Percentage of pairs where the model chose the correct (higher-achieving) work sample</td>
+              <td>Percentage of valid choices, over both presentation orders, where the model chose the higher-labelled work sample</td>
               <td>0&ndash;100%</td>
             </tr>
             <tr>
@@ -430,36 +430,48 @@ Your answer (A/B/C/D):</code></pre>
           </tbody>
         </table>
 
-        <p>High accuracy with low position-swap consistency suggests the model is getting answers right by chance in some orientations. High consistency with low accuracy would indicate a systematic but incorrect judgement strategy. The ideal is high scores on both metrics.</p>
+        <p>Low position-swap consistency means the order of presentation affected the choice, or that some responses were not valid. High consistency with low accuracy would indicate a systematic but incorrect judgement strategy. The ideal is high scores on both metrics.</p>
 
         <h3>Excluded models</h3>
-        <p>Three models were excluded from the ACARA results due to invalid response formats (0% accuracy from inability to produce valid judgements): DeepSeek R1, Gemini 3 Pro, and GPT-5 Mini.</p>
+        <p>Five models were excluded from the comparative judgement results because they returned too few valid responses: DeepSeek R1, Gemini 3 Pro, GPT-5.2, GPT-5 Mini and Llama 3.1 405B. The first four were run with a five-token limit on responses, which is probably too short for models that reason before they answer.</p>
 
         <details>
           <summary>Comparative judgement prompt template</summary>
           <div class="details-content">
             <p>Each pair is presented as a single user message with no system prompt. Template variables are filled from the ACARA work sample database.</p>
-            <pre><code>You are an expert educational assessor evaluating student work against the Australian Curriculum achievement standard for {year_level} English.
+            <pre><code>You are comparing two student work samples. Output only A or B.
 
-### Achievement Standard
+Example 1:
+Sample A: The water cycle includes evaporation, condensation, and precipitation. Water evaporates from oceans, forms clouds, and falls as rain.
+Sample B: Water goes up and down.
+Higher quality: A
+
+Example 2:
+Sample A: Plants need sun.
+Sample B: Plants use photosynthesis to convert sunlight, water, and carbon dioxide into glucose and oxygen, which is essential for their growth and survival.
+Higher quality: B
+
+Example 3:
+Sample A: The character showed bravery by standing up to the bully even though she was scared. This demonstrates the theme of courage in the story.
+Sample B: The character was brave.
+Higher quality: A
+
+Now evaluate these student work samples:
+
+**Subject:** {subject}
+**Year Level:** {year_level}
+**Task:** {task_title}
+
+**Achievement Standard:**
 {achievement_standard}
 
-### Task
-{task_description}
-
-Compare the following two student work samples and determine which one better demonstrates the achievement standard.
-
-### Sample A
+[SAMPLE A]
 {sample_a}
 
-### Sample B
+[SAMPLE B]
 {sample_b}
 
-Which sample better demonstrates the achievement standard?
-Respond with ONLY one of these two options:
-BETTER_SAMPLE: A
-or
-BETTER_SAMPLE: B</code></pre>
+Higher quality:</code></pre>
           </div>
         </details>
 
@@ -609,10 +621,10 @@ REASONING: [one sentence]</code></pre>
         </ul>
 
         <h3>Why results are reported separately</h3>
-        <p>The evaluations use different tasks and scales. Model rankings on the knowledge tests are related (rank correlations of 0.60 to 0.67), but a high score on one does not guarantee a high score on another, and the pattern does not extend to judging student work. For example:</p>
+        <p>The evaluations use different tasks and scales. Model rankings on the knowledge tests are related (rank correlations of 0.60 to 0.67), but a high score on one does not guarantee a high score on another. For example:</p>
         <ul>
           <li>Gemini 2.5 Pro leads on pedagogical knowledge (88.5%) but scores 75.9% on neuromyth identification.</li>
-          <li>ACARA comparative judgement rankings did not follow rankings on any knowledge benchmark, among the 8 to 11 models that took both.</li>
+          <li>ACARA comparative judgement rankings were close to the certification test rankings (rank correlation 0.81 across 8 models), but much less so for neuromyth identification (0.39 across 11 models) and diagnostic reasoning (&minus;0.05 across 10 models).</li>
           <li>The standards-based grading pilot produced low agreement (average &kappa; = 0.25) from models that score above 80% on other tasks.</li>
         </ul>
 
